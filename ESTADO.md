@@ -1,0 +1,31 @@
+# Estado del proyecto de animación (actualizado 2026-12-04)
+
+Este archivo es la memoria del proyecto: se actualiza cada vez que se decide algo importante.
+
+## Reglas del canal (decididas por Ernesto)
+- Shorts animados de historia cristiana, figuras blancas sin cara, Remotion 1080×1920 a 30 fps. Voz Kokoro solo para borradores; ElevenLabs solo en el video final aprobado. Las voces finales las graba él si hace falta.
+- Cuando se menciona un versículo: se cita (texto en pantalla y en la voz) y se dice dónde está (libro, capítulo, versículo), integrado en la frase. El texto en pantalla es literal de la Biblia.
+- Guiones: explicación directa, no suspenso ni dramatización; el gancho se responde de entrada. Debe sonar a una persona con buena oratoria, no a IA.
+- Gramática argentina: futuro con "van a" (se van a juntar). Sin "che"/"boludo" forzados. Sin muletillas tipo "imaginate eso". El tiempo va adelante ("Años después, Pablo dice lo mismo"); no usar "después" suelto al inicio, usar "luego", "también", "esto se confirma en".
+- Pocas citas y pocas menciones del nombre del profeta. Numerar los beats para que sea fácil señalar qué frase corregir.
+- Personajes históricos representativos (ropa, pelo, rasgos); sin objetos en la mano al presentarlos. A Dios nunca se lo muestra como figura humana.
+- Estética: sepia oscuro y pergamino; cielo estrellado para temas modernos; beige para ubicar la historia. No usar fondo azul ni pizarrón de tiza. Transiciones cortas.
+- Temas doctrinales: presentar las posturas con justicia.
+- Efectos de sonido: los sintetizados no le gustaron; reemplazar por grabaciones reales (Biblioteca de audio de YouTube y CC0). Música: Biblioteca de audio de YouTube; él baja los temas.
+- Guardar recursos nuevos en el kit solo cuando un video queda aprobado como final.
+- Red de videos: troncos 1 y 19, ramas A–D, enlaces editables (hoja "Red de videos"). Cada video responde una duda y abre otra.
+
+## Video 01 – Zacarías (¿Dios tiene un plan para salvar a los judíos?)
+- v2 entregado (`zacarias_plan_israel_v2.mp4`), pero el guion se reescribió. Falta: aprobación del guion v3 (10 beats, gancho A; citas Zac 12:3 y 12:8, 14:4, 12:10, Is 53:5, Zac 13:1, Rom 11:26), voz nueva, escenas y tarjetas de versículo para los beats nuevos, render y loudnorm.
+- El final que enlazaba con el video 2 hay que reemplazarlo por una pregunta abierta nueva; ajustar la hoja "Red de videos" porque la lanza e Isaías ya se cubren en el video 1.
+
+## Kit y pendientes de imágenes (Gemini)
+- Hoja "Faltantes del kit de shorts": prompts pendientes en las filas 102–201 (FON-089..176, ACC-03, OBJ-08..15, SER-02, TOC-03, TOC-04). FON-088 Milán y FON-115 Plaza de San Pedro ya procesados.
+- 18 fondos por reenviar en tamaño completo (≈1438×2576; las vistas de 286×512 no sirven): Jerónimo, ermitaño, Uz, cenizas, Canossa, Asís, Constanza, Zúrich, Ávila, Tudor, Putifar, Aldersgate, barco, India; más 3 sin identificar (calle con balcones, patio de castillo, calle con farol).
+- Tocados y accesorios todavía no encajados en la figura (18 tocados, 19 accesorios); sombrero de Zuinglio vino con pelo; tumba cerrada de Lázaro opcional.
+- Plan: con Multiagent Core (browser_task gemini) pedir las imágenes a Gemini directamente y cargarlas al catálogo.
+
+## Herramientas y rutas
+- Render: `npx remotion render src/qf/zac2.jsx Zac2 out.mp4 --browser-executable=/usr/bin/google-chrome --crf=20 --concurrency=2`, luego `ffmpeg loudnorm I=-14:TP=-1.5:LRA=11`.
+- Kit publicado: https://claude.ai/artifact/6QHnKUQGhyQ6g8fabpcgia · Fondos: https://claude.ai/artifact/BFZ5ASfeszN4SchbtxGsvX · Skill: `shorts-figuras-blancas`.
+- Hoja de faltantes: https://claude.ai/artifact/DNaMi11mVo1HaygnGwEYZR

@@ -29,3 +29,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Render: `npx remotion render src/qf/zac2.jsx Zac2 out.mp4 --browser-executable=/usr/bin/google-chrome --crf=20 --concurrency=2`, luego `ffmpeg loudnorm I=-14:TP=-1.5:LRA=11`.
 - Kit publicado: https://claude.ai/artifact/6QHnKUQGhyQ6g8fabpcgia · Fondos: https://claude.ai/artifact/BFZ5ASfeszN4SchbtxGsvX · Skill: `shorts-figuras-blancas`.
 - Hoja de faltantes: https://claude.ai/artifact/DNaMi11mVo1HaygnGwEYZR
+
+## Imágenes por Gemini con Multiagent Core (4 dic 2026)
+- Multiagent Core se arregló para imágenes: `browser_task` con `service=gemini`, `images=true` y `folder="animacion"` guarda las imágenes en tamaño completo en el Drive de Ernesto (Mi unidad/Multiagent Core/animacion); se leen con el conector de Google Drive. Lotes: `prompts=[...]` y `browser_results`. Primero probar con 1 imagen (fondo de Jerónimo, FON-089), después un lote de 3–4, después el resto.
+- Bloqueo en el chat donde se hizo el arreglo: Claude conservaba el esquema viejo de `browser_task` y mandaba `images` como texto (error "expected boolean, received string"). Se resuelve abriendo un chat nuevo, o reconectando el conector, para que cargue el esquema nuevo.

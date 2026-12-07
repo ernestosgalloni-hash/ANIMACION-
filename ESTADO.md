@@ -33,3 +33,8 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 ## Imágenes por Gemini con Multiagent Core (4 dic 2026)
 - Multiagent Core se arregló para imágenes: `browser_task` con `service=gemini`, `images=true` y `folder="animacion"` guarda las imágenes en tamaño completo en el Drive de Ernesto (Mi unidad/Multiagent Core/animacion); se leen con el conector de Google Drive. Lotes: `prompts=[...]` y `browser_results`. Primero probar con 1 imagen (fondo de Jerónimo, FON-089), después un lote de 3–4, después el resto.
 - Bloqueo en el chat donde se hizo el arreglo: Claude conservaba el esquema viejo de `browser_task` y mandaba `images` como texto (error "expected boolean, received string"). Se resuelve abriendo un chat nuevo, o reconectando el conector, para que cargue el esquema nuevo.
+
+## Avance de imágenes (7 dic 2026)
+- Multiagent Core con Gemini funciona: `browser_task` (`service=gemini`, `images=true`, `folder="animacion"`) y lotes con `prompts=[...]` + `browser_results`. Cada pedido devuelve 2–3 variantes de ~3 MB en Drive: `Multiagent Core/animacion`. Truco: empezar cada prompt con su código ("FON-090: ...") para que el archivo quede nombrado con él.
+- Hechos: FON-089 (Jerónimo, 2 versiones, sin código en el nombre), FON-090 (ermitaño), FON-091 (Uz), FON-093 (Canossa). Falta elegir la mejor variante de cada uno y pasarla al catálogo.
+- FON-092 ("cenizas") se salteó: el prompt de la hoja quedó cortado y no se sabe qué escena era. Los prompts de la hoja con comas dentro del paréntesis (p. ej. FON-091) vienen truncados: revisar antes de mandar. FON-093 decía "emperador descalzo" pero el prompt pide sin personas; se sacó.

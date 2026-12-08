@@ -44,3 +44,9 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Hechos: FON-089..098 (salvo 092, que era resto cortado de Uz) y una variante de FON-105, 106, 112. Fallaron con HTTP 503 del servidor (rachas de pedidos juntos): 099–104, 107–111, 113, 114. Sin enviar: el resto.
 - Con la PC apagada el respaldo en la nube no genera imágenes (Gemini sin sesión): los jobs quedan en cola esperando la PC. Hace falta la PC prendida para generar.
 - Pendiente tras generar: elegir variante, pasar a 1080×1920 y cargar al kit/catálogo (hojas 3×3: separar con split_sheets.py + clean_white.py).
+
+## 8 dic 2026 (noche)
+- Hechos además: FON-099, 100, 101, 103, 104, 107, 108 (ids en `catalogo/hechos.txt`). Cola completa de lo que falta: `catalogo/cola_gemini.json` (82 pedidos; ya hechos los anteriores).
+- Diagnóstico del chat de Multiagent Core: los 503 eran de Cloudflare al subir ~10 MB juntos (la imagen se generaba y se perdía). Arreglo en PR multiagent-core#85 + agente v15. Ernesto tiene que hacer merge del PR y actualizar el agente. La nube nunca genera imágenes de Gemini (Google rechaza la sesión copiada): hace falta la PC prendida.
+- FON-111 (Berlín años 30 con desfile): Gemini lo rechaza por seguridad; reformular como "calle de Berlín de los años 30, edificios y tranvía".
+- Fallidos por 503 a reintentar: FON-102, 109, 110, 113.

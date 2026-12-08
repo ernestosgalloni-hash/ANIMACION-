@@ -38,3 +38,9 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Multiagent Core con Gemini funciona: `browser_task` (`service=gemini`, `images=true`, `folder="animacion"`) y lotes con `prompts=[...]` + `browser_results`. Cada pedido devuelve 2–3 variantes de ~3 MB en Drive: `Multiagent Core/animacion`. Truco: empezar cada prompt con su código ("FON-090: ...") para que el archivo quede nombrado con él.
 - Hechos: FON-089 (Jerónimo, 2 versiones, sin código en el nombre), FON-090 (ermitaño), FON-091 (Uz), FON-093 (Canossa). Falta elegir la mejor variante de cada uno y pasarla al catálogo.
 - FON-092 ("cenizas") se salteó: el prompt de la hoja quedó cortado y no se sabe qué escena era. Los prompts de la hoja con comas dentro del paréntesis (p. ej. FON-091) vienen truncados: revisar antes de mandar. FON-093 decía "emperador descalzo" pero el prompt pide sin personas; se sacó.
+
+## Generación masiva de imágenes (7–8 dic 2026)
+- Se mandan 93 pedidos (uno por chat de Gemini, máx. 3 imágenes por chat para que no "delire"). Estado y archivos de Drive: `catalogo/imagenes_gemini_estado.json`.
+- Hechos: FON-089..098 (salvo 092, que era resto cortado de Uz) y una variante de FON-105, 106, 112. Fallaron con HTTP 503 del servidor (rachas de pedidos juntos): 099–104, 107–111, 113, 114. Sin enviar: el resto.
+- Con la PC apagada el respaldo en la nube no genera imágenes (Gemini sin sesión): los jobs quedan en cola esperando la PC. Hace falta la PC prendida para generar.
+- Pendiente tras generar: elegir variante, pasar a 1080×1920 y cargar al kit/catálogo (hojas 3×3: separar con split_sheets.py + clean_white.py).

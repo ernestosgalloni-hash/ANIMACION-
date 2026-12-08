@@ -1,0 +1,68 @@
+{
+ "carpeta_drive": "Multiagent Core/animacion",
+ "hechos_ids_de_archivo_drive": {
+  "FON-089": [
+   "1c_DFEyRddUxoscD6lEkqBjqfFB2AXI3U",
+   "1UglfREfrkeiFyS5wJEMtTT_hc3cnOVVu"
+  ],
+  "FON-090": [
+   "1zTSRDXCsmkNq4-Om5Fkd1vLFpi0JjnYc",
+   "1gEAyKuBx2qFFE9r8sKezhdoIb6JqdCnM"
+  ],
+  "FON-091": [
+   "1gg5NRG1hBLxgeeZ6VA6ejE-owXMGOLrN",
+   "1eEZAbA4uYFobLOcg3i6t_C8dUr-_QYnn"
+  ],
+  "FON-093": [
+   "1BXmxAvnr5wkQojsPwkAx0JD70Ik_fzoE",
+   "18KU98PmtWrvqcrHaF6BrBcE4dmIfjbnf",
+   "1C19XeUQ8D2T-iwicbJyBh6FVq5lTaAPN"
+  ],
+  "FON-094": [
+   "1RS_a-QFw46rL-5-LwcayQvM_LkM6k4h3",
+   "1l1YlXdDYSE4vlo7QgnLUaxXhFxijqCNX"
+  ],
+  "FON-095": [
+   "1PMPmATcpptpP3tfQPeflMLXAj1e5omNU",
+   "1sIJaQCJ3eM8kAeQBG9fMjH7R__YT7VAm"
+  ],
+  "FON-096": [
+   "1RmBslGivfIJh6hLP6JR7_ZaE-_eSkUvr",
+   "1Sz2T0sG95Z9k5o50qkg2SLsTjYQ9AuTq"
+  ],
+  "FON-097": [
+   "18yfDIQ_FQRRTVk1IlVOSFH5v50h65uZW",
+   "1UKuUzVCGcknp-YFwVL_oeaRCER26Wmpu"
+  ],
+  "FON-098": [
+   "1cigwP8ve0ctYdnqoEPuwGawMbM3oFkaF",
+   "1hFlQHtUnXZEpDjcLPmE4YYBcnKusnMqB"
+  ],
+  "FON-105": [
+   "1HwSnAaPy4zZT0UgjPngdozMiVxrtBNAX"
+  ],
+  "FON-106": [
+   "1r0Zd1wzNrPZFV94JZkgLU1osGe9FZ31s"
+  ],
+  "FON-112": [
+   "1e_ExceTRA2qvSVJha6YWZeQnwhryoK7G"
+  ]
+ },
+ "fallaron_reintentar": [
+  "FON-099",
+  "FON-100",
+  "FON-101",
+  "FON-102",
+  "FON-103",
+  "FON-104",
+  "FON-107",
+  "FON-108",
+  "FON-109",
+  "FON-110",
+  "FON-111",
+  "FON-113",
+  "FON-114"
+ ],
+ "basura_a_ignorar": "Archivos 20261208191730/31/41-fon-099/100/101: son capturas de pantalla del intento en la nube (no hay imagen)",
+ "sin_enviar": "FON-116..127, 128(+129 unido), 130..176, ACC-03, OBJ-08..15, SER-02, TOC-03, TOC-04"
+}

@@ -50,3 +50,9 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Diagnóstico del chat de Multiagent Core: los 503 eran de Cloudflare al subir ~10 MB juntos (la imagen se generaba y se perdía). Arreglo en PR multiagent-core#85 + agente v15. Ernesto tiene que hacer merge del PR y actualizar el agente. La nube nunca genera imágenes de Gemini (Google rechaza la sesión copiada): hace falta la PC prendida.
 - FON-111 (Berlín años 30 con desfile): Gemini lo rechaza por seguridad; reformular como "calle de Berlín de los años 30, edificios y tranvía".
 - Fallidos por 503 a reintentar: FON-102, 109, 110, 113.
+
+## 9 dic 2026 — Generación completa
+- Generadas todas las imágenes pendientes de la hoja (FON-089..176, OBJ-08..15, ACC-03, SER-02, TOC-03, TOC-04), 2 variantes por pedido, en Drive `Multiagent Core/animacion` (el nombre de archivo empieza con fecha y lleva el código, p. ej. `...-fon-124-...-1.jpg`). Job ids por código en `catalogo/jobs_log.txt` y `catalogo/imagenes_gemini_jobs.json` (browser_result devuelve los links).
+- Excepciones: FON-092 (prompt cortado, se omitió), FON-115 ya estaba. FON-105, 106, 112 tienen 1 sola variante. Basura a borrar en Drive: `20261208191730/31/41-fon-099/100/101-...-1.jpg` (capturas de la nube).
+- Prompts reescritos sin personas: FON-111 (Berlín sin desfile), 114 (basílica sin obispos), 123, 124, 135, 175, etc.
+- Falta: elegir variante, bajar, pasar a 1080×1920 (fondos) o separar hojas (split_sheets.py + clean_white.py) y cargar al kit (artifact) y catalogo.json. Bajar desde Drive por el conector cuesta ~1,6k tokens por imagen.

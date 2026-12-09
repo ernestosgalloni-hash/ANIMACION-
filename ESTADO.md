@@ -56,3 +56,8 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Excepciones: FON-092 (prompt cortado, se omitió), FON-115 ya estaba. FON-105, 106, 112 tienen 1 sola variante. Basura a borrar en Drive: `20261208191730/31/41-fon-099/100/101-...-1.jpg` (capturas de la nube).
 - Prompts reescritos sin personas: FON-111 (Berlín sin desfile), 114 (basílica sin obispos), 123, 124, 135, 175, etc.
 - Falta: elegir variante, bajar, pasar a 1080×1920 (fondos) o separar hojas (split_sheets.py + clean_white.py) y cargar al kit (artifact) y catalogo.json. Bajar desde Drive por el conector cuesta ~1,6k tokens por imagen.
+
+## 9 dic 2026 — Carga al kit (parcial)
+- Cargados al kit de fondos (artifact BFZ5…, versión 1796780171) 39 fondos de Gemini: FON-089, 090, 094–104, 107–111, 113, 114, 116–128, 130–134, 141 (nombres en `catalogo/` y en catalogo.json del kit principal, clave `id` = código FON).
+- Faltan por bajar de Drive: FON-135..140, 142..176, OBJ-08..15, ACC-03, SER-02, TOC-03/04. Bloqueo: el conector de Drive solo guarda a disco algunas descargas (las que se muestran sin ruta no quedan), y el shell no puede acceder a drive.google.com. Hace falta otra vía (p. ej. que Multiagent Core suba las imágenes a este repo).
+- Regenerados en Gemini (job ids en `catalogo/jobs_log.txt`): FON-091, 093 (habían salido iguales al ermitaño por el bug del lote en el mismo chat), 105, 106, 112 (eran capturas de pantalla).

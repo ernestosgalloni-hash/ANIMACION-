@@ -61,3 +61,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Cargados al kit de fondos (artifact BFZ5…, versión 1796780171) 39 fondos de Gemini: FON-089, 090, 094–104, 107–111, 113, 114, 116–128, 130–134, 141 (nombres en `catalogo/` y en catalogo.json del kit principal, clave `id` = código FON).
 - Faltan por bajar de Drive: FON-135..140, 142..176, OBJ-08..15, ACC-03, SER-02, TOC-03/04. Bloqueo: el conector de Drive solo guarda a disco algunas descargas (las que se muestran sin ruta no quedan), y el shell no puede acceder a drive.google.com. Hace falta otra vía (p. ej. que Multiagent Core suba las imágenes a este repo).
 - Regenerados en Gemini (job ids en `catalogo/jobs_log.txt`): FON-091, 093 (habían salido iguales al ermitaño por el bug del lote en el mismo chat), 105, 106, 112 (eran capturas de pantalla).
+
+## 15 dic 2026
+- Límite diario de imágenes de Gemini alcanzado: las 5 regeneraciones (FON-091, 093, 105, 106, 112) fallaron ("Límite de imágenes/generación"). Reintentar otro día.
+- Descarga sin gasto de tokens: ni drive.google.com ni el host del worker de Multiagent Core están en el allowlist del sandbox; solo github.com. Pedido enviado al chat de Multiagent Core (865a7e76): agregar commit de las imágenes generadas al repo ANIMACION- (carpeta catalogo/gemini_raw/) para hacer git pull y procesar sin bajar por el conector. Queda en cola (PC apagada).

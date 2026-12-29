@@ -71,3 +71,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Bajada desde Drive con el conector de Google Drive (el método "sin tokens" por repo nunca funcionó: el chat de Multiagent Core falló al codearlo, y el host del worker sigue bloqueado en el sandbox).
 - PENDIENTE 1 — regenerar 5 fondos: FON-091 (Uz), 093 (Canossa), 105 (Metropolitan Tabernacle), 106 (East End), 112 (celda prisión). Siguen fallando por "Límite de generación/imágenes" de la cuenta de Gemini de Ernesto (no es la PC). Reintentar cuando el límite se reponga. Prompts reworkeados listos (ver jobs anteriores FON-xxxb).
 - PENDIENTE 2 — 12 hojas de objetos/tocados (OBJ-08..15, ACC-03, SER-02, TOC-03, TOC-04): generadas y en Drive (Multiagent Core/animacion), pero NO cargadas. Necesitan: bajar, separar la grilla 3×3 (split_sheets.py), limpiar el blanco (clean_white.py), y los tocados/accesorios encajarlos a la figura (fit_assets.py/fit_acc.py) — paso que Ernesto revisa. IDs de Drive en catalogo/variante1_ids.txt (rama contenido-inicial).
+
+## 29 dic 2026 (tarde) — Objetos cargados
+- Cargados al kit los 64 objetos de OBJ-08..15 (aprobados por Ernesto): PNG + catalogo.json (576 entradas, clave `id` = hoja) + index.html. `cepo_madera` pasó a `yugo_madera` (la imagen es un yugo). `caballo_ensillado` reemplaza al anterior, que tenía la cabeza cortada.
+- Corregidos dos fondos cruzados: `bosque_efrain` y `anfiteatro_lyon`.
+- REGLA: al bajar varias imágenes de Drive a la vez, NO asignar códigos por orden de llegada o fecha (así se cruzaron 7 de 8 hojas y 2 fondos). Asignar mirando el contenido, y revisar la hoja de control imagen + nombre ANTES de mandarla o publicar.
+- Recortes: los objetos con cuerdas o hilos (arpa) pierden detalle si se rellenan los huecos por zona; usar transparencia por diferencia con el fondo. Los fuegos y brillos, igual.
+- PENDIENTE: ACC-03, SER-02, TOC-03, TOC-04 (los tocados y accesorios llevan encaje en la figura) y los 5 fondos frenados por el límite de Gemini.

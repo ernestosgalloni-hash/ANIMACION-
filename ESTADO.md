@@ -78,3 +78,9 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - REGLA: al bajar varias imágenes de Drive a la vez, NO asignar códigos por orden de llegada o fecha (así se cruzaron 7 de 8 hojas y 2 fondos). Asignar mirando el contenido, y revisar la hoja de control imagen + nombre ANTES de mandarla o publicar.
 - Recortes: los objetos con cuerdas o hilos (arpa) pierden detalle si se rellenan los huecos por zona; usar transparencia por diferencia con el fondo. Los fuegos y brillos, igual.
 - PENDIENTE: ACC-03, SER-02, TOC-03, TOC-04 (los tocados y accesorios llevan encaje en la figura) y los 5 fondos frenados por el límite de Gemini.
+
+### 29 dic 2026 (noche) — Tocados y accesorios encajados, esperando OK de Ernesto
+- Cargados `anillo_sello_real` y `carnero_embistiendo` (SER-02 pedía la bestia de la tierra y salió un carnero común).
+- 11 tocados y 5 accesorios ya encajados: fuentes, medidas (`toc.json`, `acc.json`), `lib.jsx` con la capa nueva `top` (accesorio por encima de los brazos, para las charreteras) y la prueba en `catalogo/encajes_dic29/`. Falta: OK de Ernesto y sumarlos al kit (fuente + json + vista + catalogo + index + lib).
+- `estola_bordada_gorjal` se había pedido como la placa "Santidad a Jehová" del sumo sacerdote: no sirve para eso.
+- Gemini volvió a generar (límite repuesto), pero el agente de la PC falla al bajar: "sin botón de descarga; Failed to fetch". Pedidos: SER-03 (mujer vestida de sol con 12 estrellas), FON-091, 093, 105, 106. Falta pedir FON-112. Hay que arreglar la descarga en Multiagent Core o bajar las imágenes a mano de los chats de Gemini.

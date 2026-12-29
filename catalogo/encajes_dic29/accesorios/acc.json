@@ -1,0 +1,54 @@
+{
+ "collar_cruz_obispo": {
+  "src": "collar_cruz_obispo.png",
+  "layer": "body",
+  "width": 60,
+  "at": [
+   0,
+   -34
+  ],
+  "refY": 34
+ },
+ "estola_bordada_gorjal": {
+  "src": "estola_bordada_gorjal.png",
+  "layer": "body",
+  "width": 102,
+  "at": [
+   0,
+   -62
+  ],
+  "refY": 0
+ },
+ "escapulario_cuero": {
+  "src": "escapulario_cuero.png",
+  "layer": "body",
+  "width": 60,
+  "at": [
+   0,
+   -37
+  ],
+  "refY": 0
+ },
+ "charreteras": {
+  "src": "charreteras.png",
+  "layer": "top",
+  "width": 128,
+  "at": [
+   0,
+   -40
+  ],
+  "refY": 0
+ },
+ "corona_flores": {
+  "src": "corona_flores.png",
+  "layer": "ring",
+  "width": 122,
+  "at": [
+   0,
+   -121
+  ],
+  "refY": 0.5,
+  "split": 0.42,
+  "squash": 0.7
+ }
+}

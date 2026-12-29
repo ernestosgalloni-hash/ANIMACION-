@@ -1,0 +1,274 @@
+{
+ "bonnet_ejercito_salvacion": {
+  "src": "bonnet_ejercito_salvacion.png",
+  "kind": "cavity",
+  "cav_ellipse": [
+   229,
+   240,
+   106,
+   112
+  ],
+  "grow": 1,
+  "head": [
+   229,
+   257,
+   138
+  ]
+ },
+ "velo_madre_teresa": {
+  "src": "velo_madre_teresa.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    172,
+    250
+   ],
+   [
+    185,
+    180
+   ],
+   [
+    215,
+    112
+   ],
+   [
+    260,
+    88
+   ],
+   [
+    300,
+    80
+   ],
+   [
+    330,
+    98
+   ],
+   [
+    368,
+    150
+   ],
+   [
+    384,
+    210
+   ],
+   [
+    392,
+    270
+   ],
+   [
+    382,
+    330
+   ],
+   [
+    355,
+    375
+   ],
+   [
+    250,
+    455
+   ],
+   [
+    210,
+    440
+   ],
+   [
+    188,
+    400
+   ],
+   [
+    178,
+    330
+   ]
+  ],
+  "grow": 1,
+  "head": [
+   280,
+   220,
+   136
+  ]
+ },
+ "toca_monja_negra": {
+  "src": "toca_monja_negra.png",
+  "kind": "cavity",
+  "cav_rect": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "head": [
+   278,
+   240,
+   143
+  ]
+ },
+ "toca_monja_medieval": {
+  "src": "toca_monja_medieval.png",
+  "kind": "cavity",
+  "cav_rect": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "head": [
+   278,
+   250,
+   143
+  ]
+ },
+ "velo_nupcial_rojo": {
+  "src": "velo_nupcial_rojo.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    184,
+    190
+   ],
+   [
+    230,
+    180
+   ],
+   [
+    262,
+    192
+   ],
+   [
+    282,
+    202
+   ],
+   [
+    300,
+    192
+   ],
+   [
+    335,
+    180
+   ],
+   [
+    380,
+    190
+   ],
+   [
+    383,
+    300
+   ],
+   [
+    383,
+    362
+   ],
+   [
+    183,
+    362
+   ],
+   [
+    183,
+    300
+   ]
+  ],
+  "grow": 1,
+  "open_below": true,
+  "head": [
+   282,
+   246,
+   101
+  ]
+ },
+ "ushanka": {
+  "src": "ushanka.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    112,
+    244
+   ],
+   [
+    385,
+    244
+   ],
+   [
+    372,
+    300
+   ],
+   [
+    345,
+    370
+   ],
+   [
+    320,
+    400
+   ],
+   [
+    175,
+    400
+   ],
+   [
+    150,
+    370
+   ],
+   [
+    124,
+    300
+   ]
+  ],
+  "grow": 1,
+  "head": [
+   248,
+   262,
+   152
+  ]
+ },
+ "panuelo_bordado_flecos": {
+  "src": "panuelo_bordado_flecos.png",
+  "kind": "cavity",
+  "cav_rect": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "head": [
+   245,
+   212,
+   168
+  ]
+ },
+ "corona_imperial": {
+  "src": "corona_imperial.png",
+  "band": "bottom",
+  "ref": [
+   36,
+   400
+  ],
+  "ratio": 1.12,
+  "depth": 0.4,
+  "sag": 0.05
+ },
+ "sombrero_ala_ancha_negro": {
+  "src": "sombrero_ala_ancha_negro.png",
+  "band": "bottom",
+  "ref": "max",
+  "ratio": 1.8,
+  "depth": 0.36,
+  "sag": 0
+ },
+ "gorra_militar": {
+  "src": "gorra_militar.png",
+  "band": 500,
+  "ref": [
+   125,
+   900
+  ],
+  "ratio": 1.08,
+  "depth": 0.34,
+  "sag": 0
+ },
+ "bombin": {
+  "src": "bombin.png",
+  "band": "bottom",
+  "ref": "max",
+  "ratio": 1.5,
+  "depth": 0.38,
+  "sag": 0
+ }
+}

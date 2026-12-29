@@ -1,0 +1,73 @@
+# Estado del proyecto de animación (actualizado 2026-12-04)
+
+Este archivo es la memoria del proyecto: se actualiza cada vez que se decide algo importante.
+
+## Reglas del canal (decididas por Ernesto)
+- Shorts animados de historia cristiana, figuras blancas sin cara, Remotion 1080×1920 a 30 fps. Voz Kokoro solo para borradores; ElevenLabs solo en el video final aprobado. Las voces finales las graba él si hace falta.
+- Cuando se menciona un versículo: se cita (texto en pantalla y en la voz) y se dice dónde está (libro, capítulo, versículo), integrado en la frase. El texto en pantalla es literal de la Biblia.
+- Guiones: explicación directa, no suspenso ni dramatización; el gancho se responde de entrada. Debe sonar a una persona con buena oratoria, no a IA.
+- Gramática argentina: futuro con "van a" (se van a juntar). Sin "che"/"boludo" forzados. Sin muletillas tipo "imaginate eso". El tiempo va adelante ("Años después, Pablo dice lo mismo"); no usar "después" suelto al inicio, usar "luego", "también", "esto se confirma en".
+- Pocas citas y pocas menciones del nombre del profeta. Numerar los beats para que sea fácil señalar qué frase corregir.
+- Personajes históricos representativos (ropa, pelo, rasgos); sin objetos en la mano al presentarlos. A Dios nunca se lo muestra como figura humana.
+- Estética: sepia oscuro y pergamino; cielo estrellado para temas modernos; beige para ubicar la historia. No usar fondo azul ni pizarrón de tiza. Transiciones cortas.
+- Temas doctrinales: presentar las posturas con justicia.
+- Efectos de sonido: los sintetizados no le gustaron; reemplazar por grabaciones reales (Biblioteca de audio de YouTube y CC0). Música: Biblioteca de audio de YouTube; él baja los temas.
+- Guardar recursos nuevos en el kit solo cuando un video queda aprobado como final.
+- Red de videos: troncos 1 y 19, ramas A–D, enlaces editables (hoja "Red de videos"). Cada video responde una duda y abre otra.
+
+## Video 01 – Zacarías (¿Dios tiene un plan para salvar a los judíos?)
+- v2 entregado (`zacarias_plan_israel_v2.mp4`), pero el guion se reescribió. Falta: aprobación del guion v3 (10 beats, gancho A; citas Zac 12:3 y 12:8, 14:4, 12:10, Is 53:5, Zac 13:1, Rom 11:26), voz nueva, escenas y tarjetas de versículo para los beats nuevos, render y loudnorm.
+- El final que enlazaba con el video 2 hay que reemplazarlo por una pregunta abierta nueva; ajustar la hoja "Red de videos" porque la lanza e Isaías ya se cubren en el video 1.
+
+## Kit y pendientes de imágenes (Gemini)
+- Hoja "Faltantes del kit de shorts": prompts pendientes en las filas 102–201 (FON-089..176, ACC-03, OBJ-08..15, SER-02, TOC-03, TOC-04). FON-088 Milán y FON-115 Plaza de San Pedro ya procesados.
+- 18 fondos por reenviar en tamaño completo (≈1438×2576; las vistas de 286×512 no sirven): Jerónimo, ermitaño, Uz, cenizas, Canossa, Asís, Constanza, Zúrich, Ávila, Tudor, Putifar, Aldersgate, barco, India; más 3 sin identificar (calle con balcones, patio de castillo, calle con farol).
+- Tocados y accesorios todavía no encajados en la figura (18 tocados, 19 accesorios); sombrero de Zuinglio vino con pelo; tumba cerrada de Lázaro opcional.
+- Plan: con Multiagent Core (browser_task gemini) pedir las imágenes a Gemini directamente y cargarlas al catálogo.
+
+## Herramientas y rutas
+- Render: `npx remotion render src/qf/zac2.jsx Zac2 out.mp4 --browser-executable=/usr/bin/google-chrome --crf=20 --concurrency=2`, luego `ffmpeg loudnorm I=-14:TP=-1.5:LRA=11`.
+- Kit publicado: https://claude.ai/artifact/6QHnKUQGhyQ6g8fabpcgia · Fondos: https://claude.ai/artifact/BFZ5ASfeszN4SchbtxGsvX · Skill: `shorts-figuras-blancas`.
+- Hoja de faltantes: https://claude.ai/artifact/DNaMi11mVo1HaygnGwEYZR
+
+## Imágenes por Gemini con Multiagent Core (4 dic 2026)
+- Multiagent Core se arregló para imágenes: `browser_task` con `service=gemini`, `images=true` y `folder="animacion"` guarda las imágenes en tamaño completo en el Drive de Ernesto (Mi unidad/Multiagent Core/animacion); se leen con el conector de Google Drive. Lotes: `prompts=[...]` y `browser_results`. Primero probar con 1 imagen (fondo de Jerónimo, FON-089), después un lote de 3–4, después el resto.
+- Bloqueo en el chat donde se hizo el arreglo: Claude conservaba el esquema viejo de `browser_task` y mandaba `images` como texto (error "expected boolean, received string"). Se resuelve abriendo un chat nuevo, o reconectando el conector, para que cargue el esquema nuevo.
+
+## Avance de imágenes (7 dic 2026)
+- Multiagent Core con Gemini funciona: `browser_task` (`service=gemini`, `images=true`, `folder="animacion"`) y lotes con `prompts=[...]` + `browser_results`. Cada pedido devuelve 2–3 variantes de ~3 MB en Drive: `Multiagent Core/animacion`. Truco: empezar cada prompt con su código ("FON-090: ...") para que el archivo quede nombrado con él.
+- Hechos: FON-089 (Jerónimo, 2 versiones, sin código en el nombre), FON-090 (ermitaño), FON-091 (Uz), FON-093 (Canossa). Falta elegir la mejor variante de cada uno y pasarla al catálogo.
+- FON-092 ("cenizas") se salteó: el prompt de la hoja quedó cortado y no se sabe qué escena era. Los prompts de la hoja con comas dentro del paréntesis (p. ej. FON-091) vienen truncados: revisar antes de mandar. FON-093 decía "emperador descalzo" pero el prompt pide sin personas; se sacó.
+
+## Generación masiva de imágenes (7–8 dic 2026)
+- Se mandan 93 pedidos (uno por chat de Gemini, máx. 3 imágenes por chat para que no "delire"). Estado y archivos de Drive: `catalogo/imagenes_gemini_estado.json`.
+- Hechos: FON-089..098 (salvo 092, que era resto cortado de Uz) y una variante de FON-105, 106, 112. Fallaron con HTTP 503 del servidor (rachas de pedidos juntos): 099–104, 107–111, 113, 114. Sin enviar: el resto.
+- Con la PC apagada el respaldo en la nube no genera imágenes (Gemini sin sesión): los jobs quedan en cola esperando la PC. Hace falta la PC prendida para generar.
+- Pendiente tras generar: elegir variante, pasar a 1080×1920 y cargar al kit/catálogo (hojas 3×3: separar con split_sheets.py + clean_white.py).
+
+## 8 dic 2026 (noche)
+- Hechos además: FON-099, 100, 101, 103, 104, 107, 108 (ids en `catalogo/hechos.txt`). Cola completa de lo que falta: `catalogo/cola_gemini.json` (82 pedidos; ya hechos los anteriores).
+- Diagnóstico del chat de Multiagent Core: los 503 eran de Cloudflare al subir ~10 MB juntos (la imagen se generaba y se perdía). Arreglo en PR multiagent-core#85 + agente v15. Ernesto tiene que hacer merge del PR y actualizar el agente. La nube nunca genera imágenes de Gemini (Google rechaza la sesión copiada): hace falta la PC prendida.
+- FON-111 (Berlín años 30 con desfile): Gemini lo rechaza por seguridad; reformular como "calle de Berlín de los años 30, edificios y tranvía".
+- Fallidos por 503 a reintentar: FON-102, 109, 110, 113.
+
+## 9 dic 2026 — Generación completa
+- Generadas todas las imágenes pendientes de la hoja (FON-089..176, OBJ-08..15, ACC-03, SER-02, TOC-03, TOC-04), 2 variantes por pedido, en Drive `Multiagent Core/animacion` (el nombre de archivo empieza con fecha y lleva el código, p. ej. `...-fon-124-...-1.jpg`). Job ids por código en `catalogo/jobs_log.txt` y `catalogo/imagenes_gemini_jobs.json` (browser_result devuelve los links).
+- Excepciones: FON-092 (prompt cortado, se omitió), FON-115 ya estaba. FON-105, 106, 112 tienen 1 sola variante. Basura a borrar en Drive: `20261208191730/31/41-fon-099/100/101-...-1.jpg` (capturas de la nube).
+- Prompts reescritos sin personas: FON-111 (Berlín sin desfile), 114 (basílica sin obispos), 123, 124, 135, 175, etc.
+- Falta: elegir variante, bajar, pasar a 1080×1920 (fondos) o separar hojas (split_sheets.py + clean_white.py) y cargar al kit (artifact) y catalogo.json. Bajar desde Drive por el conector cuesta ~1,6k tokens por imagen.
+
+## 9 dic 2026 — Carga al kit (parcial)
+- Cargados al kit de fondos (artifact BFZ5…, versión 1796780171) 39 fondos de Gemini: FON-089, 090, 094–104, 107–111, 113, 114, 116–128, 130–134, 141 (nombres en `catalogo/` y en catalogo.json del kit principal, clave `id` = código FON).
+- Faltan por bajar de Drive: FON-135..140, 142..176, OBJ-08..15, ACC-03, SER-02, TOC-03/04. Bloqueo: el conector de Drive solo guarda a disco algunas descargas (las que se muestran sin ruta no quedan), y el shell no puede acceder a drive.google.com. Hace falta otra vía (p. ej. que Multiagent Core suba las imágenes a este repo).
+- Regenerados en Gemini (job ids en `catalogo/jobs_log.txt`): FON-091, 093 (habían salido iguales al ermitaño por el bug del lote en el mismo chat), 105, 106, 112 (eran capturas de pantalla).
+
+## 15 dic 2026
+- Límite diario de imágenes de Gemini alcanzado: las 5 regeneraciones (FON-091, 093, 105, 106, 112) fallaron ("Límite de imágenes/generación"). Reintentar otro día.
+- Descarga sin gasto de tokens: ni drive.google.com ni el host del worker de Multiagent Core están en el allowlist del sandbox; solo github.com. Pedido enviado al chat de Multiagent Core (865a7e76): agregar commit de las imágenes generadas al repo ANIMACION- (carpeta catalogo/gemini_raw/) para hacer git pull y procesar sin bajar por el conector. Queda en cola (PC apagada).
+
+## 29 dic 2026 — Fondos cargados al kit (COMPLETO salvo 5)
+- Cargados los 41 fondos FON-135..176 (salvo 141 ya estaba): imágenes 1080×1920 + índice visual + catalogo.json. Fondos artifact ahora 208 archivos, catálogo 513 entradas. Total fondos en el kit: 207.
+- Bajada desde Drive con el conector de Google Drive (el método "sin tokens" por repo nunca funcionó: el chat de Multiagent Core falló al codearlo, y el host del worker sigue bloqueado en el sandbox).
+- PENDIENTE 1 — regenerar 5 fondos: FON-091 (Uz), 093 (Canossa), 105 (Metropolitan Tabernacle), 106 (East End), 112 (celda prisión). Siguen fallando por "Límite de generación/imágenes" de la cuenta de Gemini de Ernesto (no es la PC). Reintentar cuando el límite se reponga. Prompts reworkeados listos (ver jobs anteriores FON-xxxb).
+- PENDIENTE 2 — 12 hojas de objetos/tocados (OBJ-08..15, ACC-03, SER-02, TOC-03, TOC-04): generadas y en Drive (Multiagent Core/animacion), pero NO cargadas. Necesitan: bajar, separar la grilla 3×3 (split_sheets.py), limpiar el blanco (clean_white.py), y los tocados/accesorios encajarlos a la figura (fit_assets.py/fit_acc.py) — paso que Ernesto revisa. IDs de Drive en catalogo/variante1_ids.txt (rama contenido-inicial).

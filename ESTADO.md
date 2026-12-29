@@ -84,3 +84,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - 11 tocados y 5 accesorios ya encajados: fuentes, medidas (`toc.json`, `acc.json`), `lib.jsx` con la capa nueva `top` (accesorio por encima de los brazos, para las charreteras) y la prueba en `catalogo/encajes_dic29/`. Falta: OK de Ernesto y sumarlos al kit (fuente + json + vista + catalogo + index + lib).
 - `estola_bordada_gorjal` se había pedido como la placa "Santidad a Jehová" del sumo sacerdote: no sirve para eso.
 - Gemini volvió a generar (límite repuesto), pero el agente de la PC falla al bajar: "sin botón de descarga; Failed to fetch". Pedidos: SER-03 (mujer vestida de sol con 12 estrellas), FON-091, 093, 105, 106. Falta pedir FON-112. Hay que arreglar la descarga en Multiagent Core o bajar las imágenes a mano de los chats de Gemini.
+
+### 29 dic 2026 (cierre) — 16 encajes cargados
+- Ernesto aprobó los encajes: 11 tocados y 5 accesorios sumados al kit (fuente, medidas, vista, catalogo.json con 594 entradas, index.html y `lib.jsx` con la capa `top`). Las 12 hojas quedaron terminadas.
+- Los 5 pedidos a Gemini de hoy fallaron al bajar la imagen; Ernesto le pasa el diagnóstico al chat de Multiagent Core. Jobs: SER-03 b09fc4d3-b45d-4a5c-aec6-f02720f86aae, FON-091 aae49170-d621-460b-87b4-914fe3e47214, FON-093 88a7a914-6b83-4b57-acb0-7762200f7ab7, FON-105 62cebdc7-df9c-4fda-aafa-204c8600f362, FON-106 26014533-3898-45ca-93b4-ca4ed081fcfa. FON-112 sin pedir.

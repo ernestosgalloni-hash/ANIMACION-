@@ -95,3 +95,5 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - No queda ninguna hoja ni fondo de la cola pendiente de cargar.
 - OPCIONAL: pedir la bestia de la tierra (Ap 13) y la placa "Santidad a Jehová", que no salieron como se pidieron.
 - SIGUE: guion v3 de Zacarías video-01 (esperando aprobación de Ernesto), luego voz y armado; gancho final y "Red de videos"; efectos de sonido reales.
+
+- 29 dic: el guion v3 se recuperó del chat y quedó en `videos/video-01-zacarias/guion_v3.md`. Falta el OK de Ernesto y elegir la pregunta final.

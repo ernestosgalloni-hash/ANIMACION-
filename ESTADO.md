@@ -88,3 +88,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 ### 29 dic 2026 (cierre) — 16 encajes cargados
 - Ernesto aprobó los encajes: 11 tocados y 5 accesorios sumados al kit (fuente, medidas, vista, catalogo.json con 594 entradas, index.html y `lib.jsx` con la capa `top`). Las 12 hojas quedaron terminadas.
 - Los 5 pedidos a Gemini de hoy fallaron al bajar la imagen; Ernesto le pasa el diagnóstico al chat de Multiagent Core. Jobs: SER-03 b09fc4d3-b45d-4a5c-aec6-f02720f86aae, FON-091 aae49170-d621-460b-87b4-914fe3e47214, FON-093 88a7a914-6b83-4b57-acb0-7762200f7ab7, FON-105 62cebdc7-df9c-4fda-aafa-204c8600f362, FON-106 26014533-3898-45ca-93b4-ca4ed081fcfa. FON-112 sin pedir.
+
+### 29 dic 2026 (22 h) — Lote de Gemini terminado
+- Multiagent Core v16 arregló la descarga (probado: 6 de 6 bajaron en tamaño completo).
+- Cargados: `mujer_vestida_sol` (SER-03, 12 estrellas) y los fondos `hacienda_job_uz` (FON-091), `castillo_canossa` (093), `metropolitan_tabernacle` (105, se le borró un micrófono moderno), `east_end_londres` (106), `celda_prision_s20` (112). Kit: 212 fondos, 267 objetos, 68 tocados, 42 accesorios; catalogo.json con 600 entradas.
+- No queda ninguna hoja ni fondo de la cola pendiente de cargar.
+- OPCIONAL: pedir la bestia de la tierra (Ap 13) y la placa "Santidad a Jehová", que no salieron como se pidieron.
+- SIGUE: guion v3 de Zacarías video-01 (esperando aprobación de Ernesto), luego voz y armado; gancho final y "Red de videos"; efectos de sonido reales.

@@ -1,0 +1,242 @@
+{
+ "talit": {
+  "src": "talit.png",
+  "layer": "body",
+  "ref": [
+   90,
+   630
+  ],
+  "width": 106,
+  "refY": 135,
+  "at": [
+   0,
+   -32
+  ]
+ },
+ "estola_sacerdotal": {
+  "src": "estola_sacerdotal.png",
+  "layer": "body",
+  "width": 72,
+  "refY": 126,
+  "at": [
+   0,
+   -34
+  ]
+ },
+ "efod_sumo_sacerdote": {
+  "src": "efod_sumo_sacerdote.png",
+  "layer": "body",
+  "width": 96,
+  "refY": 66,
+  "at": [
+   0,
+   -34
+  ]
+ },
+ "capa_purpura": {
+  "src": "capa_purpura.png",
+  "layer": "body",
+  "width": 122,
+  "refY": 191,
+  "at": [
+   0,
+   -34
+  ]
+ },
+ "palio_arzobispal": {
+  "src": "palio_arzobispal.png",
+  "layer": "body",
+  "width": 84,
+  "refY": 320,
+  "at": [
+   0,
+   4
+  ]
+ },
+ "espada_cinto": {
+  "src": "espada_cinto.png",
+  "layer": "body",
+  "ref": [
+   90,
+   461
+  ],
+  "width": 94,
+  "refY": 100,
+  "at": [
+   0,
+   56
+  ]
+ },
+ "collar_reina": {
+  "src": "collar_reina.png",
+  "layer": "body",
+  "width": 66,
+  "refY": 60,
+  "at": [
+   0,
+   -34
+  ]
+ },
+ "aros_reina": {
+  "src": "aros_reina.png",
+  "layer": "face",
+  "width": 99,
+  "refY": 0,
+  "at": [
+   0,
+   -88
+  ]
+ },
+ "brazaletes_reina": {
+  "src": "brazaletes_reina.png",
+  "layer": "top",
+  "width": 130,
+  "refY": 0.5,
+  "at": [
+   0,
+   22
+  ]
+ },
+ "grilletes": {
+  "src": "grilletes.png",
+  "layer": "top",
+  "width": 112,
+  "refY": 100,
+  "at": [
+   0,
+   40
+  ]
+ },
+ "escudo_israelita": {
+  "src": "escudo_israelita.png",
+  "layer": "top",
+  "width": 78,
+  "refY": 0.5,
+  "at": [
+   -54,
+   34
+  ]
+ },
+ "escudo_filisteo": {
+  "src": "escudo_filisteo.png",
+  "layer": "top",
+  "width": 78,
+  "refY": 0.5,
+  "at": [
+   -54,
+   34
+  ]
+ },
+ "escudo_romano": {
+  "src": "escudo_romano.png",
+  "layer": "top",
+  "width": 62,
+  "refY": 0.5,
+  "at": [
+   -54,
+   34
+  ]
+ },
+ "lanza": {
+  "src": "lanza.png",
+  "layer": "top",
+  "width": 23.76,
+  "refY": 0.62,
+  "at": [
+   54,
+   34
+  ]
+ },
+ "bolsa_monedas": {
+  "src": "bolsa_monedas.png",
+  "layer": "body",
+  "width": 44,
+  "refY": 0.5,
+  "at": [
+   22,
+   58
+  ]
+ },
+ "baston_anciano": {
+  "src": "baston_anciano.png",
+  "layer": "top",
+  "width": 52.95064377682404,
+  "refY": 0.32,
+  "at": [
+   56,
+   34
+  ]
+ },
+ "muletas": {
+  "src": "muletas.png",
+  "layer": "top",
+  "width": 96.98924731182795,
+  "refY": 0.42,
+  "at": [
+   62,
+   40
+  ]
+ },
+ "arco": {
+  "src": "arco.png",
+  "layer": "top",
+  "width": 30.115030674846626,
+  "refY": 0.5,
+  "at": [
+   62,
+   34
+  ]
+ },
+ "carcaj": {
+  "src": "carcaj.png",
+  "layer": "back",
+  "width": 119.4267515923567,
+  "refY": 0.4,
+  "at": [
+   -22,
+   -14
+  ]
+ },
+ "venda_ojos": {
+  "src": "venda_ojos.png",
+  "layer": "face",
+  "crop_x": [
+   88,
+   468
+  ],
+  "ref": [
+   88,
+   468
+  ],
+  "width": 93,
+  "refY": 88,
+  "at": [
+   0,
+   -98
+  ]
+ },
+ "pipa": {
+  "src": "pipa.png",
+  "layer": "face",
+  "ref": [
+   492,
+   519
+  ],
+  "width": 2.4,
+  "refY": 26,
+  "at": [
+   4,
+   -72
+  ]
+ },
+ "filacterias": {
+  "src": "filacterias.png",
+  "layer": "face",
+  "width": 86,
+  "refY": 180,
+  "at": [
+   0,
+   -120
+  ]
+ }
+}

@@ -421,6 +421,7 @@ export const Figure = ({x, y, s = 1, pose = 'idle', acc = {}, flip = false, at =
         <linearGradient id={`shd${uid}`} x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stopColor="#fff" stopOpacity=".18" /><stop offset=".55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".32" /></linearGradient>
       </defs>
       {hair && hair.long && <image href={staticFile(hair.src)} {...hairBox(hair)} />}
+      {photoAcc.filter((a) => a.layer === 'back').map((a) => <image key={a.id} href={accSrc(a)} {...accBox(a)} />)}
       {/* cuerpo tipo peón/cápsula */}
       {acc.hair === 'long' && <path d="M-42 -88 C-50 -40 -46 -10 -36 4 L36 4 C46 -10 50 -40 42 -88 Z" fill={hc} filter={`url(#${TEX})`} />}
       <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={fabric ? `url(#fab${uid})` : (out || 'url(#body)')} filter={out && !fabric ? `url(#${TEX})` : undefined} />

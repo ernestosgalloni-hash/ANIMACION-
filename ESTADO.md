@@ -104,3 +104,9 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 ### 29 dic 2026 (22:45) — Skill actualizada
 - Se propuso a Ernesto la actualización de `shorts-figuras-blancas` (18 cambios: fondos en su propio artifact, reglas de guion, procedimiento de Gemini, listas al día, límite de 512 archivos). `skill/SKILL.md` de este repo sigue siendo la versión anterior: copiar la nueva cuando Ernesto la guarde.
 - `skill/codigo/lib.jsx` ya es la versión actual (capa `top`).
+
+### 29 dic 2026 (23 h) — Los 37 sin encajar: encajados, esperando OK de Ernesto
+- En `catalogo/encajes_dic29_b/`: 17 tocados y 22 accesorios (fuentes, medidas `toc37.json`/`acc37.json`, `prep37.py`, prueba). `joyas_reina` se dividió en collar_reina, aros_reina y brazaletes_reina; `arco_carcaj` en arco y carcaj. `gorro_zuinglio` (TOC-05) y `casco_centurion` (TOC-06, de frente) son imágenes nuevas de Gemini.
+- `lib.jsx` tiene una capa nueva `back` (detrás del cuerpo, para el carcaj). Todavía no está en el kit.
+- Falta `casco_filisteo_penacho`: se pidió de frente a Gemini (TOC-07, job 896f3bc2-29f1-4072-92e4-61494c42e260); el viejo está de costado.
+- AL CARGAR, por el límite de 512 archivos: juntar las imágenes de `vista/` en una sola lámina (sprite) en vez de mover los 279 objetos a otro kit. Libera 74 archivos.

@@ -1,0 +1,389 @@
+{
+ "corona_reina": {
+  "src": "corona_reina.png",
+  "band": "bottom",
+  "ref": "auto",
+  "ratio": 1.08,
+  "depth": 0.36,
+  "sag": 0.05
+ },
+ "kidaris_persa": {
+  "src": "kidaris_persa.png",
+  "band": "bottom",
+  "ref": [
+   24,
+   641
+  ],
+  "ratio": 1.1,
+  "depth": 0.4,
+  "sag": 0.05
+ },
+ "tiara_babilonica": {
+  "src": "tiara_babilonica.png",
+  "band": "bottom",
+  "ref": [
+   24,
+   359
+  ],
+  "ratio": 1.1,
+  "depth": 0.4,
+  "sag": 0.05
+ },
+ "corona_sacro_imperio": {
+  "src": "corona_sacro_imperio.png",
+  "band": "bottom",
+  "ref": [
+   24,
+   689
+  ],
+  "ratio": 1.14,
+  "depth": 0.42,
+  "sag": 0.03
+ },
+ "bonete_tres_picos": {
+  "src": "bonete_tres_picos.png",
+  "band": "bottom",
+  "ref": "auto",
+  "ratio": 1.12,
+  "depth": 0.36,
+  "sag": 0
+ },
+ "birrete_doctor": {
+  "src": "birrete_doctor.png",
+  "band": "bottom",
+  "ref": "auto",
+  "ratio": 1.12,
+  "depth": 0.38,
+  "sag": 0
+ },
+ "diadema_helenistica": {
+  "src": "diadema_helenistica.png",
+  "band": 210,
+  "ref": [
+   48,
+   702
+  ],
+  "ratio": 1.07,
+  "depth": 0.4,
+  "sag": 0
+ },
+ "diadema_imperial_romana": {
+  "src": "diadema_imperial_romana.png",
+  "band": 288,
+  "ref": [
+   36,
+   678
+  ],
+  "ratio": 1.07,
+  "depth": 0.5,
+  "sag": 0
+ },
+ "tocado_reina_saba": {
+  "src": "tocado_reina_saba.png",
+  "band": 324,
+  "ref": [
+   84,
+   588
+  ],
+  "ratio": 1.08,
+  "depth": 0.38,
+  "sag": 0
+ },
+ "gorro_lutero": {
+  "src": "gorro_lutero.png",
+  "band": 700,
+  "ref": [
+   170,
+   1280
+  ],
+  "ratio": 1.1,
+  "depth": 0.42,
+  "sag": 0
+ },
+ "peluca_egipcia": {
+  "src": "peluca_egipcia.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    183,
+    228
+   ],
+   [
+    315,
+    204
+   ],
+   [
+    459,
+    228
+   ],
+   [
+    474,
+    495
+   ],
+   [
+    474,
+    594
+   ],
+   [
+    180,
+    594
+   ],
+   [
+    180,
+    495
+   ]
+  ],
+  "grow": 1,
+  "head": [
+   321,
+   366,
+   180
+  ]
+ },
+ "talit_cabeza": {
+  "src": "talit_cabeza.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    345,
+    21
+   ],
+   [
+    447,
+    126
+   ],
+   [
+    450,
+    465
+   ],
+   [
+    240,
+    465
+   ],
+   [
+    243,
+    126
+   ]
+  ],
+  "grow": 1,
+  "head": [
+   345,
+   198,
+   138
+  ]
+ },
+ "casco_asirio_conico": {
+  "src": "casco_asirio_conico.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    111,
+    603
+   ],
+   [
+    180,
+    588
+   ],
+   [
+    249,
+    603
+   ],
+   [
+    255,
+    720
+   ],
+   [
+    276,
+    762
+   ],
+   [
+    303,
+    720
+   ],
+   [
+    309,
+    603
+   ],
+   [
+    378,
+    588
+   ],
+   [
+    441,
+    603
+   ],
+   [
+    417,
+    675
+   ],
+   [
+    426,
+    795
+   ],
+   [
+    132,
+    795
+   ],
+   [
+    129,
+    675
+   ]
+  ],
+  "grow": 1,
+  "head": [
+   276,
+   648,
+   198
+  ]
+ },
+ "casco_israelita": {
+  "src": "casco_israelita.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    120,
+    429
+   ],
+   [
+    186,
+    417
+   ],
+   [
+    264,
+    423
+   ],
+   [
+    258,
+    534
+   ],
+   [
+    276,
+    594
+   ],
+   [
+    300,
+    609
+   ],
+   [
+    327,
+    594
+   ],
+   [
+    342,
+    534
+   ],
+   [
+    336,
+    423
+   ],
+   [
+    420,
+    417
+   ],
+   [
+    486,
+    429
+   ],
+   [
+    468,
+    570
+   ],
+   [
+    483,
+    705
+   ],
+   [
+    483,
+    825
+   ],
+   [
+    117,
+    825
+   ],
+   [
+    120,
+    705
+   ],
+   [
+    129,
+    570
+   ]
+  ],
+  "grow": 1,
+  "head": [
+   300,
+   588,
+   216
+  ]
+ },
+ "corona_bizantina": {
+  "src": "corona_bizantina.png",
+  "kind": "cavity",
+  "cav_rect": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "head": [
+   333,
+   540,
+   225
+  ]
+ },
+ "gorro_zuinglio": {
+  "src": "gorro_zuinglio.png",
+  "band": 645,
+  "ref": [
+   150,
+   815
+  ],
+  "ratio": 1.16,
+  "depth": 0.42,
+  "sag": 0
+ },
+ "casco_centurion": {
+  "src": "casco_centurion.png",
+  "kind": "cavity",
+  "cav_poly": [
+   [
+    359.0,
+    578.0
+   ],
+   [
+    608.0,
+    578.0
+   ],
+   [
+    607.0,
+    645.0
+   ],
+   [
+    575.0,
+    682.5
+   ],
+   [
+    573.0,
+    722.5
+   ],
+   [
+    393.0,
+    722.5
+   ],
+   [
+    391.0,
+    682.5
+   ],
+   [
+    361.0,
+    645.0
+   ]
+  ],
+  "grow": 1,
+  "head": [
+   483,
+   664,
+   166
+  ]
+ }
+}

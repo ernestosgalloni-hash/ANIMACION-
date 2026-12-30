@@ -1,4 +1,4 @@
-# Video 01 – Zacarías · Guion v3 (última versión; falta la aprobación de Ernesto)
+# Video 01 – Zacarías · Guion v3 (CERRADO: era solo una prueba)
 
 1. ¿Dios tiene un plan para salvar a los judíos?
 2. Sí. Esto lo escribió el profeta Zacarías hace unos dos mil quinientos años.
@@ -12,6 +12,5 @@
 10. Entonces sí, Dios tiene un plan: no se olvidó de su pueblo elegido.
 
 Notas
-- Falta la pregunta final que enlaza con el siguiente video.
 - Tarjeta de Isaías 53:5: Reina-Valera 1960 dice "herido", no "traspasado"; elegir versión.
 - Correcciones ya hechas por Ernesto, no revertir: "Esto lo escribió", "Recordemos que", "no va a llorar por miedo, sino que...", "Luego", pocas menciones de Zacarías, sin cita de Juan 19.

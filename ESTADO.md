@@ -15,7 +15,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Guardar recursos nuevos en el kit solo cuando un video queda aprobado como final.
 - Red de videos: troncos 1 y 19, ramas A–D, enlaces editables (hoja "Red de videos"). Cada video responde una duda y abre otra.
 
-## Video 01 – Zacarías (¿Dios tiene un plan para salvar a los judíos?)
+## [CERRADO, era solo una prueba] Video 01 – Zacarías (¿Dios tiene un plan para salvar a los judíos?)
 - v2 entregado (`zacarias_plan_israel_v2.mp4`), pero el guion se reescribió. Falta: aprobación del guion v3 (10 beats, gancho A; citas Zac 12:3 y 12:8, 14:4, 12:10, Is 53:5, Zac 13:1, Rom 11:26), voz nueva, escenas y tarjetas de versículo para los beats nuevos, render y loudnorm.
 - El final que enlazaba con el video 2 hay que reemplazarlo por una pregunta abierta nueva; ajustar la hoja "Red de videos" porque la lanza e Isaías ya se cubren en el video 1.
 
@@ -94,6 +94,9 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Cargados: `mujer_vestida_sol` (SER-03, 12 estrellas) y los fondos `hacienda_job_uz` (FON-091), `castillo_canossa` (093), `metropolitan_tabernacle` (105, se le borró un micrófono moderno), `east_end_londres` (106), `celda_prision_s20` (112). Kit: 212 fondos, 267 objetos, 68 tocados, 42 accesorios; catalogo.json con 600 entradas.
 - No queda ninguna hoja ni fondo de la cola pendiente de cargar.
 - OPCIONAL: pedir la bestia de la tierra (Ap 13) y la placa "Santidad a Jehová", que no salieron como se pidieron.
-- SIGUE: guion v3 de Zacarías video-01 (esperando aprobación de Ernesto), luego voz y armado; gancho final y "Red de videos"; efectos de sonido reales.
+- SIGUE: efectos de sonido y músicas reales (los sintetizados no le gustaron).
 
-- 29 dic: el guion v3 se recuperó del chat y quedó en `videos/video-01-zacarias/guion_v3.md`. Falta el OK de Ernesto y elegir la pregunta final.
+- 29 dic: el guion v3 se recuperó del chat y quedó en `videos/video-01-zacarias/guion_v3.md`. Queda solo como archivo (ver abajo).
+
+### 29 dic 2026 (22:36) — Zacarías cerrado
+- Ernesto aclaró que el video de Zacarías era solo una prueba: no hay guion que aprobar ni video que terminar. No volver a proponerlo como pendiente.

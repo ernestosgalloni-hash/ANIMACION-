@@ -118,4 +118,4 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Totales: 218 fondos, 272 objetos, 68 tocados y 45 accesorios, todos encajados (ya no existe `ajustado: false`). catalogo.json: 615 entradas.
 - `vista/*.jpg` ya no existe: las muestras están juntas en `vistas.jpg` (12 columnas de 270x360, tocados y después accesorios, en orden alfabético). El kit principal quedó en 434 de 512 archivos.
 - La capa nueva `back` de `photoAcc` (detrás del cuerpo) es para el carcaj.
-- SIGUE: solo sonidos y músicas reales. La skill propuesta el 29 a las 22:43 dice todavía "sin encajar" y "498 archivos": actualizarla.
+- SIGUE: solo sonidos y músicas reales. Ernesto guardó la skill del 29 a las 22:43 (copiada en `skill/SKILL.md`); después se le propuso un ajuste con los totales finales: copiarlo cuando lo guarde.

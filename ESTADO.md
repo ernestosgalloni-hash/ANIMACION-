@@ -119,3 +119,11 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - `vista/*.jpg` ya no existe: las muestras están juntas en `vistas.jpg` (12 columnas de 270x360, tocados y después accesorios, en orden alfabético). El kit principal quedó en 434 de 512 archivos.
 - La capa nueva `back` de `photoAcc` (detrás del cuerpo) es para el carcaj.
 - SIGUE: solo sonidos y músicas reales. Ernesto guardó la skill del 29 a las 22:43 (copiada en `skill/SKILL.md`); después se le propuso un ajuste con los totales finales: copiarlo cuando lo guarde.
+
+### 30 dic 2026 — Efectos de sonido reales (falta el OK de Ernesto)
+- Fuente: paquete Sonniss GDC 2026 (5 zips, 347 wav). Licencia leída en el PDF del paquete: uso comercial, de por vida, proyectos ilimitados, sin crédito. PROHIBIDO vender los efectos sueltos tal como vienen y usarlos para entrenar IA. Si el kit se vende o se comparte, van sin esta carpeta: que cada uno baje el paquete.
+- 78 efectos recortados y nivelados. NO van en este repo (es PÚBLICO): están en el Drive de Ernesto, `Multiagent Core/animacion/efectos_kit.zip` (ahí, granizo +15 dB, fogata +20, tic_tac y cerradura +8 con limitador), y van al kit privado cuando dé el OK. Acá queda solo la lista en `audio/efectos_reales/` (`fuentes.json` = archivo original de cada uno). Del 01 al 87 mantienen el número de los sintetizados que reemplazan; del 100 en adelante son nuevos.
+- vidIQ: la biblioteca de efectos tiene licencia dudosa (secciones 2 y 4 de sus términos se contradicen); mail enviado a support@vidiq.com el 30/12. Lo GENERADO con vidIQ sí se puede usar aunque se cancele (sección 14).
+- Biblioteca de audio de YouTube: descartada, porque también publica en Instagram y TikTok.
+- Cómo se bajó: Google frena los zips originales; se copiaron al Drive de Ernesto y se leyeron desde el servidor de Composio. Las copias quedaron en su papelera.
+- SIGUE: OK de Ernesto sobre la muestra, cargar al kit, buscar los efectos que el paquete no trae y las músicas.

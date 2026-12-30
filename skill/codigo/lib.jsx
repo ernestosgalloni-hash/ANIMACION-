@@ -507,6 +507,7 @@ export const Figure = ({x, y, s = 1, pose = 'idle', acc = {}, flip = false, at =
       </g>
       {fronts.filter((p) => p.at === 'neck').map((p, i) => <FrontPiece key={'n' + i} {...p} />)}
       {armsTop}
+      {photoAcc.filter((a) => a.layer === 'top').map((a) => <image key={a.id} href={accSrc(a)} {...accBox(a)} />)}
     </svg>
   );
 };

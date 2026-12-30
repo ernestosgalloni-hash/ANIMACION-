@@ -29,23 +29,18 @@ Shorts animados (1080×1920, 30 fps) de historia cristiana, de Génesis a hoy, c
 
 ## Reparto de tareas
 
-- Ernesto genera en Gemini los fondos (de a uno, vertical 9:16) y las hojas 3×3 sobre gris #D9D9D9. También consigue la música y los efectos (YouTube Audio Library).
-- Claude hace todo lo que es código.
+- Claude pide las imágenes a Gemini con Multiagent Core (PC de Ernesto prendida), las procesa y las carga cuando Ernesto las aprueba. También hace todo lo que es código.
+- Ernesto consigue la música y los efectos (YouTube Audio Library).
 
-## Estado actual (noviembre 2026)
+## Estado actual (29 de diciembre de 2026)
 
-- **Prompts de Gemini 1–100:** procesados y publicados; la planilla está al día. Faltan generar y procesar los prompts 101–200.
-- **Pendientes de lo ya recibido:**
-  - Ajustar a la figura los 18 tocados y los 19 accesorios nuevos (hoy están como "sin ajustar").
-  - Gorro de Zuinglio: viene con pelo, hay que pedirlo de nuevo.
-  - Tumba de Lázaro cerrada (opcional).
-- **Video 01 (Zacarías: "¿Tiene Dios un plan para salvar a los judíos?"):** v1 de 52 s entregada.
-  - A Ernesto le gustó la estética.
-  - Los **efectos de sonido sintetizados son malos**: hay que reemplazarlos por efectos grabados reales (YouTube Audio Library u otra fuente CC0) en todo el kit.
-  - La v2 debe citar los versículos (Zac 12:3, 14:4, 13:1).
-  - Voz final con ElevenLabs cuando esté aprobado.
-  - Al aprobarse, guardar en el kit la estrella de David y el manantial.
-- **Pendiente general:** integrar la música de YouTube (16–18 temas) y los efectos grabados.
+- **Kit:** 212 fondos (en su propio artifact), 267 objetos, 68 tocados y 42 accesorios. Todo lo pedido a Gemini está cargado.
+- **Pendientes:**
+  - encajar en la figura 18 tocados y 19 accesorios (`ajustado: false` en `catalogo.json`); el gorro de Zuinglio vino con pelo y hay que pedirlo de nuevo;
+  - reemplazar efectos y músicas sintetizados por grabaciones reales;
+  - el kit principal tiene 498 de 512 archivos: dividirlo antes de sumar más de 14.
+- **Zacarías:** era solo una prueba, cerrado.
+- El detalle está en `ESTADO.md`.
 
 ## Reglas del canal
 

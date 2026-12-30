@@ -92,7 +92,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 ### 29 dic 2026 (22 h) — Lote de Gemini terminado
 - Multiagent Core v16 arregló la descarga (probado: 6 de 6 bajaron en tamaño completo).
 - Cargados: `mujer_vestida_sol` (SER-03, 12 estrellas) y los fondos `hacienda_job_uz` (FON-091), `castillo_canossa` (093), `metropolitan_tabernacle` (105, se le borró un micrófono moderno), `east_end_londres` (106), `celda_prision_s20` (112). Kit: 212 fondos, 267 objetos, 68 tocados, 42 accesorios; catalogo.json con 600 entradas.
-- No queda ninguna hoja ni fondo de la cola pendiente de cargar.
+- No queda ninguna hoja ni fondo de la cola pendiente de cargar. OJO: 18 tocados y 19 accesorios de tandas anteriores están en el kit pero SIN encajar en la figura (`ajustado: false`).
 - OPCIONAL: pedir la bestia de la tierra (Ap 13) y la placa "Santidad a Jehová", que no salieron como se pidieron.
 - SIGUE: efectos de sonido y músicas reales (los sintetizados no le gustaron).
 
@@ -100,3 +100,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 
 ### 29 dic 2026 (22:36) — Zacarías cerrado
 - Ernesto aclaró que el video de Zacarías era solo una prueba: no hay guion que aprobar ni video que terminar. No volver a proponerlo como pendiente.
+
+### 29 dic 2026 (22:45) — Skill actualizada
+- Se propuso a Ernesto la actualización de `shorts-figuras-blancas` (18 cambios: fondos en su propio artifact, reglas de guion, procedimiento de Gemini, listas al día, límite de 512 archivos). `skill/SKILL.md` de este repo sigue siendo la versión anterior: copiar la nueva cuando Ernesto la guarde.
+- `skill/codigo/lib.jsx` ya es la versión actual (capa `top`).

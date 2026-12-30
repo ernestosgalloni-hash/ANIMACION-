@@ -110,3 +110,5 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - `lib.jsx` tiene una capa nueva `back` (detrás del cuerpo, para el carcaj). Todavía no está en el kit.
 - `casco_filisteo_penacho` (TOC-07) también es imagen nueva de Gemini: corona de plumas sobre banda de bronce. Total: 18 tocados y 22 accesorios.
 - AL CARGAR, por el límite de 512 archivos: juntar las imágenes de `vista/` en una sola lámina (sprite) en vez de mover los 279 objetos a otro kit. Libera 74 archivos.
+- 23:14: Ernesto marcó 6 mal: tiara_babilonica, birrete_doctor, espada_cinto, grilletes, brazaletes_reina, bolsa_monedas. Rehechas: tiara sin la boca de abajo y menos alta; las otras 5 con imágenes nuevas de Gemini (TOC-08, ACC-04 a ACC-07). Falta su OK para cargar las 40.
+- REGLA: lo que va puesto se pide a Gemini exactamente de frente, sin que se vea el agujero ni el interior. Cinturones del ancho del cuerpo, con lo que cuelga incluido en la misma imagen. Brazaletes y grilletes van uno por muñeca, inclinados 8° como el brazo.

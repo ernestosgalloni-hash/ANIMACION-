@@ -56,15 +56,11 @@
  "espada_cinto": {
   "src": "espada_cinto.png",
   "layer": "body",
-  "ref": [
-   90,
-   461
-  ],
   "width": 94,
-  "refY": 100,
+  "refY": 63,
   "at": [
    0,
-   56
+   60
   ]
  },
  "collar_reina": {
@@ -90,8 +86,12 @@
  "brazaletes_reina": {
   "src": "brazaletes_reina.png",
   "layer": "top",
+  "ref": [
+   0,
+   1560
+  ],
   "width": 130,
-  "refY": 0.5,
+  "refY": 144,
   "at": [
    0,
    22
@@ -100,11 +100,15 @@
  "grilletes": {
   "src": "grilletes.png",
   "layer": "top",
-  "width": 112,
-  "refY": 100,
+  "ref": [
+   0,
+   1560
+  ],
+  "width": 130,
+  "refY": 144,
   "at": [
    0,
-   40
+   26
   ]
  },
  "escudo_israelita": {
@@ -150,11 +154,11 @@
  "bolsa_monedas": {
   "src": "bolsa_monedas.png",
   "layer": "body",
-  "width": 44,
-  "refY": 0.5,
+  "width": 94,
+  "refY": 54,
   "at": [
-   22,
-   58
+   0,
+   60
   ]
  },
  "baston_anciano": {

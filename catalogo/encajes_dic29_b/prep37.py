@@ -36,6 +36,9 @@ T.update(corona_reina=b(1.08,.36,.05),kidaris_persa=fw('kidaris_persa',1.1,.4,.0
  casco_asirio_conico=dict(kind='cavity',cav_poly=P([(37,201),(60,196),(83,201),(85,240),(92,254),(101,240),(103,201),(126,196),(147,201),(139,225),(142,265),(44,265),(43,225)]),grow=1,head=[92*K,216*K,66*K]),
  casco_israelita=dict(kind='cavity',cav_poly=P([(40,143),(62,139),(88,141),(86,178),(92,198),(100,203),(109,198),(114,178),(112,141),(140,139),(162,143),(156,190),(161,235),(161,275),(39,275),(40,235),(43,190)]),grow=1,head=[100*K,196*K,72*K]),
  corona_bizantina=dict(kind='cavity',cav_rect=[0,0,0,0],head=[111*K,180*K,75*K]))
+a=L('tiara_babilonica');y,x=xy(a);a[y>174+12*((x-64)/53.)**2,3]=0
+q=Image.fromarray(up(a,4));q=q.resize((q.width,int(q.height*.74)),Image.LANCZOS);sv('toc37','tiara_babilonica',np.array(q))
+T['tiara_babilonica']=dict(band=int(181*4*.74),ref=[11*4,117*4],ratio=1.1,depth=.42,sag=0)
 # --- nuevos de Gemini
 import glob
 def big(pat,n,s=2):
@@ -91,6 +94,40 @@ b1=Q.copy();b1[y>ln+4,3]=0;b1[(y>ln-14)&(x>150)&(x<460)&(y>120),3]=np.where((y>l
 b2=Q.copy();b2[y<=ln+3,3]=0;r=rot(b2,-30);acc('carcaj',r,layer='back',width=150*r.shape[1]/r.shape[0],refY=.4,at=[-22,-14])
 V=L('venda_ojos');V[150:,286:,3]=0;V[185:,:,3]=0;y,x=xy(V);V[(x>=88)&(x<=468)&(y>150-14*((x-278)/190.)**2),3]=0;acc('venda_ojos',V,layer='face',crop_x=[88,468],ref=[88,468],width=93,refY=88,at=[0,-98])
 acc('pipa',L('pipa'),layer='face',ref=[492,519],width=2.4,refY=26,at=[4,-72])
+# --- rehechos (Ernesto, 29 dic): de frente, a medida del cuerpo y de los brazos
+def big2(pat,s,thr=60):
+    f=glob.glob('/tmp/claude-tool-results/*/mcp-Google_Drive-blob-'+pat+'*')[0];q=Image.open(f).convert('RGB');vw={1024:1024}.get(q.width,2576 if q.width>1.3*q.height else 1932);print(pat,q.size,vw);im=np.array(q.resize((int(vw*s),int(q.height*vw/q.width*s)),Image.LANCZOS)).astype(float)
+    bg=np.median(im[:6].reshape(-1,3),0);d=np.abs(im-bg).max(2);near=d<16;l,k=ndimage.label(near);z=ndimage.sum(near,l,range(1,k+1));out=np.isin(l,np.where(z>thr)[0]+1)
+    al=np.clip((d-10)/60,0,1);ed=ndimage.binary_dilation(out,iterations=3);A_=np.where(out,0,np.where(ed,al,1))
+    rgb=np.where((ed&(A_>0))[...,None],((im-bg*(1-A_[...,None]))/np.maximum(A_,.2)[...,None]).clip(0,255),im)
+    return np.dstack([rgb,A_*255])
+# birrete: enderezar la base (venia curvada hacia abajo)
+Z=big2('1798597129794',1);u=(np.arange(Z.shape[1])-512)/260.;Sx=74*np.clip(1-u**2,0,1);yo=np.arange(Z.shape[0]);O=np.zeros_like(Z)
+for X in range(Z.shape[1]):
+    s=Sx[X];ys=np.interp(yo,[0,400,650-s,1023-s,1023],[0,400,650,1023,1023])
+    for ch in range(4): O[:,X,ch]=np.interp(ys,yo,Z[:,X,ch])
+sv('toc37','birrete_doctor',O);T['birrete_doctor']=dict(band=694,ref=[254,770],ratio=1.1,depth=.42,sag=0)
+# espada al cinto y bolsa: cinturon del ancho del cuerpo
+a=big2('1798597130578',.6);a=a[int(795*.6):int(1785*.6),int(140*.6):int(1792*.6)]
+acc('espada_cinto',a,layer='body',width=94,refY=int(105*.6),at=[0,60])
+a=big2('1798597241541',.6);a=a[int(712*.6):int(1735*.6),int(45*.6):int(1885*.6)]
+acc('bolsa_monedas',a,layer='body',width=94,refY=int(90*.6),at=[0,60])
+# brazaletes y grilletes: uno por muñeca, inclinados como el brazo
+px=12
+def cuffs(im,w,cy,H,extra=None):
+    c=Image.new('RGBA',(130*px,H*px))
+    if extra: extra(c)
+    q=im.resize((int(w*px),int(im.height*w*px/im.width)),Image.LANCZOS)
+    for sg in(-1,1):
+        r=(q if sg<0 else q.transpose(Image.FLIP_LEFT_RIGHT)).rotate(sg*8,expand=True,resample=Image.BICUBIC)
+        c.alpha_composite(r,(int((65+sg*47.5)*px-r.width/2),int(cy*px-r.height/2)))
+    return np.array(c)
+b=tight(Image.fromarray(big2('1798597217552',.5).astype(np.uint8)))
+acc('brazaletes_reina',cuffs(b,27,12,24),layer='top',ref=[0,130*px],width=130,refY=12*px,at=[0,22])
+G=big2('1798597131399',.5,25).astype(np.uint8);cu=tight(Image.fromarray(G[232:364,95:455]));ch=Image.fromarray(G[366:622,340:950])
+def cad(c):
+    w=int(105*px);k=ch.resize((w,int(ch.height*w/ch.width*.85)),Image.LANCZOS);c.alpha_composite(k,(int(65*px-w/2),int(14*px)))
+acc('grilletes',cuffs(cu,27,12,60,cad),layer='top',ref=[0,130*px],width=130,refY=12*px,at=[0,26])
 # filacteria de la frente: caja en foto + correa
 B=poly(L('filacterias'),[(163,14),(213,6),(272,36),(272,84),(303,98),(303,142),(246,174),(126,131),(126,92),(163,72)])
 B=tight(Image.fromarray(B));px=10;c=Image.new('RGBA',(860,300));

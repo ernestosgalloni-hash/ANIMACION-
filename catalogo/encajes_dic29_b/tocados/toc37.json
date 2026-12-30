@@ -20,14 +20,14 @@
  },
  "tiara_babilonica": {
   "src": "tiara_babilonica.png",
-  "band": "bottom",
+  "band": 535,
   "ref": [
-   24,
-   359
+   44,
+   468
   ],
   "ratio": 1.1,
-  "depth": 0.4,
-  "sag": 0.05
+  "depth": 0.42,
+  "sag": 0
  },
  "corona_sacro_imperio": {
   "src": "corona_sacro_imperio.png",
@@ -50,10 +50,13 @@
  },
  "birrete_doctor": {
   "src": "birrete_doctor.png",
-  "band": "bottom",
-  "ref": "auto",
-  "ratio": 1.12,
-  "depth": 0.38,
+  "band": 694,
+  "ref": [
+   254,
+   770
+  ],
+  "ratio": 1.1,
+  "depth": 0.42,
   "sag": 0
  },
  "diadema_helenistica": {

@@ -34,11 +34,8 @@ Shorts animados (1080×1920, 30 fps) de historia cristiana, de Génesis a hoy, c
 
 ## Estado actual (29 de diciembre de 2026)
 
-- **Kit:** 212 fondos (en su propio artifact), 267 objetos, 68 tocados y 42 accesorios. Todo lo pedido a Gemini está cargado.
-- **Pendientes:**
-  - encajar en la figura 18 tocados y 19 accesorios (`ajustado: false` en `catalogo.json`); el gorro de Zuinglio vino con pelo y hay que pedirlo de nuevo;
-  - reemplazar efectos y músicas sintetizados por grabaciones reales;
-  - el kit principal tiene 498 de 512 archivos: dividirlo antes de sumar más de 14.
+- **Kit:** 218 fondos (en su propio artifact), 272 objetos, 68 tocados y 45 accesorios, todos encajados. Las imágenes están completas.
+- **Pendiente:** reemplazar efectos y músicas sintetizados por grabaciones reales.
 - **Zacarías:** era solo una prueba, cerrado.
 - El detalle está en `ESTADO.md`.
 

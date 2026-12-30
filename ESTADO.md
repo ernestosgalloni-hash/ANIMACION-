@@ -112,3 +112,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - AL CARGAR, por el límite de 512 archivos: juntar las imágenes de `vista/` en una sola lámina (sprite) en vez de mover los 279 objetos a otro kit. Libera 74 archivos.
 - 23:14: Ernesto marcó 6 mal: tiara_babilonica, birrete_doctor, espada_cinto, grilletes, brazaletes_reina, bolsa_monedas. Rehechas: tiara sin la boca de abajo y menos alta; las otras 5 con imágenes nuevas de Gemini (TOC-08, ACC-04 a ACC-07). Falta su OK para cargar las 40.
 - REGLA: lo que va puesto se pide a Gemini exactamente de frente, sin que se vea el agujero ni el interior. Cinturones del ancho del cuerpo, con lo que cuelga incluido en la misma imagen. Brazaletes y grilletes van uno por muñeca, inclinados 8° como el brazo.
+
+### 29 dic 2026 (23:45) — Kit de imágenes completo
+- Cargados los 40 encajes (18 tocados y 22 accesorios) y 12 imágenes nuevas: fondos constantinopla_bizantina, jerusalen_olivos_siglo1, bodas_cana, incendio_roma_neron, reconstruccion_templo_zorobabel y arca_monte_ararat (FON-177 a 182); seres bestia_tierra, macho_cabrio_daniel8 y caballo_blanco/rojo/negro/palido (SER-04 a 06). `turbante_sumo_sacerdote` rehecho con la placa קדש ליהוה (TOC-09; el texto se graba por código, Gemini no escribe bien hebreo).
+- Totales: 218 fondos, 272 objetos, 68 tocados y 45 accesorios, todos encajados (ya no existe `ajustado: false`). catalogo.json: 615 entradas.
+- `vista/*.jpg` ya no existe: las muestras están juntas en `vistas.jpg` (12 columnas de 270x360, tocados y después accesorios, en orden alfabético). El kit principal quedó en 434 de 512 archivos.
+- La capa nueva `back` de `photoAcc` (detrás del cuerpo) es para el carcaj.
+- SIGUE: solo sonidos y músicas reales. La skill propuesta el 29 a las 22:43 dice todavía "sin encajar" y "498 archivos": actualizarla.

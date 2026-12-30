@@ -48,6 +48,8 @@ Z=big('1798595176113','z');y,x=xy(Z);Z[(np.abs(x-482)<297)&(y>621.5+28.5*((x-482
 T['gorro_zuinglio']=dict(band=645,ref=[150,815],ratio=1.16,depth=.42,sag=0)
 Z=big('1798595176710','c');sv('toc37','casco_centurion',Z);H=lambda p:[(a/2,b/2) for a,b in p]
 T['casco_centurion']=dict(kind='cavity',cav_poly=H([(718,1156),(1216,1156),(1214,1290),(1150,1365),(1146,1445),(786,1445),(782,1365),(722,1290)]),grow=1,head=[483,664,166])
+Z=big('1798595594603','f');y,x=xy(Z);Z[(np.abs(x-483)<275)&(y>699+50*((x-483)/262.)**2),3]=0;sv('toc37','casco_filisteo_penacho',Z)
+T['casco_filisteo_penacho']=dict(band=735,ref=[222,746],ratio=1.1,depth=.45,sag=0)
 # --- accesorios
 def acc(n,a,**k): sv('acc37',n,a);A[n]=dict(src=n+'.png',**k)
 a=L('talit');a[48:182,100:138,3]=0;acc('talit',up(a),layer='body',ref=[30*K,210*K],width=106,refY=45*K,at=[0,-32])

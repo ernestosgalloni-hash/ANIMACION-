@@ -385,5 +385,16 @@
    664,
    166
   ]
+ },
+ "casco_filisteo_penacho": {
+  "src": "casco_filisteo_penacho.png",
+  "band": 735,
+  "ref": [
+   222,
+   746
+  ],
+  "ratio": 1.1,
+  "depth": 0.45,
+  "sag": 0
  }
 }

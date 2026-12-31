@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit de shorts — efectos</title>
+<meta name="claude:search" content="Biblioteca de 347 efectos de sonido para shorts animados, ordenados por categoría. Se toca cada uno para escucharlo, se busca por nombre y se marcan los que no sirven para copiar la lista. Tablero claro y oscuro con filas de botones de reproducir.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--p:light-dark(#fff,#22272b);--ink:light-dark(#111,#f2f4f5);--mut:light-dark(#4a5258,#a9b2b8);--red:light-dark(#d81f15,#ff5a4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip}
+main,.in{max-width:1100px;margin:auto;padding:0 16px}
+h1{font-size:34px;line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}h2{font-size:22px;margin:32px 0 10px;line-height:1.1}h2 small{color:var(--mut);font-weight:400;font-size:16px}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>header{background:#111;color:#fff;padding:26px 0 20px}header p{margin:0;color:#c9d0d4;max-width:60ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}.bar .in{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 180px;height:44px;border:0;border-radius:6px;background:var(--p);padding:0 14px}
+.bar button{height:44px;border:0;border-radius:6px;padding:0 16px;background:var(--red);color:light-dark(#fff,#111);font-weight:600}
+#msg{width:100%;margin:0;font-size:14px;color:var(--mut)}#msg:empty{display:none}#txt{width:100%;height:70px;border:0;border-radius:6px;padding:10px;background:var(--p);color:inherit;font:inherit}</style>
+<header><div class="in"><h1>347 efectos de sonido</h1><p>Tocá un efecto para escucharlo. Si no te gusta, tocá la cruz. Al final copiá la lista y pegala en el chat.</p></div></header>
+<div class="bar"><div class="in"><input id="q" type="search" placeholder="Buscar: trueno, espada, agua…" aria-label="Buscar efecto"><button id="cp">Copiar descartados (<span id="n">0</span>)</button><p id="msg" role="status"></p><textarea id="txt" hidden readonly aria-label="Lista de descartados"></textarea></div></div>
+<style>.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px}
+.r{display:flex;background:var(--p);border-radius:6px;overflow:hidden}.r .pl{flex:1;display:flex;gap:10px;align-items:center;min-height:52px;border:0;background:linear-gradient(var(--red),var(--red)) 0 100%/var(--w,0%) 4px no-repeat;text-align:start;padding:6px 12px;cursor:pointer}
+.r i{font-style:normal;color:var(--mut);font-size:14px;width:28px;flex:none}.r b{flex:1;font-weight:500;line-height:1.2}.r u{text-decoration:none;color:var(--mut);font-size:13px;flex:none}
+.r .x{width:48px;border:0;border-inline-start:1px solid var(--bg);background:none;font-size:20px;color:var(--mut);cursor:pointer}.r.no .x{background:var(--red);color:light-dark(#fff,#111)}.r.no b{text-decoration:line-through;color:var(--mut)}.r.ld b::after{content:" · cargando"; color:var(--mut)}
+footer{padding:36px 0 50px;color:var(--mut);font-size:14px}</style>
+<main id="m"><p>Cargando la lista…</p></main>
+<footer><div class="in">Grabaciones del paquete Sonniss GDC 2026: uso comercial de por vida y sin dar crédito. No se pueden vender sueltas ni usar para entrenar inteligencia artificial.</div></footer>
+<script>{
+const $=i=>document.getElementById(i),K='sfx-descartados',packs={},url={},au=new Audio();let L=[],no=new Set(),cur=null;
+try{no=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const count=()=>{$('n').textContent=no.size};
+function draw(){const q=$('q').value.trim().toLowerCase(),n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),c={};
+ for(const e of L)if(!q||n(e.nombre+' '+e.cat+' '+e.num).includes(n(q)))(c[e.cat]??=[]).push(e);
+ $('m').innerHTML=Object.keys(c).sort().map(k=>`<h2>${esc(k)} <small>${c[k].length}</small></h2><div class="g">${c[k].map(e=>`<div class="r${no.has(e.id)?' no':''}" data-id="${esc(e.id)}"><button class="pl"><i>${e.num}</i><b>${esc(e.nombre)}</b><u>${e.dur.toFixed(1).replace('.',',')} s</u></button><button class="x" aria-label="Descartar ${esc(e.nombre)}" aria-pressed="${no.has(e.id)}">×</button></div>`).join('')}</div>`).join('')||'<p>No hay efectos con ese nombre.</p>'}
+const load=p=>packs[p]??=fetch(p).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete packs[p];throw e});
+async function play(row,e){if(cur===row&&!au.paused){au.pause();return}
+ if(cur)cur.style.removeProperty('--w');cur=row;
+ try{if(!url[e.id]){row.classList.add('ld');const d=(await load(e.pack))[e.id];url[e.id]=URL.createObjectURL(new Blob([Uint8Array.from(atob(d),c=>c.charCodeAt(0))],{type:'audio/mpeg'}))}
+ if(cur!==row)return;au.src=url[e.id];await au.play();$('msg').textContent=''}
+ catch(x){if(x&&x.name==='AbortError')return;$('msg').textContent=x&&x.name==='NotAllowedError'?'Ya cargó: tocalo otra vez para escucharlo.':'No se pudo cargar ese efecto. Probá de nuevo.'}finally{row.classList.remove('ld')}}
+au.addEventListener('timeupdate',()=>{cur&&au.duration&&cur.style.setProperty('--w',au.currentTime/au.duration*100+'%')});
+au.addEventListener('ended',()=>cur&&cur.style.removeProperty('--w'));
+$('m').addEventListener('click',ev=>{const r=ev.target.closest('.r');if(!r)return;const e=L.find(x=>x.id===r.dataset.id);
+ if(ev.target.closest('.x')){const on=!no.has(e.id);on?no.add(e.id):no.delete(e.id);r.classList.toggle('no',on);ev.target.closest('.x').setAttribute('aria-pressed',on);try{localStorage.setItem(K,JSON.stringify([...no]))}catch(z){}count()}else play(r,e)});
+$('q').addEventListener('input',draw);
+$('cp').addEventListener('click',async()=>{if(!no.size){$('msg').textContent='Todavía no descartaste ninguno.';return}
+ const t='Descartar: '+L.filter(e=>no.has(e.id)).map(e=>e.num+' '+e.nombre).join(', ');
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Lista copiada. Pegala en el chat.'}catch(e){$('txt').hidden=false;$('txt').value=t;$('txt').select();$('msg').textContent='Copiá este texto y pegalo en el chat.'}});
+fetch('efectos.json').then(r=>r.json()).then(d=>{L=d;draw();count()}).catch(()=>{$('m').innerHTML='<p>No se pudo cargar la lista. Recargá la página.</p>'});
+}</script></body></html>

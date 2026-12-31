@@ -127,3 +127,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Biblioteca de audio de YouTube: descartada, porque también publica en Instagram y TikTok.
 - Cómo se bajó: Google frena los zips originales; se copiaron al Drive de Ernesto y se leyeron desde el servidor de Composio. Las copias quedaron en su papelera.
 - SIGUE: OK de Ernesto sobre la muestra, cargar al kit, buscar los efectos que el paquete no trae y las músicas.
+
+### 30 dic 2026 (21:15) — Los 347 efectos en un artifact propio
+- Ernesto pidió procesar TODOS los del paquete. Están en el artifact privado "Kit de shorts — efectos" (slug cc0d20c0-90db-4165-b189-eb9fff8a2dc4), donde él los escucha y marca los que descarta (botón "Copiar descartados").
+- `efectos.json` = lista (id, num, nombre, cat, dur, tipo, fuente, pack). El sonido está en `packs/<categoria>_<n>.json` como {id: mp3 en base64}: bajar solo los packs necesarios con read_file (max_bytes 4194304) y decodificar.
+- Ambientes recortados a 12 s. Los números de esta página son los definitivos (los de muestra_efectos.mp3 eran otra cuenta). En el Drive de Ernesto quedan efectos_kit.zip y efectos_resto_1 a 3.zip.
+- NO subir los mp3 a este repo (es público).
+- SIGUE: lista de descartados, apuntar la librería y la skill a estos efectos, y buscar lo que no trae el paquete (shofar, coro, arpa, órgano, martillazo, piedra que rueda) y las músicas.

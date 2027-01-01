@@ -156,3 +156,8 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Nivel medido en la referencia: la base (música) queda ~18 dB debajo de la voz; barridos claramente audibles (NIVEL barrido -21, música vol 0.4).
 - 01/01 01:00: Ernesto: los efectos buenos (espadas, trueno, tilde) "le daban vida al video" y habían quedado muy bajos. REGLA: los efectos PROTAGONISTAS (trueno, espadas, golpe de luz, tilde) van fuertes (vol 0.5, unos 8 dB debajo de la voz) y caen apenas termina la frase, con una `pausa` corta (16 a 34 frames) donde la música sigue. Los secundarios (pop, barrido, X) pueden ir sobre la voz, más bajos. Nunca bajar todo parejo. Prueba v8.
 - 01/01 01:00: **v8 APROBADA** ("mucho mejor"). No hacer más pruebas de sonido. Cargado al kit: lib.jsx, nivelar.py, vo_beats.py, sfx_reales.py y el ejemplo prueba_sonido. Falta el cambio de la skill: Ernesto quiere sumar "2 cosas más" y todavía no dijo cuáles.
+- 01/01 01:10: Ernesto pidió para la skill: animaciones e interacciones CREATIVAS y efectos de sonido variados; "no quiero que sea todo repetitivo". Propuesta enviada (sección "Creatividad y variedad" + reglas de mezcla v8); falta saber si la guardó.
+
+## Registro de variedad (leer antes de cada video; no repetir lo de los últimos tres)
+| Video | Interacciones | Transiciones | Efectos protagonistas |
+|---|---|---|---|

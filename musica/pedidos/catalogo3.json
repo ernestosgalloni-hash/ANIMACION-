@@ -1,0 +1,39 @@
+{
+ "dur": 64,
+ "semillas": [
+  3,
+  4,
+  5
+ ],
+ "modelos": [
+  "ACE-Step/acestep-v15-xl-turbo-diffusers"
+ ],
+ "base": "film score recorded by a live symphony orchestra in a large hall, Hollywood historical drama soundtrack, acoustic orchestral instruments only, wide dynamic range, serious and elegant tone, instrumental",
+ "pistas": {
+  "triunfo": {
+   "p": "noble victorious orchestral finale, warm french horns carrying a broad melody, soaring legato violins, rolling timpani, moving and dignified",
+   "bpm": 84,
+   "tono": "D major"
+  },
+  "epica": {
+   "p": "epic heroic orchestral theme, low strings ostinato building, french horns and trombones, cinematic taiko ensemble, grand and serious",
+   "bpm": 96,
+   "tono": "D minor"
+  },
+  "batalla": {
+   "p": "ancient battle orchestral action cue, pounding war drums and taikos, aggressive low brass, fast staccato cellos, dark and brutal",
+   "bpm": 126,
+   "tono": "C minor"
+  },
+  "persecucion": {
+   "p": "urgent chase orchestral action cue, fast spiccato violins and cellos, driving taiko and frame drums, tense low brass hits",
+   "bpm": 138,
+   "tono": "E minor"
+  },
+  "alegria": {
+   "p": "gentle joyful orchestral cue, light woodwinds and pizzicato strings, warm legato violins, tender relief and happiness",
+   "bpm": 92,
+   "tono": "G major"
+  }
+ }
+}

@@ -174,3 +174,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - 01/01 16:10: Ernesto: voz y tono "muchísimo mejor". Dos correcciones de guion: (1) después de la pregunta del gancho NO va "Sí": entra directo la explicación ("Está en Génesis tres..."); (2) la pregunta final no sonaba a pregunta (medido: bajaba 4,6 semitonos). Regla: la pregunta de cierre se escribe de las que se contestan con sí o no ("¿Sabés por qué, si...?"), que suben; las de "¿por qué...?" solas bajan. `generar.py` ahora mide si las preguntas suben y lo usa para elegir la toma.
 - 01/01 16:05: Ernesto pidió sacar del repo el guion, los pedidos y los audios de ese video: eran solo pruebas. No retomarlo ni usarlo de ejemplo. Lo que queda son las reglas de voz y de escritura.
 - 01/01 17:00: CALIDAD (idea de Ernesto, por los juegos hechos con Claude: texturas, iluminación, realismo). Prueba de la misma escena en `pruebas/calidad/`: A = `luz.jsx` (filtros de luz, tela, sombra y revelado sobre las figuras actuales) y B = `tres.jsx` (personajes en 3D con three.js y @remotion/three: tela con pliegues, metal, escamas, sombra real, misma figura blanca sin cara). Render con `--gl=swangle`. Tiempos para 30 cuadros en esta máquina: hoy 9 s, A 42 s, B 117 s. Enviadas las imágenes; falta que elija. El kit y la skill NO se tocaron.
+
+## Calidad visual: se queda el 2D (1/1/2027)
+- **Ernesto descartó el 3D** ("me gustó más el 2D"). No volver a proponerlo; se sacó `tres.jsx`.
+- Camino elegido: luz y textura sobre las figuras 2D, `pruebas/calidad/luz.jsx` (`Iluminar` por personaje + `Cine` para la escena; el fondo va en la prop `fondo`). Escena de prueba de 5 s en `calidad.jsx` (composición `A`).
+- Tarda: 150 cuadros = 302 s contra 35 s sin luz (2 núcleos).
+- Detectado: el rubor de `verguenza` se dibuja encima del casco (falta corregir en `Actor`).
+- **Pendiente de su visto bueno.** Kit y skill sin tocar.

@@ -1,0 +1,37 @@
+{
+ "modo": "disenar",
+ "maquinas": 6,
+ "texto": "Hace casi dos mil años, un grupo de personas comunes cambió la historia para siempre. No tenían ejércitos, ni dinero, ni poder. ¿Cómo lo lograron? Vamos a verlo paso a paso.",
+ "candidatas": [
+  {
+   "id": "a",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 28 years old, warm baritone, clear diction, confident and curious storyteller, lively medium-fast pace, natural documentary narration.",
+   "semilla": 11
+  },
+  {
+   "id": "b",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, calm authority, expressive documentary narrator, steady medium pace.",
+   "semilla": 22
+  },
+  {
+   "id": "c",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 24 years old, bright tenor, energetic and friendly science communicator, dynamic intonation, quick pace, smiling tone.",
+   "semilla": 33
+  },
+  {
+   "id": "d",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 45 years old, slightly raspy low voice, wise and engaging storyteller, measured pace with strong emphasis on key words.",
+   "semilla": 44
+  },
+  {
+   "id": "e",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Female, 28 years old, warm mezzo voice, clear diction, curious and engaging educational narrator, lively medium pace.",
+   "semilla": 55
+  },
+  {
+   "id": "f",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 30 years old, smooth mid-range voice, conversational and natural like explaining something to a friend, expressive intonation, medium-fast pace.",
+   "semilla": 66
+  }
+ ]
+}

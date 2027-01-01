@@ -161,3 +161,4 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 ## Registro de variedad (leer antes de cada video; no repetir lo de los últimos tres)
 | Video | Interacciones | Transiciones | Efectos protagonistas |
 |---|---|---|---|
+- 01/01 01:20: VOZ. Ernesto quiere que la genere Claude con el modelo de Voicebox (Qwen3-TTS; en Multiagent Core: `speak` + `get_media`) y estandarizarla para que salga siempre igual. Causa de que varíe (leído en `tools/tts/beats.py` de multiagent-core): no se fija la semilla, cada frase sale en otra máquina y la muestra es de charla (59 s, dos grabaciones unidas). PROPUESTA sin aplicar: una muestra maestra fija de 10-15 s en tono de narrador, semilla y parámetros fijos, y control automático por frase (tono, velocidad, volumen; rehacer la que se aparte). Falta que elija qué voz y autorice tocar Multiagent Core. Prueba `voz-9661798e-8bd1` seguía en curso a los 16 min.

@@ -139,3 +139,4 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Claude Duet armó la tabla de 34 efectos con 2 opciones cada uno: `audio/efectos_cc0/tabla.csv`. La carpeta de Drive "Efectos CC0" (1mT0rtK63slMmE-4eOJ2z5SMwY2DlJriw) tiene solo la tabla, sin audios.
 - Freesound bloquea (403) las descargas automáticas desde el servidor después de unas pocas: NO insistir. Camino: bajarlos con la cuenta de Ernesto (en su Chrome o a mano) y dejarlos en esa carpeta de Drive.
 - Licencia comprobada por mí en la página solo en los efectos 1 a 3 (CC0); el resto, según la tabla. Comprobarla al bajar cada uno.
+- 31/12 21:35: propuesta a Ernesto la skill con los 347 efectos reales (sección "Efectos reales" + `audio/herramientas/sfx_reales.py`, probado). Los de la tabla CC0 no están incluidos: falta bajarlos. `skill/SKILL.md` = la versión guardada hasta ahora, sin esa sección; volver a copiarla cuando la guarde.

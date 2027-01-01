@@ -911,7 +911,7 @@ export const Camera = ({zoom = [1, 1.08], shakes = [], dur, children}) => {
 };
 /** Transición whip-pan: la escena entra con barrido + blur en los primeros frames y sale igual */
 // Cambio de escena por defecto: la escena nueva aparece encima de la anterior. La anterior tiene que durar `n` frames mas.
-export const Fade = ({n = 16, children}) => { const f = useCurrentFrame(); return <AbsoluteFill style={{opacity: interpolate(f, [0, n], [0, 1], {...cl, easing: Easing.inOut(Easing.quad)})}}>{children}</AbsoluteFill>; };
+export const Fade = ({n = 12, children}) => { const f = useCurrentFrame(); return <AbsoluteFill style={{opacity: interpolate(f, [0, n], [0, 1], {...cl, easing: Easing.inOut(Easing.quad)})}}>{children}</AbsoluteFill>; };
 export const Whip = ({dur, dir = 'up', inF = 8, outF = 8, children}) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [0, inF], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});

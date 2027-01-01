@@ -3,10 +3,10 @@ import {registerRoot, Composition, AbsoluteFill, Sequence, Audio, staticFile, us
 import {Bg, Figure, Pop, Camera, Fade, Title, RedX, Check, Sfx, ramp} from './lib';
 import TL from './demo_tl.json';
 const b = (k) => TL[k].start;
-const Esc = ({de, a, kind, children}) => <Sequence from={de} durationInFrames={a - de + 16}><Fade n={de ? 16 : 1}><Bg kind={kind} /><Camera dur={a - de}>{children}</Camera></Fade></Sequence>;
+const Esc = ({de, a, kind, children}) => <Sequence from={de} durationInFrames={a - de + 12}><Fade n={de ? 12 : 1}><Bg kind={kind} /><Camera dur={a - de}>{children}</Camera></Fade></Sequence>;
 const Rayo = ({at}) => { const k = useCurrentFrame() - at; return k < 0 || k > 9 ? null : <AbsoluteFill style={{background: '#fff', opacity: [1, .9, .25, .8, .5, .35, .2, .1, .05, 0][k]}} />; };
 const Choque = ({at, x, y}) => { const k = useCurrentFrame() - at; return k < 0 || k > 8 ? null : <div style={{position: 'absolute', left: x - 90, top: y - 90, width: 180, height: 180, borderRadius: 90, background: 'radial-gradient(circle,#fff,#FFD45E 40%,transparent 70%)', transform: `scale(${1 + k * .15})`, opacity: 1 - k / 9}} />; };
-const Golpes = () => { const f = useCurrentFrame(); const hits = [30, 74]; const d = Math.max(0, ...hits.map((h) => Math.max(0, 1 - Math.abs(f - h) / 8))); return <>
+const Golpes = () => { const f = useCurrentFrame(); const hits = [26, 58]; const d = Math.max(0, ...hits.map((h) => Math.max(0, 1 - Math.abs(f - h) / 8))); return <>
   <Figure x={360 + d * 90} y={1150} s={2.1} pose="point" dress={{type: 'armor', c1: '#8C8F96', c2: '#7A1F2B'}} /><Figure x={740 - d * 90} y={1150} s={2.1} flip pose="point" dress={{type: 'armor', c1: '#6B5A3A', c2: '#2F4F9E'}} />
   {hits.map((h) => <React.Fragment key={h}><Choque at={h} x={550} y={1120} /><Sfx at={h} name="129_espada_choque_metal" vol={h === 30 ? 0.35 : 0.25} /></React.Fragment>)}</>; };
 const T = ({at, children, y = 420}) => <><Title at={at} y={y} size={92}>{children}</Title></>;

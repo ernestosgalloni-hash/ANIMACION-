@@ -10,7 +10,7 @@ from scipy.signal import lfilter, resample_poly
 from math import gcd
 SR = 48000
 # nivel maximo (200 ms, dB ponderados) con vol=0.4; la voz queda en torno a -14
-NIVEL = {'transicion': -33, 'icono': -31, 'trueno': -25, 'golpe': -24, 'interfaz': -28, 'barrido': -21, 'subida': -30, 'largo': -28, 'ambiente': -36}
+NIVEL = {'transicion': -33, 'icono': -26, 'trueno': -25, 'golpe': -24, 'interfaz': -28, 'barrido': -21, 'subida': -30, 'largo': -28, 'ambiente': -36}
 COLA = {'transicion': 1.3, 'icono': 0.8, 'trueno': 4, 'golpe': 1.6, 'interfaz': 0.9, 'barrido': 1.0, 'subida': 9, 'largo': 2.8, 'ambiente': 99}
 TIPOS = [('barrido', r'^t_barrido'), ('transicion', r'^t_'), ('icono', r'^i_'),
   ('trueno', r'trueno|^32_|^86_'),

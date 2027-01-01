@@ -16,11 +16,16 @@ def parecido(w, sr, t):   # se le pasa el audio ya leido a 16 kHz: evita el lect
         x = librosa.resample(w.astype('float32'), orig_sr=sr, target_sr=16000)
         return difflib.SequenceMatcher(None, norm(t), norm(' '.join(s.text for s in W.transcribe(x, language='es', beam_size=1)[0]))).ratio()
     except Exception as e: print('control no disponible:', e, flush=True); return 1.0
-D = P['modo'] == 'disenar'; L = (P['candidatas'] if D else P.get('bloques') or P['beats'])[shard::P.get('maquinas', 6)]
+D = P['modo'] == 'disenar'; L = (P['candidatas'] if D else P.get('bloques', []) * len(P.get('variantes', [1])) or P['beats'])[shard::P.get('maquinas', 6)]
 if not L: sys.exit()
 M = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-' + ('VoiceDesign' if D else 'Base'), device_map='cpu', dtype=torch.bfloat16 if re.search('avx512_bf16|amx_bf16', Path('/proc/cpuinfo').read_text()) else torch.float32)   # sin esas instrucciones, bfloat16 tarda 50 veces mas
 clon = lambda v: M.create_voice_clone_prompt(ref_audio=f"voz/{v}.wav", ref_text=Path(f"voz/{v}.txt").read_text(encoding='utf-8').strip())
-if not D: pr = clon(P['voz'])
+def voz(v, timbre=None):   # timbre = otra muestra de la que se toma la identidad; v pone la forma de hablar
+    a = clon(v)
+    if timbre:
+        for i, j in zip(a, clon(timbre)): i.ref_spk_embedding = j.ref_spk_embedding
+    return a
+if not D: pr = voz(P['voz'], P.get('timbre'))
 def medir(x, sr):   # tono tipico (Hz) y segundos hablados
     y = librosa.resample(np.asarray(x, dtype='float32'), orig_sr=sr, target_sr=16000); f = librosa.pyin(y, fmin=60, fmax=300, sr=16000)[0]; f = f[~np.isnan(f)]
     return float(np.median(f)) if len(f) else 0.0, sum(b - a for a, b in librosa.effects.split(y, top_db=35)) / 16000
@@ -49,7 +54,9 @@ def partir(x, sr, bs):   # corta un bloque dicho de corrido en sus frases, en el
         z = np.abs(y[int(a * 16000):int(b * 16000)]); h = np.convolve(z, np.ones(320) / 320, 'same'); cor.append(a + int(h.argmin()) / 16000)
     cor.append(len(x) / sr); return [x[int(a * sr):int(b * sr)] for a, b in zip(cor, cor[1:])]
 if P.get('bloques') and not D:   # MODO NORMAL: varias frases de corrido, para que la voz suba entre ellas y baje recien al cerrar la idea
-    for n, ids in list(enumerate(P['bloques']))[shard::P.get('maquinas', 6)]:
+    base = out
+    for V, (n, ids) in [(v, b) for v in P.get('variantes', [None]) for b in enumerate(P['bloques'])][shard::P.get('maquinas', 6)]:
+        if V: pr = voz(V['voz'], V.get('timbre')); out = base / V['id']; out.mkdir(exist_ok=True)
         bs = [next(b for b in P['beats'] if b['id'] == i) for i in ids]; t = ' '.join(b['text'] for b in bs); op = []
         for k in range(P.get('tomas', 4)):
             s = P['semilla'] + k * 1000; torch.manual_seed(s); t0 = time.time()

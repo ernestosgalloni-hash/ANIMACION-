@@ -29,7 +29,11 @@ export const ramp = (f, a, b, ease = Easing.out(Easing.cubic)) => interpolate(f,
 // Pistas separadas: nivelar.py renderiza voz, efectos y musica por su lado y baja los efectos mientras se habla.
 const PISTA = (getInputProps() || {}).pista;
 export const Voz = ({tl}) => PISTA && PISTA !== 'voz' ? null : <>{Object.entries(tl).filter(([k]) => k !== '_total').map(([k, v]) => <Sequence key={k} from={v.start} layout="none"><Audio src={staticFile(v.file)} /></Sequence>)}</>;
-export const Musica = ({name = 'default', vol = 0.13}) => PISTA && PISTA !== 'musica' ? null : <Audio loop src={staticFile(`music/${name}.wav`)} volume={vol} />;
+const curva = (de, a, vol, sube, ent, sal) => (f) => (vol + (sube - vol) * Math.min(1, f / Math.max(1, a - de))) * Math.min(1, ent ? f / ent : 1, sal ? Math.max(0, (a - de - f) / sal) : 1);
+/** Musica por tramos: `de`/`a` = frames donde suena; va de `vol` a `sube` (crece la tension); ent/sal = fundidos. Cortarla en seco (sal=3) antes del momento clave llama mas la atencion que cualquier efecto. */
+export const Musica = ({name = 'default', vol = 0.13, sube = vol, de = 0, a = 1200, ent = 10, sal = 20}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`music/${name}.wav`)} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
+/** Ambiente del lugar (lluvia, gente, pajaros): uno por escena, siempre de fondo. Cambiarlo en cada corte renueva la atencion sin sumar golpes. */
+export const Ambiente = ({name, de, a, vol = 0.45, sube = vol, ent = 8, sal = 12, desde = 0}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={desde || undefined} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
 // `at` = frame en que se VE el golpe. El archivo arranca antes lo que tarda en sonar (sfx_meta.json, lo genera nivelar.py).
 // `hit` = para subidas de tension: el frame en que tiene que llegar arriba.
 export const Sfx = ({at, name, vol = 0.4, len, hit}) => {

@@ -7,7 +7,12 @@ pedir.update(ALIAS); pedir.update({x: x for x in extra})
 falta = sorted({E[i]['pack'] for i in pedir.values()} - {p for p in {e['pack'] for e in E.values()} if os.path.exists(f'{D}/{p}')})
 if falta: print('Bajar primero:', falta)
 # versiones suaves: transiciones (t_) e iconos (i_), sin agudos y con entrada gradual
-SUAVES = {'t_barrido1': ('04_whoosh_corto', 'lowpass=f=7000'), 't_barrido2': ('04_whoosh_corto', 'asetrate=40320,aresample=48000,lowpass=f=7000'), 't_barrido3': ('04_whoosh_corto', 'asetrate=54720,aresample=48000,lowpass=f=7000'),
+SUAVES = {'t_pagina': ('228_pagina_de_enciclopedia', 'volume=1'), 't_papel': ('47_papel', 'atrim=0.25:1.05,asetpts=PTS-STARTPTS,afade=t=out:st=0.5:d=0.3'),
+          't_tela': ('119_tela_ropa', 'atrim=0.3:1.1,asetpts=PTS-STARTPTS,afade=t=in:d=0.1'), 't_metal': ('278_barrido_de_metal', 'lowpass=f=6000'),
+          't_fuego': ('234_barrido_de_fuego', 'atrim=0.2:1.5,asetpts=PTS-STARTPTS,afade=t=in:d=0.12,afade=t=out:st=0.8:d=0.5'), 't_cristal': ('248_barrido_de_cristales', 'atrim=0.7:1.9,asetpts=PTS-STARTPTS,afade=t=in:d=0.2,afade=t=out:st=0.7:d=0.5,lowpass=f=7000'),
+          't_escombros': ('399_barrido_con_escombros', 'atrim=0.05:1.2,asetpts=PTS-STARTPTS,afade=t=out:st=0.7:d=0.4'), 't_viento': ('394_rafagas_de_huracan', 'atrim=5.7:6.9,asetpts=PTS-STARTPTS,afade=t=in:d=0.45,afade=t=out:st=0.6:d=0.6'),
+          't_piedra': ('133_arrastre_pesado', 'atrim=0.9:1.9,asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=0.5:d=0.5'), 't_espada': ('128_espada_barrido', 'lowpass=f=8000'), 't_golpe': ('262_impacto_con_barrido', 'volume=1'),
+          't_barrido1': ('04_whoosh_corto', 'lowpass=f=7000'), 't_barrido2': ('04_whoosh_corto', 'asetrate=40320,aresample=48000,lowpass=f=7000'), 't_barrido3': ('04_whoosh_corto', 'asetrate=54720,aresample=48000,lowpass=f=7000'),
           't_suave1': ('05_whoosh_largo', 'lowpass=f=1500,lowpass=f=2500,afade=t=in:d=0.25:curve=qsin,afade=t=out:st=0.45:d=0.5'),
           't_suave2': ('05_whoosh_largo', 'asetrate=40800,aresample=48000,lowpass=f=1300,lowpass=f=2200,afade=t=in:d=0.3:curve=qsin,afade=t=out:st=0.5:d=0.6'),
           'i_bien': ('346_calimba_que_sube', 'lowpass=f=3500,afade=t=in:d=0.01'),

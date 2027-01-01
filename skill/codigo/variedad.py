@@ -1,0 +1,32 @@
+"""Controla que un video no sea quieto ni repetitivo.  python3 variedad.py src/qf/<tema>.jsx   (nivelar.py mezclar lo corre solo)
+Falla si: los personajes no actuan, se usa poco el catalogo, o se repiten transiciones y sonidos."""
+import re, sys
+from collections import Counter
+from pathlib import Path
+BASE = set('Bg Figure Actor Camera Empuje Whip Fade Title Pop Sfx SndAt Voz Musica Ambiente Plano Corte Sombra Grid LowerThird InkText TypeText WordPop LetterPop Captions'.split())
+TRANS = set('Empuje Whip Iris CardSlide Blinds DiagonalWipe ShapeReveal SpinIn LightLeak ColorBars SliceIn PanUp PaperTear Morph TileReveal InkSpread PageFlip ZoomFrom GlitchCut Shatter DoorsOpen SmokePuff Drip RippleReveal FocusIn PhotoDrop'.split())
+def revisar(jsx):
+    t = Path(jsx).read_text(encoding='utf-8'); t = re.sub(r'/\*.*?\*/', '', t, flags=re.S); t = re.sub(r'(?m)//.*$', '', t); mal = []
+    lib = set(re.findall(r'(?m)^export const ([A-Z]\w+)', (Path(jsx).parent / 'lib.jsx').read_text(encoding='utf-8')))
+    usos = Counter(c for c in re.findall(r'<([A-Z]\w+)', t) if c in lib); act, fig = usos['Actor'], usos['Figure']
+    emo = re.findall(r"\[\s*[^\[\],]+,\s*'(\w+)'", ' '.join(re.findall(r'emo=\{(\[\[.*?\]\])\}', t, flags=re.S))); d = Counter(e for e in emo if e != 'calma')
+    print(f'personajes: {act} Actor, {fig} Figure sueltas | emociones: {dict(d)}')
+    if fig > act / 3 and fig > 1: mal.append(f'{fig} personajes son Figure quietas: pasarlos a <Actor emo=...> (Figure solo para multitudes de fondo)')
+    if act and len(d) < min(5, act + 1): mal.append(f'solo {len(d)} emociones distintas: que los personajes cambien de estado dentro de la escena')
+    if act and len(emo) < act * 1.4: mal.append('casi todos los Actor tienen una sola emocion: darles un cambio (antes -> despues de lo que pasa)')
+    cat = sorted(c for c in usos if c not in BASE | TRANS); esc = max(4, len(set(re.findall(r'<(?:Esc|Empuje|Whip)\b[^>]*', t)))); n = max(6, esc)
+    print(f'catalogo: {len(cat)} componentes distintos (minimo {n}):', ', '.join(cat))
+    if len(cat) < n: mal.append(f'usa {len(cat)} componentes del catalogo, minimo {n}: mirar catalogo_anim.json y elegir los que expliquen mejor cada frase')
+    ts = re.findall(r"""['"](t_\w+)['"]""", t) + []; c = Counter(ts); seg = [a for a, b in zip(ts, ts[1:]) if a == b]
+    print('sonidos de transicion, en orden:', ts)
+    if re.search(r'`t_', t): mal.append('los sonidos de transicion se arman con una plantilla: escribir el nombre completo de cada uno')
+    if seg or any(v > 1 for v in c.values()): mal.append('se repite el sonido de transicion: ' + ', '.join(sorted({*seg, *[k for k, v in c.items() if v > 1]})) + '. Uno distinto en cada corte')
+    fam = [re.sub(r'\d+$', '', x) for x in ts]
+    if len(fam) > 3 and len(set(fam)) < len(fam) * .6: mal.append('demasiados de la misma familia (barrido1, 2 y 3 suenan parecido)')
+    mov = Counter([x for x in TRANS if x not in ('Empuje', 'Morph') for _ in range(usos[x])] + re.findall(r"entra=\{?['\"](\w+)", t))
+    if len(ts) >= 4 and len(mov) < 3: mal.append(f'las transiciones se mueven casi todas igual ({dict(mov)}): combinar Empuje en otras direcciones con otras del catalogo')
+    rep = [f'{k} x{v}' for k, v in Counter(x for x in re.findall(r"""name=\{?["'](\w+)""", t) if not x.startswith('t_')).items() if v > 2]
+    if rep: mal.append('efectos usados mas de dos veces: ' + ', '.join(rep))
+    for m in mal: print('  FALTA:', m)
+    print('variedad: ' + ('bien' if not mal else 'NO PASA')); return not mal
+if __name__ == '__main__': sys.exit(0 if revisar(sys.argv[1]) else 1)

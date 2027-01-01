@@ -12,7 +12,7 @@ SR = 48000
 # nivel maximo (200 ms, dB ponderados) con vol=0.4; la voz queda en torno a -14
 NIVEL = {'transicion': -33, 'icono': -26, 'trueno': -25, 'golpe': -24, 'interfaz': -28, 'barrido': -21, 'subida': -30, 'largo': -28, 'ambiente': -36}
 COLA = {'transicion': 1.3, 'icono': 0.8, 'trueno': 4, 'golpe': 1.6, 'interfaz': 0.9, 'barrido': 1.0, 'subida': 9, 'largo': 2.8, 'ambiente': 99}
-TIPOS = [('barrido', r'^t_barrido'), ('transicion', r'^t_'), ('icono', r'^i_'),
+TIPOS = [('barrido', r'^t_(?!suave)'), ('transicion', r'^t_'), ('icono', r'^i_'),
   ('trueno', r'trueno|^32_|^86_'),
   ('subida', r'^(08|09|16|18|36)_'),
   ('ambiente', r'^(35|37|39|56|59|60|62|67|68|87|103|110|113|115|124|125|127|130|131|144)_|ambiente|lluvia|viento|multitud|noche|fogata|tormenta|olas|selva|gente|ciudad|bucle|fondo'),
@@ -82,8 +82,10 @@ def revisar(bundle, ident, hueco=6.0):
     print(f'efectos sin contar transiciones: {len(ev)} en {T:.0f} s ->', [round(float(x), 1) for x in ev])
     if malos: print('FALTAN EFECTOS. Tramos vacios (s):', malos, '\nAgregar en cada uno el sonido de lo que se ve y volver a correr.')
     return not malos
-def mezclar(bundle, ident, video, salida):
-    if not revisar(bundle, ident): sys.exit(1)
+def mezclar(bundle, ident, video, salida, jsx):   # jsx = el archivo del video: se controla que no sea quieto ni repetitivo
+    import variedad
+    a, b = variedad.revisar(jsx), revisar(bundle, ident)
+    if not (a and b): sys.exit(1)
     P = {}
     for p in ('voz', 'fx', 'musica'):
         P[p] = pista(bundle, ident, p)
@@ -96,5 +98,5 @@ def mezclar(bundle, ident, video, salida):
     print('mezcla: de', round(i, 1), 'a -14 LUFS')
 if __name__ == '__main__':
     if sys.argv[1:2] == ['revisar']: sys.exit(0 if revisar(*sys.argv[2:4]) else 1)
-    if sys.argv[1:2] == ['mezclar']: mezclar(*sys.argv[2:6])
+    if sys.argv[1:2] == ['mezclar']: mezclar(*sys.argv[2:7])
     else: efectos(); parejo('public/vo/*.wav', -18); parejo('public/music/*.wav', -18)

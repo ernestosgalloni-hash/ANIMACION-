@@ -2347,3 +2347,62 @@ export const WalledCityScape = ({sky = ['#F08A5D', '#5B2A57'], color = '#2A1A2E'
     <rect x={150} y={1000} width={120} height={300} fill={color} /><rect x={760} y={960} width={140} height={340} fill={color} /><path d="M430 1180 L430 980 Q520 880 610 980 L610 1180 Z" fill={color} /><rect x={490} y={1080} width={60} height={100} rx={30} fill="#FFB86B" opacity={0.6 + 0.2 * Math.sin(f / 10)} />
     <rect x={0} y={1290} width={W} height={H - 1290} fill={shade(color, -0.3)} /></svg></AbsoluteFill>;
 };
+// ---------- ACTOR: figura con vida propia ----------
+/* Cada emocion tiene variantes (pose, gesto del cuerpo, cabeza, icono) para que dos personajes, o el mismo dos veces, no reaccionen igual. cuerpo = [movimiento, fuerza] */
+const EMO = {
+  calma: [{pose: 'idle'}, {pose: 'self', cab: 'asiente'}],
+  curiosidad: [{pose: 'think', cab: 'ladea', cuerpo: ['asoma', 1]}, {pose: 'pointUp', cab: 'busca', ico: '?'}, {pose: 'hips', cab: 'ladea', cuerpo: ['asoma', 1.3]}],
+  duda: [{pose: 'think', cab: 'ladea', ico: '?'}, {pose: 'shrug', cab: 'niega', cuerpo: ['encoge', 1]}, {pose: 'hips', cab: 'busca', ico: 'dots'}],
+  sorpresa: [{pose: 'handsHead', cuerpo: ['salta', 1], ico: '!'}, {pose: 'open', cuerpo: ['retrocede', 1], cab: 'doble', ico: 'shock'}, {pose: 'up', cuerpo: ['salta', 1.4], ico: '?!'}],
+  idea: [{pose: 'pointUp', cuerpo: ['salta', .7], ico: 'bulb'}, {pose: 'clap', cuerpo: ['infla', 1], ico: 'sparkle'}],
+  miedo: [{pose: 'cower', cuerpo: ['tiembla', 1], ico: 'sweat', tinte: '#7FA6D8'}, {pose: 'handsHead', cuerpo: ['tiembla', 1.4], cab: 'busca', ico: 'shock'}, {pose: 'stop', cuerpo: ['retrocede', 1.2], ico: 'sweat'}],
+  tristeza: [{pose: 'shy', cuerpo: ['desinfla', 1], cab: 'baja', ico: 'tear', tinte: '#4F7FC4'}, {pose: 'facepalm', cuerpo: ['desinfla', 1.2], cab: 'baja'}, {pose: 'idle', cuerpo: ['desinfla', 1.3], cab: 'baja', ico: 'gloom', tinte: '#4F7FC4'}],
+  enojo: [{pose: 'fist', cuerpo: ['pisa', 1], ico: 'anger', tinte: '#E0362C'}, {pose: 'point', cuerpo: ['embiste', 1], ico: 'smoke', tinte: '#E0362C'}, {pose: 'hips', cuerpo: ['pisa', 1.3], cab: 'niega', tinte: '#E0362C'}],
+  alegria: [{pose: 'up', cuerpo: ['brinca', 1], ico: 'sparkle'}, {pose: 'clap', cuerpo: ['baila', 1], ico: 'note'}, {pose: 'open', cuerpo: ['brinca', 1.3]}],
+  orgullo: [{pose: 'hips', cuerpo: ['infla', 1.2], cab: 'sube'}, {pose: 'self', cuerpo: ['infla', 1], cab: 'asiente', ico: 'stars'}],
+  verguenza: [{pose: 'shy', cuerpo: ['encoge', 1], cab: 'baja', ico: 'blush'}, {pose: 'facepalm', cuerpo: ['encoge', 1.2], cab: 'niega', ico: 'sweat'}],
+  amor: [{pose: 'self', cuerpo: ['baila', .6], cab: 'ladea', ico: 'hearts'}, {pose: 'open', cuerpo: ['asoma', 1], cab: 'ladea'}],
+  decision: [{pose: 'fist', cuerpo: ['infla', 1], cab: 'asiente'}, {pose: 'point', cuerpo: ['embiste', .8]}],
+  esfuerzo: [{pose: 'hold', cuerpo: ['empuja', 1], ico: 'sweat'}, {pose: 'carry', cuerpo: ['empuja', 1.2], ico: 'sweat'}],
+  dolor: [{pose: 'handsHead', cuerpo: ['golpeado', 1], ico: 'dizzy'}, {pose: 'self', cuerpo: ['golpeado', 1.2], cab: 'baja', tinte: '#E0362C'}],
+  suplica: [{pose: 'pray', cuerpo: ['asoma', 1.2], cab: 'sube'}, {pose: 'open', cuerpo: ['encoge', .8], cab: 'sube'}],
+  burla: [{pose: 'point', cuerpo: ['rie', 1]}, {pose: 'hips', cuerpo: ['rie', 1.2], cab: 'sube', ico: 'note'}],
+  engano: [{pose: 'hold', cuerpo: ['asoma', 1.5], cab: 'busca'}, {pose: 'stop', cuerpo: ['asoma', 1.2], cab: 'ladea'}],
+};
+const gesto = (c, k, s) => { let x = 0, y = 0, r = 0, a = 1, b = 1; if (!c || k < 0) return {x, y, r, a, b}; const [n, z] = c, S = Math.sin, sal = (u) => 1 - Math.exp(-u / 4) * Math.cos(u / 2.6), t = sal(k), an = k < 3 ? k / 3 : 0;
+  if (an && !['tiembla', 'golpeado'].includes(n)) { a += .05 * an * z; b -= .07 * an * z; }   // anticipacion: se comprime antes de moverse
+  const q = Math.max(0, k - 3), T = k < 3 ? 0 : sal(q);
+  if (n === 'salta') { const u = q / 11; if (q && u < 1) { y = -S(u * Math.PI) * 75 * z; b += .1 * S(u * Math.PI); a -= .05 * S(u * Math.PI); } else if (u >= 1 && u < 1.5) { const w = S((u - 1) * 2 * Math.PI); b -= .09 * w; a += .07 * w; } }
+  if (n === 'brinca') { const u = (q % 13) / 13; if (q) { y = -Math.abs(S(u * Math.PI)) * 48 * z; r = S(q / 6.5 * Math.PI / 2) * 5; const w = u < .15 || u > .85 ? 1 : 0; b -= .07 * w; a += .05 * w; } }
+  if (n === 'baila') { r = S(q / 5) * 7 * z; x = S(q / 5) * 12 * z; b += .025 * S(q / 2.5); }
+  if (n === 'retrocede') { x = -70 * z * T; r = -9 * z * T; y = q && q < 9 ? -S(q / 9 * Math.PI) * 34 : 0; }
+  if (n === 'embiste') { x = 46 * z * T; r = 11 * z * T; }
+  if (n === 'asoma') { x = 20 * z * T; r = 8 * z * T; b += .02 * S(k / 8); }
+  if (n === 'tiembla') { x = S(k * 2.5) * 4.5 * z; r = S(k * 3.1) * 1.3 * z; b -= .05 * t; }
+  if (n === 'desinfla') { b -= .11 * z * t; a += .05 * z * t; r = 4 * t; b += .012 * S(k / 11); }
+  if (n === 'encoge') { b -= .07 * z * T; a += .02 * z * T; r = S(k / 9) * 2; }
+  if (n === 'infla') { a += .07 * z * T; b += .08 * z * T; }
+  if (n === 'pisa') { const u = (q % 16) / 16; y = q && q < 48 ? -Math.max(0, S(u * Math.PI)) * 24 * z : 0; r = S(q / 2) * 2.2 * z * Math.exp(-q / 40); a += .03 * T; }
+  if (n === 'empuja') { r = (10 + 3 * S(k / 4)) * z * T; x = (14 + 7 * S(k / 4)) * z * T; b -= .03 * (1 + S(k / 4)); }
+  if (n === 'golpeado') { const w = Math.exp(-k / 9); x = -62 * z * t; r = -15 * z * w - 5 * t; a += .1 * w; b -= .12 * w; }
+  if (n === 'rie') { y = -Math.abs(S(q / 2.6)) * 11 * z; r = -6 * T + S(q / 2.6) * 2; }
+  return {x: x * s / 2, y: y * s / 2, r, a, b}; };
+/** ACTOR: usar en lugar de Figure para TODO personaje. emo = [[frame, 'miedo'], [frame, 'alivio'...]] en orden (ver EMO).
+ *  va = [[frame, x, y?, s?], ...]: camina de un punto a otro. sobrio = solo postura, sin iconos ni sonido (Jesus, la cruz, escenas solemnes). alto = px que sube el icono si lleva tocado alto.
+ *  v = variante fija (0,1,2); si no, sale de seed. Respira, cambia el peso y gira la cabeza solo. El resto de las props son las de Figure. */
+export const Actor = ({x = W / 2, y, s = 2, emo = [[0, 'calma']], va = null, sobrio = false, alto = 0, v = null, seed = 1, flip = false, icoVol = 0.4, item = null, ...p}) => {
+  const f = useCurrentFrame(); const S = Math.sin; let i = 0; emo.forEach(([a], j) => { if (f >= a) i = j; });
+  const ver = (j) => { const E = EMO[emo[j][1]]; if (!E) throw new Error(`Actor: no existe la emocion "${emo[j][1]}". Hay: ${Object.keys(EMO).join(', ')}`); return E[(emo[j][2] ?? v ?? seed + j) % E.length]; };
+  const e = ver(i), pre = i ? ver(i - 1) : {pose: 'idle'}, at = emo[i][0], k = f - at; let px = x, py = y, ps = s, paso = 0;
+  if (va) { let n = 0; va.forEach(([a], j) => { if (f >= a) n = j; }); const A = va[n], B = va[n + 1] || A; const u = B === A ? 1 : Easing.inOut(Easing.quad)(Math.min(1, Math.max(0, (f - A[0]) / (B[0] - A[0])))); const m = (q, d) => (A[q] ?? d) + ((B[q] ?? A[q] ?? d) - (A[q] ?? d)) * u; px = m(1, x); py = m(2, y); ps = m(3, s); paso = B !== A && f >= A[0] && (Math.abs(B[1] - A[1]) > 5 || Math.abs((B[2] ?? 0) - (A[2] ?? 0)) > 5) ? Math.min(1, (f - A[0]) / 4, (B[0] - f) / 4) : 0; }
+  const g = gesto(sobrio && ['salta', 'brinca', 'baila', 'pisa', 'rie', 'tiembla'].includes((e.cuerpo || [])[0]) ? null : e.cuerpo, k, ps), d = flip ? -1 : 1;
+  const resp = .012 * S((f + seed * 13) / 15), peso = 1.1 * S((f + seed * 29) / 41); const c = e.cab; const suave = Math.min(1, Math.max(0, k) / 7);
+  let look = .8 * S((f + seed * 37) / 47), rot = 2 * S((f + seed * 7) / 53), dy = 0;
+  if (c === 'ladea') rot += 13 * suave; if (c === 'asiente') dy += nodAt(f, at + 5, 2, 9); if (c === 'niega') look += headShakeAt(f, at + 4, 4, 3); if (c === 'doble') look += doubleTakeAt(f, at + 2, 1) * .8; if (c === 'busca') look += 3.2 * S(k / 9) * suave; if (c === 'baja') { dy += 11 * suave; rot += 7 * suave; } if (c === 'sube') { dy -= 5 * suave; rot -= 9 * suave; }
+  const pt = k < 0 ? 0 : 1 - Math.exp(-k / 3) * Math.cos(k / 2.4); const vivo = e.pose === 'idle' ? 0 : .035 * S(k / 5.5) * Math.min(1, k / 10);
+  const tin = e.tinte && !sobrio ? {color: e.tinte, o: .42 * Math.min(1, Math.max(0, k) / 10)} : p.tint; const hy = py - 92 * ps - alto;
+  return <div style={{position: 'absolute', inset: 0, transformOrigin: `${px}px ${py + 150 * ps}px`, transform: `translate(${g.x * d}px, ${g.y - Math.abs(S(f / 3.6)) * 9 * ps * paso}px) rotate(${(g.r + S(f / 3.6) * 4 * paso) * d + peso}deg) scale(${g.a - resp}, ${g.b + resp})`}}>
+    <Figure {...p} x={px} y={py} s={ps} seed={seed} flip={flip} bob={false} item={item} fromPose={pre.pose} pose={e.pose} poseT={pre.pose === e.pose ? 1 : pt + vivo} look={look} headRot={rot} headDy={dy} tint={tin} />
+    {e.ico && !sobrio && k >= 4 && k < 75 && <Emote key={i} at={at + 4} x={px} y={hy} s={ps / 2 * (e.ico === 'shock' ? 1.6 : 1)} type={e.ico} vol={icoVol} />}</div>; };
+/** Las emociones que hay, por si hace falta listarlas. */
+export const EMOCIONES = Object.keys(EMO);

@@ -12,6 +12,12 @@ M = next(m for m in d.get('modelos', ['ACE-Step/acestep-v15-turbo-diffusers', 'A
 from diffusers import AceStepPipeline
 t = time.time(); pipe = AceStepPipeline.from_pretrained(M, torch_dtype=torch.float32 if 'xl' not in M else torch.bfloat16); print('cargado', round(time.time() - t), flush=True)
 pipe.vae.to(torch.float32)
+if 'avx512_bf16' not in open('/proc/cpuinfo').read():      # maquina vieja: guarda en bf16 y calcula en float32 capa por capa (si no, tarda horas)
+    for m in (pipe.transformer, getattr(pipe, 'text_encoder', None), getattr(pipe, 'condition_encoder', None)):
+        if m is None: continue
+        from diffusers.hooks import apply_layerwise_casting
+        try: apply_layerwise_casting(m, storage_dtype=torch.bfloat16, compute_dtype=torch.float32); print('por capas', type(m).__name__, flush=True)
+        except Exception as e: print('sin capas', type(m).__name__, e, flush=True)
 if hasattr(pipe.vae, 'enable_tiling'): pipe.vae.enable_tiling()
 for k, s in T:
     q = d['pistas'][k]; t = time.time()

@@ -8,10 +8,10 @@ permissions:
 jobs:
   generar:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 75
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
@@ -22,7 +22,7 @@ jobs:
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchaudio==2.11.1 diffusers==0.44.0 transformers accelerate soundfile sentencepiece
       - run: |
           P=$(git diff --name-only --no-renames --diff-filter=AM HEAD^ HEAD -- musica/pedidos | head -1); D=/tmp/out/$(basename "$P" .json); mkdir -p $D
-          python musica/generar.py "$P" ${{ matrix.shard }} 10 "$D" 2>&1 | tee /tmp/log.txt; (pip freeze | grep -iE "^(torch|diffusers|transformers)"; tail -60 /tmp/log.txt) > /tmp/out/log-${{ matrix.shard }}.txt
+          timeout 62m python musica/generar.py "$P" ${{ matrix.shard }} 16 "$D" 2>&1 | tee /tmp/log.txt; (pip freeze | grep -iE "^(torch|diffusers|transformers)"; tail -60 /tmp/log.txt) > /tmp/out/log-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'm-${{ matrix.shard }}', path: /tmp/out, retention-days: 3}

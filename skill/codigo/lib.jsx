@@ -37,7 +37,7 @@ export const Ambiente = ({name, de, a, vol = 0.45, sube = vol, ent = 8, sal = 12
 // `at` = frame en que se VE el golpe. El archivo arranca antes lo que tarda en sonar (sfx_meta.json, lo genera nivelar.py).
 // `hit` = para subidas de tension: el frame en que tiene que llegar arriba.
 export const Sfx = ({at, name, vol = 0.4, len, hit}) => {
-  const {fps} = useVideoConfig(); if (PISTA && PISTA !== 'fx') return null; const m = SFX_META[name] || {pega: 0, pico: 0};
+  const {fps} = useVideoConfig(); if (PISTA && PISTA !== 'fx' && PISTA !== 'prot') return null; if (PISTA === 'prot' && /^(t_|04_|05_)/.test(name)) return null; const m = SFX_META[name] || {pega: 0, pico: 0};
   const ini = hit != null ? Math.round(hit - m.pico * fps) : Math.round(at + 1 - m.pega * fps);
   const v = Math.min(vol, 0.6); const falta = Math.max(0, -ini);
   return <Sequence from={Math.max(0, ini)} durationInFrames={len ? Math.max(1, Math.round(len)) : undefined} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={falta || undefined} volume={len ? (f) => v * Math.min(1, (len - f) / 3) : v} /></Sequence>;
@@ -1053,7 +1053,9 @@ export const Seal = ({at, x, y, r = 170, color = '#E0362C', children, size = 54,
 export const PAPER = 'fondos/genericos/pergamino.jpg';  // textura de papel (bajar del kit)
 // Sonido automatico de los componentes: solo suenan los hechos (truenos, golpes, agua...). Pops, clics y barridos quedan
 // callados para no saturar; si uno hace falta de verdad, ponerlo a mano con <Sfx>.
-const SndAt = ({at, snd, vol = 0.5}) => snd && !['interfaz', 'barrido', 'subida', 'icono', 'transicion'].includes((SFX_META[snd] || {}).t) ? <Sfx at={at} name={snd} vol={vol} /> : null;
+// Solo callan los sonidos de texto y de paso (pop, clic, barrido): son los que saturaban. Todo lo que es un objeto o una accion suena solo.
+const MUDOS = ['01_pop_texto', '02_pop_suave', '03_click', '04_whoosh_corto', '05_whoosh_largo', '18_zoom'];
+const SndAt = ({at, snd, vol = 0.5}) => snd && SFX_META[snd] && !MUDOS.includes(snd) ? <Sfx at={at} name={snd} vol={vol} /> : null;
 /** Tinte del cuerpo animado: usar como prop de Figure -> tint={tintAt(f, at, '#E0362C', dur)} */
 export const tintAt = (f, at, color, dur = 10, o = 0.6, hold = 999) => {
   const t = ramp(f, at, at + dur) * (1 - ramp(f, at + dur + hold, at + 2 * dur + hold));

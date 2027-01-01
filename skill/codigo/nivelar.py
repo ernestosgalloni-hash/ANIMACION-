@@ -69,11 +69,24 @@ def parejo(pat, obj):
         y = x * g; p = np.abs(y).max(); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .25 * np.tanh((np.abs(y) - .7) / .25)), y) if p > .95 else y
         sf.write(f, est(y), SR); open(m, 'w').close()
     print(pat, len(fs), 'ganancia', round(20 * np.log10(G[0]), 1), 'dB; maximo', round(max(maxi((x * g).mean(1)) for x, g in zip(X, G)), 1))
+def pista(bundle, ident, p):
+    f = f'/tmp/pista_{p}.wav'
+    subprocess.run(['npx', 'remotion', 'render', bundle, ident, f, '--codec=wav', f'--props={{"pista":"{p}"}}', '--browser-executable=/usr/bin/google-chrome', '--concurrency=2', '--log=error'], check=True)
+    return f
+def revisar(bundle, ident, hueco=6.0):
+    """Escucha SOLO los efectos, sin los barridos de transicion. Si pasan mas de `hueco` segundos sin ninguno, lo dice y corta."""
+    d = -.69 + 10 * np.log10(np.convolve(energia(leer(pista(bundle, ident, 'prot')).mean(1)), np.ones(20) / 20, 'same') + 1e-12)
+    on = np.flatnonzero(np.diff(np.r_[0, (d > -36).astype(int)]) == 1) / 100; T = len(d) / 100
+    ev = [x for i, x in enumerate(on) if i == 0 or x - on[i - 1] > .15]; b = [0.0] + ev + [T]
+    malos = [(round(x, 1), round(y, 1)) for x, y in zip(b, b[1:]) if y - x > hueco]
+    print(f'efectos sin contar transiciones: {len(ev)} en {T:.0f} s ->', [round(float(x), 1) for x in ev])
+    if malos: print('FALTAN EFECTOS. Tramos vacios (s):', malos, '\nAgregar en cada uno el sonido de lo que se ve y volver a correr.')
+    return not malos
 def mezclar(bundle, ident, video, salida):
+    if not revisar(bundle, ident): sys.exit(1)
     P = {}
     for p in ('voz', 'fx', 'musica'):
-        P[p] = f'/tmp/pista_{p}.wav'
-        subprocess.run(['npx', 'remotion', 'render', bundle, ident, P[p], '--codec=wav', f'--props={{"pista":"{p}"}}', '--browser-executable=/usr/bin/google-chrome', '--concurrency=2', '--log=error'], check=True)
+        P[p] = pista(bundle, ident, p)
     f = ("[0]aformat=channel_layouts=stereo,asplit=3[v][k1][k2];[1]equalizer=f=2200:t=q:w=0.7:g=-4[e];"      # deja libre la zona de las palabras
          "[e][k1]sidechaincompress=threshold=0.03:ratio=2.2:attack=10:release=160:knee=6[fx];"
          "[2][k2]sidechaincompress=threshold=0.03:ratio=1.25:attack=30:release=350[mu];[v][fx][mu]amix=inputs=3:normalize=0")
@@ -82,5 +95,6 @@ def mezclar(bundle, ident, video, salida):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', m, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={-14 - i:.2f}dB,alimiter=limit=0.84:attack=2:release=80:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', salida], check=True)
     print('mezcla: de', round(i, 1), 'a -14 LUFS')
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['revisar']: sys.exit(0 if revisar(*sys.argv[2:4]) else 1)
     if sys.argv[1:2] == ['mezclar']: mezclar(*sys.argv[2:6])
     else: efectos(); parejo('public/vo/*.wav', -18); parejo('public/music/*.wav', -18)

@@ -134,3 +134,8 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Ambientes recortados a 12 s. Los números de esta página son los definitivos (los de muestra_efectos.mp3 eran otra cuenta). En el Drive de Ernesto quedan efectos_kit.zip y efectos_resto_1 a 3.zip.
 - NO subir los mp3 a este repo (es público).
 - SIGUE: lista de descartados, apuntar la librería y la skill a estos efectos, y buscar lo que no trae el paquete (shofar, coro, arpa, órgano, martillazo, piedra que rueda) y las músicas.
+
+### 31 dic 2026 — Efectos que faltaban (Freesound CC0)
+- Claude Duet armó la tabla de 34 efectos con 2 opciones cada uno: `audio/efectos_cc0/tabla.csv`. La carpeta de Drive "Efectos CC0" (1mT0rtK63slMmE-4eOJ2z5SMwY2DlJriw) tiene solo la tabla, sin audios.
+- Freesound bloquea (403) las descargas automáticas desde el servidor después de unas pocas: NO insistir. Camino: bajarlos con la cuenta de Ernesto (en su Chrome o a mano) y dejarlos en esa carpeta de Drive.
+- Licencia comprobada por mí en la página solo en los efectos 1 a 3 (CC0); el resto, según la tabla. Comprobarla al bajar cada uno.

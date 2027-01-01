@@ -1,8 +1,20 @@
 # Genera un WAV por "beat" (frase corta) y un timeline con el frame de inicio de cada beat.
 import json, sys, os, numpy as np, soundfile as sf
-FPS, GAP, LEAD = 30, 4, 4               # GAP = pausa entre frases (0,4 s); un beat puede pedir mas con "pausa": frames
+FPS, GAP, LEAD = 30, 1, 4               # GAP = pausa entre frases (0,4 s); un beat puede pedir mas con "pausa": frames
 VEL = 1.04                                 # velocidad de la voz
 beats = json.load(open(sys.argv[1]))          # [{"id": "b1", "text": "..."}]
+TEMPO = 1.07                                # la voz del canal se acelera un poco, sin cambiar el tono
+def acelerar(s, sr):
+    import subprocess; sf.write('/tmp/_a.wav', s, sr); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/_a.wav', '-af', f'rubberband=tempo={TEMPO}', '/tmp/_b.wav'], check=True); return sf.read('/tmp/_b.wav')[0]
+def recortar(s, sr, borde=(.03, .06), interno=.16, queda=.09):
+    """Recorte de edicion: saca el aire de las puntas y acorta las pausas de adentro (coma, respiracion) a `queda` segundos. Los margenes protegen consonantes suaves."""
+    h = sr // 100; n = len(s) // h; e = 20 * np.log10(np.sqrt((s[:n * h].reshape(-1, h) ** 2).mean(1)) + 1e-7); hab = e > e.max() - 38; i = np.flatnonzero(hab)
+    a, b = max(0, int(i[0] * h - borde[0] * sr)), min(len(s), int((i[-1] + 1) * h + borde[1] * sr)); tro, ini, k = [], a, i[0]
+    for p, q in zip(i, i[1:]):
+        if (q - p) * .01 > interno: tro.append(s[ini:int((p + 1) * h + queda / 2 * sr)]); ini = int(q * h - queda / 2 * sr)
+    tro.append(s[ini:b]); f = int(.006 * sr); r = np.linspace(0, 1, f)
+    for j, x in enumerate(tro): x = x.copy(); x[:f] *= r; x[-f:] *= r[::-1]; tro[j] = x
+    return np.concatenate(tro)
 out = sys.argv[2]                             # p.ej. src/qf/demo_tl.json
 voice = sys.argv[3] if len(sys.argv) > 3 else 'em_alex'   # una CARPETA con <id>.wav (la voz maestra del canal) o una voz de Kokoro para borradores
 LISTA = os.path.isdir(voice)
@@ -13,7 +25,8 @@ os.makedirs('public/vo', exist_ok=True)
 t, tl = LEAD, {}
 for b in beats:
     s, sr = sf.read(f"{voice}/{b['id']}.wav") if LISTA else k.create(b['text'], voice=voice, speed=VEL, lang='es')
-    nz = np.where(np.abs(s) > 0.01)[0]; s = s[max(0, nz[0] - 500): nz[-1] + 900]
+    if LISTA: s = acelerar(s if s.ndim == 1 else s.mean(1), sr)
+    s = recortar(s, sr)
     fn = f"vo/{b['id']}.wav"; sf.write('public/' + fn, s, sr)
     d = int(np.ceil(len(s) / sr * FPS))
     tl[b['id']] = {'start': t, 'dur': d, 'file': fn}

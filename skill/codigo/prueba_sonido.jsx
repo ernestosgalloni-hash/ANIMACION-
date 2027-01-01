@@ -15,7 +15,7 @@ const T = ({at, children, y = 420}) => <><Title at={at} y={y} size={92}>{childre
 // SONIDO (medido en los shorts de referencia): voz casi sin pausas + musica con pulso, pareja + barrido en cada empuje + UN efecto por escena, pegado a lo que se ve. Sin ambiente.
 const LUZ = fin('b5') + 1, RAYO = fin('b1') + 1, TILDE = fin('b6') + 3;   // los efectos protagonistas caen apenas termina la frase
 const Sonido = () => <><Voz tl={TL} /><Musica name="default" de={0} a={TL._total + 20} vol={0.4} desde={301} ent={1} sal={18} />
-  {[['b2', 1], ['b3', 2], ['b4', 3], ['b5', 1], ['b6', 2]].map(([k, n]) => <Sfx key={k} at={c(k) + 6} name={`t_barrido${n}`} vol={0.4} />)}
+  {[['b2', 't_viento'], ['b3', 't_tela'], ['b4', 't_espada'], ['b5', 't_piedra'], ['b6', 't_pagina']].map(([k, n]) => <Sfx key={k} at={c(k) + 6} name={n} vol={0.4} />)}
   <Sfx at={RAYO} name="61_trueno" vol={0.5} len={75} /><Sfx at={b('b2') + 9} name="01_pop_texto" vol={0.45} /><Sfx at={b('b3') + 26} name="40_rechazo" vol={0.45} />
   <Sfx at={fin('b4') + 1} name="129_espada_choque_metal" vol={0.5} len={40} /><Sfx at={fin('b4') + 14} name="129_espada_choque_metal" vol={0.42} />
   <Sfx at={LUZ} name="07_impacto" vol={0.5} /><Sfx at={TILDE} name="i_bien" vol={0.55} /></>;

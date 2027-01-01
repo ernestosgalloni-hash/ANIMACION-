@@ -1,6 +1,6 @@
 // Librería de animación estilo "divulgación con figuras blancas" (shorts 9:16, 30 fps)
 import React, {useId} from 'react';
-import {AbsoluteFill, Sequence, Audio, Img, staticFile, useCurrentFrame, useVideoConfig,
+import {AbsoluteFill, Sequence, Audio, Img, staticFile, useCurrentFrame, useVideoConfig, getInputProps,
   interpolate, spring, random, Easing} from 'remotion';
 import '@fontsource/montserrat/700.css';
 import '@fontsource/montserrat/800.css';
@@ -26,10 +26,14 @@ export const usePop = (at, soft = false) => {
   return spring({frame: f - at, fps, config: soft ? {damping: 14, stiffness: 120} : {damping: 9, stiffness: 180, mass: 0.6}});
 };
 export const ramp = (f, a, b, ease = Easing.out(Easing.cubic)) => interpolate(f, [a, b], [0, 1], {...cl, easing: ease});
+// Pistas separadas: nivelar.py renderiza voz, efectos y musica por su lado y baja los efectos mientras se habla.
+const PISTA = (getInputProps() || {}).pista;
+export const Voz = ({tl}) => PISTA && PISTA !== 'voz' ? null : <>{Object.entries(tl).filter(([k]) => k !== '_total').map(([k, v]) => <Sequence key={k} from={v.start} layout="none"><Audio src={staticFile(v.file)} /></Sequence>)}</>;
+export const Musica = ({name = 'default', vol = 0.13}) => PISTA && PISTA !== 'musica' ? null : <Audio loop src={staticFile(`music/${name}.wav`)} volume={vol} />;
 // `at` = frame en que se VE el golpe. El archivo arranca antes lo que tarda en sonar (sfx_meta.json, lo genera nivelar.py).
 // `hit` = para subidas de tension: el frame en que tiene que llegar arriba.
 export const Sfx = ({at, name, vol = 0.4, len, hit}) => {
-  const {fps} = useVideoConfig(); const m = SFX_META[name] || {pega: 0, pico: 0};
+  const {fps} = useVideoConfig(); if (PISTA && PISTA !== 'fx') return null; const m = SFX_META[name] || {pega: 0, pico: 0};
   const ini = hit != null ? Math.round(hit - m.pico * fps) : Math.round(at + 1 - m.pega * fps);
   const v = Math.min(vol, 0.6); const falta = Math.max(0, -ini);
   return <Sequence from={Math.max(0, ini)} durationInFrames={len ? Math.max(1, Math.round(len)) : undefined} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={falta || undefined} volume={len ? (f) => v * Math.min(1, (len - f) / 3) : v} /></Sequence>;

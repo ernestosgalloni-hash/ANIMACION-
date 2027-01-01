@@ -3,13 +3,14 @@
 #   public/sfx/*.wav   -> nivel segun su tipo, cola recortada; escribe src/qf/sfx_meta.json con el instante del golpe
 #   public/vo/*.wav    -> mismo ajuste para toda la voz (-18 LUFS)
 #   public/music/*.wav -> -18 LUFS
-# Uso final (sobre el mp4 ya renderizado):  python3 nivelar.py final entrada.mp4 salida.mp4
+# Mezcla final:  python3 nivelar.py mezclar <carpeta del bundle> <Id> <video renderizado.mp4> <salida.mp4>
+#   renderiza voz, efectos y musica por separado, baja los efectos y la musica mientras hay voz y deja todo en -14 LUFS
 import sys, os, re, glob, json, subprocess, shutil, numpy as np, soundfile as sf
 from scipy.signal import lfilter, resample_poly
 from math import gcd
 SR = 48000
 # nivel maximo (200 ms, dB ponderados) con vol=0.4; la voz queda en torno a -14
-NIVEL = {'transicion': -32, 'icono': -29, 'trueno': -22, 'golpe': -21, 'interfaz': -25, 'barrido': -26, 'subida': -27, 'largo': -25, 'ambiente': -33}
+NIVEL = {'transicion': -33, 'icono': -31, 'trueno': -25, 'golpe': -24, 'interfaz': -28, 'barrido': -29, 'subida': -30, 'largo': -28, 'ambiente': -36}
 COLA = {'transicion': 1.3, 'icono': 0.8, 'trueno': 4, 'golpe': 1.6, 'interfaz': 0.9, 'barrido': 1.0, 'subida': 9, 'largo': 2.8, 'ambiente': 99}
 TIPOS = [('transicion', r'^t_'), ('icono', r'^i_'),
   ('trueno', r'trueno|^32_|^86_'),
@@ -34,6 +35,8 @@ def leer(f):
     x, sr = sf.read(f, always_2d=True)
     if sr != SR: g = gcd(SR, sr); x = resample_poly(x, SR // g, sr // g, axis=0)
     return x
+def est(x):                             # todo en estereo: si no, Remotion baja 3 dB lo que es mono (la voz)
+    return np.repeat(x, 2, axis=1) if x.shape[1] == 1 else x
 def lufs(x):
     import pyloudnorm as pl; return pl.Meter(SR).integrated_loudness(x)
 def orig(f):                            # siempre se parte del original, asi se puede correr mas de una vez
@@ -54,7 +57,7 @@ def efectos():
         if len(x) > L:
             fo = int(min(.5, L / SR * .4) * SR); x = x[:L].copy(); x[-fo:] *= (np.linspace(1, 0, fo) ** 1.5)[:, None]
         g = 10 ** ((NIVEL[t] + 7.96 - maxi(x.mean(1))) / 20); g = min(g, .9 / (np.abs(x).max() + 1e-9))
-        sf.write(f, x * g, SR); open(m, 'w').close(); M[n] = {'t': t, 'pega': round(pega, 2), 'pico': round(pico, 2), 'dur': round(len(x) / SR, 2)}
+        sf.write(f, est(x * g), SR); open(m, 'w').close(); M[n] = {'t': t, 'pega': round(pega, 2), 'pico': round(pico, 2), 'dur': round(len(x) / SR, 2)}
     json.dump(M, open('src/qf/sfx_meta.json', 'w'), indent=0); print('efectos', len(M))
 def parejo(pat, obj):
     fs = sorted(glob.glob(pat))
@@ -64,13 +67,20 @@ def parejo(pat, obj):
     else: G = [10 ** ((obj - lufs(np.concatenate([x[:, :1] for x in X]))) / 20)] * len(X)
     for f, (_, m), x, g in zip(fs, O, X, G):
         y = x * g; p = np.abs(y).max(); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .25 * np.tanh((np.abs(y) - .7) / .25)), y) if p > .95 else y
-        sf.write(f, y, SR); open(m, 'w').close()
+        sf.write(f, est(y), SR); open(m, 'w').close()
     print(pat, len(fs), 'ganancia', round(20 * np.log10(G[0]), 1), 'dB; maximo', round(max(maxi((x * g).mean(1)) for x, g in zip(X, G)), 1))
-def final(a, b):                        # ganancia fija + limitador: no toca el equilibrio entre voz y efectos
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', a, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    i = float(json.loads(r[r.rindex('{'):r.rindex('}') + 1])['input_i'])
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a, '-c:v', 'copy', '-af', f'volume={-14 - i:.2f}dB,alimiter=limit=0.84:attack=2:release=80:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', b], check=True)
-    print('de', i, 'a -14 LUFS')
+def mezclar(bundle, ident, video, salida):
+    P = {}
+    for p in ('voz', 'fx', 'musica'):
+        P[p] = f'/tmp/pista_{p}.wav'
+        subprocess.run(['npx', 'remotion', 'render', bundle, ident, P[p], '--codec=wav', f'--props={{"pista":"{p}"}}', '--browser-executable=/usr/bin/google-chrome', '--concurrency=2', '--log=error'], check=True)
+    f = ("[0]aformat=channel_layouts=stereo,asplit=3[v][k1][k2];[1]equalizer=f=2200:t=q:w=0.7:g=-4[e];"      # deja libre la zona de las palabras
+         "[e][k1]sidechaincompress=threshold=0.015:ratio=6:attack=8:release=280:knee=4[fx];"
+         "[2][k2]sidechaincompress=threshold=0.03:ratio=2:attack=20:release=500[mu];[v][fx][mu]amix=inputs=3:normalize=0")
+    m = '/tmp/mezcla.wav'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', P['voz'], '-i', P['fx'], '-i', P['musica'], '-filter_complex', f, '-ar', '48000', m], check=True)
+    i = lufs(leer(m))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', m, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={-14 - i:.2f}dB,alimiter=limit=0.84:attack=2:release=80:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', salida], check=True)
+    print('mezcla: de', round(i, 1), 'a -14 LUFS')
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['final']: final(*sys.argv[2:4])
+    if sys.argv[1:2] == ['mezclar']: mezclar(*sys.argv[2:6])
     else: efectos(); parejo('public/vo/*.wav', -18); parejo('public/music/*.wav', -18)

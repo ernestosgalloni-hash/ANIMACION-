@@ -13,6 +13,7 @@ import '@fontsource/noto-serif-hebrew/700.css';
 import '@fontsource/permanent-marker/400.css';
 import '@fontsource/playfair-display/700.css';
 import '@fontsource/cinzel/700.css';
+import SFX_META from './sfx_meta.json';
 
 export const W = 1080, H = 1920, FPS = 30;
 export const C = {white: '#FFFFFF', shade: '#C9D2DE', red: '#FF2B2B', green: '#2ECC71', yellow: '#FFD23F',
@@ -25,9 +26,14 @@ export const usePop = (at, soft = false) => {
   return spring({frame: f - at, fps, config: soft ? {damping: 14, stiffness: 120} : {damping: 9, stiffness: 180, mass: 0.6}});
 };
 export const ramp = (f, a, b, ease = Easing.out(Easing.cubic)) => interpolate(f, [a, b], [0, 1], {...cl, easing: ease});
-export const Sfx = ({at, name, vol = 0.5, len}) => (
-  <Sequence from={Math.max(0, Math.round(at))} durationInFrames={len ? Math.max(1, Math.round(len)) : undefined} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} volume={len ? (f) => vol * Math.min(1, (len - f) / 3) : vol} /></Sequence>
-);
+// `at` = frame en que se VE el golpe. El archivo arranca antes lo que tarda en sonar (sfx_meta.json, lo genera nivelar.py).
+// `hit` = para subidas de tension: el frame en que tiene que llegar arriba.
+export const Sfx = ({at, name, vol = 0.4, len, hit}) => {
+  const {fps} = useVideoConfig(); const m = SFX_META[name] || {pega: 0, pico: 0};
+  const ini = hit != null ? Math.round(hit - m.pico * fps) : Math.round(at + 1 - m.pega * fps);
+  const v = Math.min(vol, 0.6); const falta = Math.max(0, -ini);
+  return <Sequence from={Math.max(0, ini)} durationInFrames={len ? Math.max(1, Math.round(len)) : undefined} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={falta || undefined} volume={len ? (f) => v * Math.min(1, (len - f) / 3) : v} /></Sequence>;
+};
 
 // ---------- fondos ----------
 const grainId = 'grain';

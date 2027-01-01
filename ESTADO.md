@@ -140,3 +140,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Freesound bloquea (403) las descargas automáticas desde el servidor después de unas pocas: NO insistir. Camino: bajarlos con la cuenta de Ernesto (en su Chrome o a mano) y dejarlos en esa carpeta de Drive.
 - Licencia comprobada por mí en la página solo en los efectos 1 a 3 (CC0); el resto, según la tabla. Comprobarla al bajar cada uno.
 - 31/12 21:35: propuesta a Ernesto la skill con los 347 efectos reales (sección "Efectos reales" + `audio/herramientas/sfx_reales.py`, probado). Los de la tabla CC0 no están incluidos: falta bajarlos. `skill/SKILL.md` = la versión guardada hasta ahora, sin esa sección; volver a copiarla cuando la guarde.
+
+### 31 dic 2026 (21:45) — Efectos desfasados y fuertes: corregido en la librería (falta el OK de Ernesto)
+- Causas medidas: (1) `Sfx` arrancaba el archivo en el frame del golpe, pero varios sonidos tardan en sonar (05_whoosh_largo 0,6 s; p_luz 1,4 s); (2) los efectos tenían casi el nivel de la voz; (3) `loudnorm` en una pasada sube los efectos en las pausas de la voz; (4) colas de hasta 5 s.
+- Arreglo: `skill/codigo/nivelar.py` (niveles por tipo, 8 a 12 dB por debajo de la voz; ambientes unos 20; recorta colas; escribe `src/qf/sfx_meta.json`) y `Sfx` nuevo en lib.jsx (`at` = frame en que se VE el golpe; `hit` = frame en que una subida llega arriba; tope de vol 0,6).
+- Orden: voz -> qf_audio/sfx_lib/sfx_reales -> `python3 nivelar.py` -> render -> `python3 nivelar.py final tmp.mp4 final.mp4` (reemplaza a loudnorm). Sin sfx_meta.json la librería no compila.
+- Medido en un render: los golpes caen entre 0 y 80 ms después del frame. Muestra: prueba_sonido.mp4 (prueba_sonido.jsx).
+- SIGUE: con su OK, subir al kit `herramientas/lib.jsx.txt` y `herramientas/nivelar.py.txt` y proponer el cambio de la skill.

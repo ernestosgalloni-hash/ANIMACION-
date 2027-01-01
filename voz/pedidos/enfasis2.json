@@ -1,0 +1,69 @@
+{
+ "modo": "narrar",
+ "voz": "maestra",
+ "semilla": 22,
+ "maquinas": 6,
+ "tomas": 4,
+ "beats": [
+  {
+   "id": "b1b",
+   "voz": "maestra_b",
+   "text": "Una noche, la tormenta cayó sobre Jerusalén."
+  },
+  {
+   "id": "b1c",
+   "voz": "maestra_c",
+   "text": "Una noche, la tormenta cayó sobre Jerusalén."
+  },
+  {
+   "id": "b2b",
+   "voz": "maestra_b",
+   "text": "Un rey salió a defender la ciudad."
+  },
+  {
+   "id": "b2c",
+   "voz": "maestra_c",
+   "text": "Un rey salió a defender la ciudad."
+  },
+  {
+   "id": "b3b",
+   "voz": "maestra_b",
+   "text": "Nadie creía que pudiera ganar."
+  },
+  {
+   "id": "b3c",
+   "voz": "maestra_c",
+   "text": "Nadie creía que pudiera ganar."
+  },
+  {
+   "id": "b4b",
+   "voz": "maestra_b",
+   "text": "Las espadas chocaron hasta el amanecer."
+  },
+  {
+   "id": "b4c",
+   "voz": "maestra_c",
+   "text": "Las espadas chocaron hasta el amanecer."
+  },
+  {
+   "id": "b5b",
+   "voz": "maestra_b",
+   "text": "Y entonces... ¡todo cambió!"
+  },
+  {
+   "id": "b5c",
+   "voz": "maestra_c",
+   "text": "Y entonces... ¡todo cambió!"
+  },
+  {
+   "id": "b6b",
+   "voz": "maestra_b",
+   "text": "La ciudad seguía en pie."
+  },
+  {
+   "id": "b6c",
+   "voz": "maestra_c",
+   "text": "La ciudad seguía en pie."
+  }
+ ]
+}

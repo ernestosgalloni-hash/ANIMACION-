@@ -19,10 +19,10 @@ jobs:
         with: {python-version: '3.11'}
       - run: |
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchaudio==2.11.1 diffusers==0.44.0 transformers==4.57.3 accelerate soundfile sentencepiece
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchaudio==2.11.1 diffusers==0.44.0 transformers accelerate soundfile sentencepiece
       - run: |
           P=$(git diff --name-only --no-renames --diff-filter=AM HEAD^ HEAD -- musica/pedidos | head -1); D=/tmp/out/$(basename "$P" .json); mkdir -p $D
-          python musica/generar.py "$P" ${{ matrix.shard }} 10 "$D" 2>&1 | tee /tmp/log.txt; tail -60 /tmp/log.txt > /tmp/out/log-${{ matrix.shard }}.txt
+          python musica/generar.py "$P" ${{ matrix.shard }} 10 "$D" 2>&1 | tee /tmp/log.txt; (pip freeze | grep -iE "^(torch|diffusers|transformers)"; tail -60 /tmp/log.txt) > /tmp/out/log-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'm-${{ matrix.shard }}', path: /tmp/out, retention-days: 3}

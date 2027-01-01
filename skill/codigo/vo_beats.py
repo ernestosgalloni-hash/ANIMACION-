@@ -3,7 +3,7 @@ import json, sys, os, numpy as np, soundfile as sf
 FPS, GAP, LEAD = 30, 1, 4               # GAP = pausa entre frases (corte directo); un beat puede pedir mas con "pausa": frames
 VEL = 1.04                                 # velocidad de la voz
 beats = json.load(open(sys.argv[1]))          # [{"id": "b1", "text": "..."}]
-TEMPO = 1.0                                 # velocidad de la voz del canal sin cambiar el tono; con los recortes no hace falta acelerarla
+TEMPO = 0.95                                # velocidad de la voz del canal sin cambiar el tono; con los recortes no hace falta acelerarla
 def acelerar(s, sr):
     if TEMPO == 1: return s
     import subprocess; sf.write('/tmp/_a.wav', s, sr); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/_a.wav', '-af', f'rubberband=tempo={TEMPO}', '/tmp/_b.wav'], check=True); return sf.read('/tmp/_b.wav')[0]

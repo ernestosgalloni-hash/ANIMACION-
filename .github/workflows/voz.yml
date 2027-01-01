@@ -24,7 +24,7 @@ jobs:
           restore-keys: qwen17-
       - run: |
           command -v ffmpeg sox >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox >/dev/null; }
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio qwen-tts soundfile faster-whisper librosa; pip freeze | grep -iE '^(torch|torchaudio|qwen|transformers|librosa|faster)' | tee /tmp/ver.txt
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchaudio==2.11.1 qwen-tts==0.1.1 transformers==4.57.3 soundfile faster-whisper==1.2.1 librosa==0.11.0; pip freeze | grep -iE '^(torch|torchaudio|qwen|transformers|librosa|faster)' | tee /tmp/ver.txt
       - run: |
           P=$(git diff --name-only --no-renames --diff-filter=AM HEAD^ HEAD -- voz/pedidos | head -1); echo "$P"
           python voz/generar.py "$P" ${{ matrix.shard }} "/tmp/out/$(basename "$P" .json)" 2>&1 | tee "/tmp/log.txt"; mkdir -p /tmp/out; cat /tmp/ver.txt /tmp/log.txt | tail -60 > /tmp/out/log-${{ matrix.shard }}.txt

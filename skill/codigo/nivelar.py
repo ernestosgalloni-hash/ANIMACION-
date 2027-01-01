@@ -10,7 +10,7 @@ from scipy.signal import lfilter, resample_poly
 from math import gcd
 SR = 48000
 # nivel maximo (200 ms, dB ponderados) con vol=0.4; la voz queda en torno a -14
-NIVEL = {'transicion': -33, 'icono': -31, 'trueno': -25, 'golpe': -24, 'interfaz': -28, 'barrido': -26, 'subida': -30, 'largo': -28, 'ambiente': -36}
+NIVEL = {'transicion': -33, 'icono': -31, 'trueno': -25, 'golpe': -24, 'interfaz': -28, 'barrido': -21, 'subida': -30, 'largo': -28, 'ambiente': -36}
 COLA = {'transicion': 1.3, 'icono': 0.8, 'trueno': 4, 'golpe': 1.6, 'interfaz': 0.9, 'barrido': 1.0, 'subida': 9, 'largo': 2.8, 'ambiente': 99}
 TIPOS = [('barrido', r'^t_barrido'), ('transicion', r'^t_'), ('icono', r'^i_'),
   ('trueno', r'trueno|^32_|^86_'),
@@ -76,7 +76,7 @@ def mezclar(bundle, ident, video, salida):
         subprocess.run(['npx', 'remotion', 'render', bundle, ident, P[p], '--codec=wav', f'--props={{"pista":"{p}"}}', '--browser-executable=/usr/bin/google-chrome', '--concurrency=2', '--log=error'], check=True)
     f = ("[0]aformat=channel_layouts=stereo,asplit=3[v][k1][k2];[1]equalizer=f=2200:t=q:w=0.7:g=-4[e];"      # deja libre la zona de las palabras
          "[e][k1]sidechaincompress=threshold=0.03:ratio=2.2:attack=10:release=160:knee=6[fx];"
-         "[2][k2]sidechaincompress=threshold=0.03:ratio=1.5:attack=30:release=350[mu];[v][fx][mu]amix=inputs=3:normalize=0")
+         "[2][k2]sidechaincompress=threshold=0.03:ratio=1.25:attack=30:release=350[mu];[v][fx][mu]amix=inputs=3:normalize=0")
     m = '/tmp/mezcla.wav'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', P['voz'], '-i', P['fx'], '-i', P['musica'], '-filter_complex', f, '-ar', '48000', m], check=True)
     i = lufs(leer(m))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', m, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={-14 - i:.2f}dB,alimiter=limit=0.84:attack=2:release=80:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', salida], check=True)

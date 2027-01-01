@@ -14,10 +14,10 @@ const Golpes = () => { const f = useCurrentFrame(); const hits = [26, 48]; const
 const T = ({at, children, y = 420}) => <><Title at={at} y={y} size={92}>{children}</Title></>;
 // SONIDO (medido en los shorts de referencia): voz casi sin pausas + musica con pulso, pareja + barrido en cada empuje + UN efecto por escena, pegado a lo que se ve. Sin ambiente.
 const LUZ = fin('b5') - 14, RAYO = b('b1') + 34;
-const Sonido = () => <><Voz tl={TL} /><Musica name="default" de={0} a={TL._total + 20} vol={0.24} desde={301} ent={1} sal={18} />
+const Sonido = () => <><Voz tl={TL} /><Musica name="default" de={0} a={TL._total + 20} vol={0.4} desde={301} ent={1} sal={18} />
   {[['b2', 1], ['b3', 2], ['b4', 3], ['b5', 1], ['b6', 2]].map(([k, n]) => <Sfx key={k} at={c(k) + 6} name={`t_barrido${n}`} vol={0.4} />)}
   <Sfx at={RAYO} name="61_trueno" vol={0.36} len={50} /><Sfx at={b('b2') + 9} name="01_pop_texto" vol={0.4} /><Sfx at={b('b3') + 26} name="40_rechazo" vol={0.36} />
-  <Sfx at={c('b4') + 26} name="129_espada_choque_metal" vol={0.36} /><Sfx at={c('b4') + 48} name="129_espada_choque_metal" vol={0.28} />
+  <Sfx at={c('b4') + 26} name="129_espada_choque_metal" vol={0.3} /><Sfx at={c('b4') + 48} name="129_espada_choque_metal" vol={0.22} />
   <Sfx at={LUZ} name="07_impacto" vol={0.4} /><Sfx at={b('b6') + 26} name="i_bien" vol={0.5} /></>;
 const Demo = () => { const f = useCurrentFrame(); return <AbsoluteFill style={{background: '#000'}}>
   <Esc de={0} a={c('b2')} kind="blue" sale="arriba"><T at={4}>Jerusalén</T><Figure x={540} y={1200} s={2.4} pose={f > RAYO ? 'handsHead' : 'idle'} poseT={ramp(f, RAYO, RAYO + 5)} /><Rayo at={RAYO} /></Esc>

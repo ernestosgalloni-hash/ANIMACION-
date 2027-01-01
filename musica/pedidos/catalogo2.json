@@ -1,0 +1,156 @@
+{
+ "dur": 64,
+ "semillas": [
+  1,
+  2
+ ],
+ "modelos": [
+  "ACE-Step/acestep-v15-xl-turbo-diffusers"
+ ],
+ "base": "instrumental, cinematic documentary underscore, high quality professional mix, starts immediately with clear momentum, no vocals lead",
+ "pistas": {
+  "misterio": {
+   "p": "mysterious documentary underscore, soft plucked strings, low cello drone, glassy textures, curious questioning mood",
+   "bpm": 90,
+   "tono": "A minor"
+  },
+  "intriga": {
+   "p": "playful investigative curiosity, pizzicato strings, marimba, light clicks, clever detective mood",
+   "bpm": 104,
+   "tono": "E minor"
+  },
+  "explicacion": {
+   "p": "neutral modern explainer, muted guitar pulse, soft synth arpeggio, light percussion, focused and forward moving",
+   "bpm": 100,
+   "tono": "C major"
+  },
+  "explicacion_calida": {
+   "p": "warm curious storytelling, felt piano ostinato, soft plucks, light shaker, friendly",
+   "bpm": 96,
+   "tono": "F major"
+  },
+  "tension": {
+   "p": "dark suspense, pulsing low strings ostinato, ticking percussion, taiko hits, rising tension",
+   "bpm": 100,
+   "tono": "D minor"
+  },
+  "peligro": {
+   "p": "imminent danger, deep braams, fast staccato strings, heavy drums, threatening",
+   "bpm": 120,
+   "tono": "C minor"
+  },
+  "persecucion": {
+   "p": "urgent chase, fast spiccato strings, driving hand drums, breathless energy",
+   "bpm": 140,
+   "tono": "E minor"
+  },
+  "batalla": {
+   "p": "epic ancient battle, war drums, low brass, choir stabs, powerful",
+   "bpm": 128,
+   "tono": "D minor"
+  },
+  "epica": {
+   "p": "epic heroic orchestral theme, soaring strings, french horns, big drums, triumphant build",
+   "bpm": 110,
+   "tono": "D major"
+  },
+  "triunfo": {
+   "p": "victorious uplifting finale, bright brass, full orchestra, bells, joyful",
+   "bpm": 116,
+   "tono": "C major"
+  },
+  "revelacion": {
+   "p": "awe and wonder, shimmering strings, ethereal choir, slow bloom into light, divine revelation",
+   "bpm": 76,
+   "tono": "E major"
+  },
+  "solemne": {
+   "p": "solemn sacred hymn mood, church organ, soft choir, slow and reverent",
+   "bpm": 66,
+   "tono": "G major"
+  },
+  "gregoriano": {
+   "p": "medieval monastery, wordless male chant drone, low bells, stone hall reverb, slow",
+   "bpm": 70,
+   "tono": "D dorian"
+  },
+  "medieval": {
+   "p": "medieval castle court, lute, recorder, fiddle and frame drum, lively",
+   "bpm": 108,
+   "tono": "D dorian"
+  },
+  "oriente": {
+   "p": "ancient near east, oud and duduk melody, frame drum groove, warm desert",
+   "bpm": 92,
+   "tono": "D minor"
+  },
+  "egipto": {
+   "p": "ancient Egypt majesty, ney flute, harp, deep drums, mysterious grandeur",
+   "bpm": 88,
+   "tono": "E phrygian"
+  },
+  "roma": {
+   "p": "roman empire march, brass fanfare, snare and timpani, imposing",
+   "bpm": 104,
+   "tono": "C minor"
+  },
+  "tristeza": {
+   "p": "sorrowful lament, solo cello, sparse piano, intimate grief",
+   "bpm": 64,
+   "tono": "B minor"
+  },
+  "traicion": {
+   "p": "cold betrayal, uneasy detuned strings, slow heartbeat drum, dark piano",
+   "bpm": 80,
+   "tono": "F minor"
+  },
+  "oscuro": {
+   "p": "sinister evil presence, sub bass drone, dissonant strings, distant growling brass",
+   "bpm": 72,
+   "tono": "C minor"
+  },
+  "esperanza": {
+   "p": "hopeful uplifting, warm piano, soft strings swelling, gentle pulse, emotional",
+   "bpm": 88,
+   "tono": "G major"
+  },
+  "ternura": {
+   "p": "tender lullaby, music box, harp, soft strings, loving",
+   "bpm": 80,
+   "tono": "F major"
+  },
+  "ironia": {
+   "p": "quirky comedic, bassoon, pizzicato strings, woodblock, mischievous",
+   "bpm": 112,
+   "tono": "G major"
+  },
+  "cuenta_regresiva": {
+   "p": "countdown tension build, ticking clock, rising synth pulse, accelerating percussion, about to explode",
+   "bpm": 120,
+   "tono": "A minor"
+  }
+ },
+ "hechas": [
+  "esperanza-2",
+  "explicacion-2",
+  "explicacion_calida-1",
+  "gregoriano-1",
+  "intriga-1",
+  "intriga-2",
+  "ironia-1",
+  "ironia-2",
+  "oriente-1",
+  "oriente-2",
+  "oscuro-1",
+  "persecucion-1",
+  "persecucion-2",
+  "revelacion-1",
+  "solemne-2",
+  "tension-2",
+  "traicion-2",
+  "tristeza-1",
+  "tristeza-2",
+  "triunfo-1",
+  "triunfo-2"
+ ]
+}

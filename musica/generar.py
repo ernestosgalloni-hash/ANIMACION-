@@ -2,7 +2,7 @@
 pedido: {"dur": 64, "semillas": [1, 2], "base": "...", "pistas": {"nombre": {"p": "descripcion en ingles", "bpm": 96, "tono": "D minor"}}}"""
 import sys, json, os, time, subprocess, torch, soundfile as sf, urllib.request
 P, i, n, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]; os.makedirs(out, exist_ok=True)
-d = json.load(open(P)); T = [(k, s) for s in d['semillas'] for k in d['pistas']][i::n]
+d = json.load(open(P)); T = [(k, s) for s in d['semillas'] for k in d['pistas'] if f'{k}-{s}' not in d.get('hechas', [])][i::n]
 if not T: sys.exit()
 print('cpu', subprocess.run("lscpu | grep -E 'Model name|Flags' | grep -oE 'Model name.*|avx512_bf16|amx_bf16' | tr '\\n' ' '; free -g | sed -n 2p", shell=True, capture_output=True, text=True).stdout, flush=True)
 def existe(m):
@@ -12,12 +12,17 @@ M = next(m for m in d.get('modelos', ['ACE-Step/acestep-v15-turbo-diffusers', 'A
 from diffusers import AceStepPipeline
 t = time.time(); pipe = AceStepPipeline.from_pretrained(M, torch_dtype=torch.float32 if 'xl' not in M else torch.bfloat16); print('cargado', round(time.time() - t), flush=True)
 pipe.vae.to(torch.float32)
-if 'avx512_bf16' not in open('/proc/cpuinfo').read():      # maquina vieja: guarda en bf16 y calcula en float32 capa por capa (si no, tarda horas)
-    for m in (pipe.transformer, getattr(pipe, 'text_encoder', None), getattr(pipe, 'condition_encoder', None)):
-        if m is None: continue
-        from diffusers.hooks import apply_layerwise_casting
-        try: apply_layerwise_casting(m, storage_dtype=torch.bfloat16, compute_dtype=torch.float32); print('por capas', type(m).__name__, flush=True)
-        except Exception as e: print('sin capas', type(m).__name__, e, flush=True)
+if 'avx512_bf16' not in open('/proc/cpuinfo').read():      # maquina vieja: guarda en bf16 y hace las cuentas pesadas en float32 (si no, tarda horas)
+    import torch.nn.functional as F; B = torch.bfloat16
+    def en32(fn):
+        def g(*a, **k):
+            if not any(torch.is_tensor(x) and x.dtype == B for x in a): return fn(*a, **k)
+            u = lambda x: x.float() if torch.is_tensor(x) and x.dtype == B else x
+            return fn(*[u(x) for x in a], **{q: u(v) for q, v in k.items()}).to(B)
+        return g
+    for n_ in ('linear', 'scaled_dot_product_attention', 'conv1d', 'conv_transpose1d', 'silu', 'gelu', 'layer_norm', 'rms_norm'): setattr(F, n_, en32(getattr(F, n_)))
+    torch.nn.Conv1d._conv_forward = lambda s, x, w, b: F.conv1d(x, w, b, s.stride, s.padding, s.dilation, s.groups)
+    print('cuentas en float32', flush=True)
 if hasattr(pipe.vae, 'enable_tiling'): pipe.vae.enable_tiling()
 for k, s in T:
     q = d['pistas'][k]; t = time.time()

@@ -36,4 +36,4 @@ jobs:
         with: {path: /tmp/m, merge-multiple: true}
       - run: |
           git config user.name musica; git config user.email musica@users.noreply.github.com
-          git checkout -q --orphan musica-salida; git rm -rqf . ; cp -r /tmp/m/. . ; git add -A; git commit -qm "musica ${{ github.sha }}"; git push -qf origin musica-salida
+          git fetch -q origin musica-salida && mkdir /tmp/ant && git archive FETCH_HEAD | tar -x -C /tmp/ant || true; git checkout -q --orphan musica-salida; git rm -rqf . ; cp -r /tmp/ant/. . 2>/dev/null || true; rm -f log-*.txt; cp -r /tmp/m/. . ; git add -A; git commit -qm "musica ${{ github.sha }}"; git push -qf origin musica-salida

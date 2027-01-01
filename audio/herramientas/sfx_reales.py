@@ -6,10 +6,18 @@ pedir = {e['id']: e['id'] for e in E.values() if e['num'] < 100}
 pedir.update(ALIAS); pedir.update({x: x for x in extra})
 falta = sorted({E[i]['pack'] for i in pedir.values()} - {p for p in {e['pack'] for e in E.values()} if os.path.exists(f'{D}/{p}')})
 if falta: print('Bajar primero:', falta)
+# versiones suaves: transiciones (t_) e iconos (i_), sin agudos y con entrada gradual
+SUAVES = {'t_suave1': ('05_whoosh_largo', 'lowpass=f=1500,lowpass=f=2500,afade=t=in:d=0.25:curve=qsin,afade=t=out:st=0.45:d=0.5'),
+          't_suave2': ('05_whoosh_largo', 'asetrate=40800,aresample=48000,lowpass=f=1300,lowpass=f=2200,afade=t=in:d=0.3:curve=qsin,afade=t=out:st=0.5:d=0.6'),
+          'i_bien': ('346_calimba_que_sube', 'lowpass=f=3500,afade=t=in:d=0.01'),
+          'i_mal': ('40_rechazo', 'lowpass=f=1600,afade=t=in:d=0.015'),
+          'i_aparece': ('01_pop_texto', 'lowpass=f=1800,afade=t=in:d=0.01')}
+pedir.update({k: v[0] for k, v in SUAVES.items()})
+falta = sorted({E[i]['pack'] for i in pedir.values()} - {p for p in {e['pack'] for e in E.values()} if os.path.exists(f'{D}/{p}')})
 os.makedirs(O, exist_ok=True); cache = {}
 for nombre, i in pedir.items():
     p = E[i]['pack']
     if p in falta: continue
     cache.setdefault(p, json.load(open(f'{D}/{p}')) if p not in cache else None)
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '-', '-ar', '48000', f'{O}/{nombre}.wav'], input=base64.b64decode(cache[p][i]), check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '-', *(['-af', 'aresample=48000,' + SUAVES[nombre][1]] if nombre in SUAVES else []), '-ar', '48000', f'{O}/{nombre}.wav'], input=base64.b64decode(cache[p][i]), check=True)
 print('listos', len(pedir))

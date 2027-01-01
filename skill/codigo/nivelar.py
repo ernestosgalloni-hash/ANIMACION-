@@ -9,9 +9,10 @@ from scipy.signal import lfilter, resample_poly
 from math import gcd
 SR = 48000
 # nivel maximo (200 ms, dB ponderados) con vol=0.4; la voz queda en torno a -14
-NIVEL = {'trueno': -22, 'golpe': -21, 'interfaz': -25, 'barrido': -26, 'subida': -27, 'largo': -25, 'ambiente': -33}
-COLA = {'trueno': 4, 'golpe': 1.6, 'interfaz': 0.9, 'barrido': 1.0, 'subida': 9, 'largo': 2.8, 'ambiente': 99}
-TIPOS = [('trueno', r'trueno|^32_|^86_'),
+NIVEL = {'transicion': -32, 'icono': -29, 'trueno': -22, 'golpe': -21, 'interfaz': -25, 'barrido': -26, 'subida': -27, 'largo': -25, 'ambiente': -33}
+COLA = {'transicion': 1.3, 'icono': 0.8, 'trueno': 4, 'golpe': 1.6, 'interfaz': 0.9, 'barrido': 1.0, 'subida': 9, 'largo': 2.8, 'ambiente': 99}
+TIPOS = [('transicion', r'^t_'), ('icono', r'^i_'),
+  ('trueno', r'trueno|^32_|^86_'),
   ('subida', r'^(08|09|16|18|36)_'),
   ('ambiente', r'^(35|37|39|56|59|60|62|67|68|87|103|110|113|115|124|125|127|130|131|144)_|ambiente|lluvia|viento|multitud|noche|fogata|tormenta|olas|selva|gente|ciudad|bucle|fondo'),
   ('barrido', r'^(04|05)_|barrido|p_pagina|^19_'),

@@ -12,11 +12,16 @@ const Golpes = () => { const f = useCurrentFrame(); const hits = [30, 74]; const
 const T = ({at, children, y = 420}) => <><Title at={at} y={y} size={92}>{children}</Title></>;
 const Demo = () => { const f = useCurrentFrame(); return <AbsoluteFill style={{background: '#000'}}>
   <Esc de={0} a={b('b2') - 10} kind="blue"><T at={12}>Jerusalén</T><Figure x={540} y={1200} s={2.4} pose="idle" /><Rayo at={48} /><Sfx at={48} name="61_trueno" vol={0.4} /><Sfx at={0} name="59_viento" vol={0.4} /></Esc>
-  <Esc de={b('b2') - 10} a={b('b3') - 10} kind="sepia"><Pop at={10}><Figure x={540} y={1150} s={2.6} pose="idle" acc={{hat: 'crown'}} dress={{type: 'royal', c1: '#7A1F2B', c2: '#C9A227'}} /></Pop><T at={28}>Un rey</T></Esc>
-  <Esc de={b('b3') - 10} a={b('b4') - 10} kind="blue"><Figure x={540} y={1150} s={2.6} pose="idle" /><RedX at={30} x={540} y={1050} size={420} /></Esc>
+  <Sfx at={b('b2') - 2} name="t_suave1" vol={0.4} />
+  <Esc de={b('b2') - 10} a={b('b3') - 10} kind="sepia"><Sfx at={12} name="i_aparece" vol={0.4} /><Pop at={10}><Figure x={540} y={1150} s={2.6} pose="idle" acc={{hat: 'crown'}} dress={{type: 'royal', c1: '#7A1F2B', c2: '#C9A227'}} /></Pop><T at={28}>Un rey</T></Esc>
+  <Sfx at={b('b3') - 2} name="t_suave2" vol={0.4} />
+  <Esc de={b('b3') - 10} a={b('b4') - 10} kind="blue"><Figure x={540} y={1150} s={2.6} pose="idle" /><Sfx at={33} name="i_mal" vol={0.4} /><RedX at={30} x={540} y={1050} size={420} /></Esc>
+  <Sfx at={b('b4') - 2} name="t_suave1" vol={0.4} />
   <Esc de={b('b4') - 10} a={b('b5') - 10} kind="sepia"><Golpes /></Esc>
+  <Sfx at={b('b5') - 2} name="t_suave2" vol={0.4} />
   <Esc de={b('b5') - 10} a={b('b6') - 10} kind="space"><Rayo at={38} /><Sfx at={38} name="07_impacto" vol={0.35} />{f > b('b5') + 34 && <Figure x={540} y={1150} s={3} pose="idle" acc={{hat: 'crown'}} />}</Esc>
-  <Esc de={b('b6') - 10} a={TL._total + 20} kind="sepia"><T at={10}>En pie</T><Check at={34} x={540} y={1000} size={360} /></Esc>
+  <Sfx at={b('b6') - 2} name="t_suave1" vol={0.4} />
+  <Esc de={b('b6') - 10} a={TL._total + 20} kind="sepia"><T at={10}>En pie</T><Sfx at={38} name="i_bien" vol={0.4} /><Check at={34} x={540} y={1000} size={360} /></Esc>
   {Object.entries(TL).filter(([k]) => k !== '_total').map(([k, v]) => <Sequence key={k} from={v.start}><Audio src={staticFile(v.file)} /></Sequence>)}
   <Audio src={staticFile('music/tension.wav')} volume={0.13} /></AbsoluteFill>; };
 const Tst = () => <AbsoluteFill>{['01_pop_texto', '04_whoosh_corto', '05_whoosh_largo', '07_impacto', '61_trueno', '80_puerta_pesada', '129_espada_choque_metal', 'p_luz'].map((n, i) => <Sfx key={n} at={60 + i * 150} name={n} vol={0.5} />)}<Sfx at={0} hit={1320} name="09_subida_corta" /></AbsoluteFill>;

@@ -1035,7 +1035,7 @@ export const Seal = ({at, x, y, r = 170, color = '#E0362C', children, size = 54,
 export const PAPER = 'fondos/genericos/pergamino.jpg';  // textura de papel (bajar del kit)
 // Sonido automatico de los componentes: solo suenan los hechos (truenos, golpes, agua...). Pops, clics y barridos quedan
 // callados para no saturar; si uno hace falta de verdad, ponerlo a mano con <Sfx>.
-const SndAt = ({at, snd, vol = 0.5}) => snd && !['interfaz', 'barrido', 'subida'].includes((SFX_META[snd] || {}).t) ? <Sfx at={at} name={snd} vol={vol} /> : null;
+const SndAt = ({at, snd, vol = 0.5}) => snd && !['interfaz', 'barrido', 'subida', 'icono', 'transicion'].includes((SFX_META[snd] || {}).t) ? <Sfx at={at} name={snd} vol={vol} /> : null;
 /** Tinte del cuerpo animado: usar como prop de Figure -> tint={tintAt(f, at, '#E0362C', dur)} */
 export const tintAt = (f, at, color, dur = 10, o = 0.6, hold = 999) => {
   const t = ramp(f, at, at + dur) * (1 - ramp(f, at + dur + hold, at + 2 * dur + hold));

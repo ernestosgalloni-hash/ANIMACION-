@@ -31,7 +31,7 @@ def medir(x, sr):   # tono tipico (Hz) y segundos hablados
     return float(np.median(f)) if len(f) else 0.0, sum(b - a for a, b in librosa.effects.split(y, top_db=35)) / 16000
 if not D:
     mx, msr = sf.read(f"voz/{P['voz']}.wav"); TONO, seg = medir(mx, msr); VEL = len(Path(f"voz/{P['voz']}.txt").read_text(encoding='utf-8').strip()) / seg; print('maestra', round(TONO), 'Hz', round(VEL, 1), 'letras/s', flush=True)
-if P.get('tomas'):   # modo ensayo: guarda todas las tomas para elegir
+if P.get('tomas') and not P.get('bloques'):   # modo ensayo: guarda todas las tomas para elegir
     for b in L:
         if b.get('voz'): pr = clon(b['voz'])
         for k in range(P['tomas']):

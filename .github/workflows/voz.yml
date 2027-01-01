@@ -24,9 +24,9 @@ jobs:
           restore-keys: qwen17-
       - run: |
           command -v ffmpeg sox >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox >/dev/null; }
-          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio qwen-tts soundfile faster-whisper
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio qwen-tts soundfile faster-whisper librosa
       - run: |
-          P=$(git diff --name-only --diff-filter=AM HEAD^ HEAD -- voz/pedidos | head -1); echo "$P"
+          P=$(git diff --name-only --no-renames --diff-filter=AM HEAD^ HEAD -- voz/pedidos | head -1); echo "$P"
           python voz/generar.py "$P" ${{ matrix.shard }} "/tmp/out/$(basename "$P" .json)" 2>&1 | tee "/tmp/log.txt"; mkdir -p /tmp/out; tail -40 /tmp/log.txt > /tmp/out/log-${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: always()

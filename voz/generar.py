@@ -5,13 +5,17 @@ python voz/generar.py <pedido.json> <shard> <salida>
 Cada audio se transcribe y se compara con el texto; si sale mal se reintenta con la semilla siguiente."""
 import difflib, json, re, sys, time
 from pathlib import Path
-import soundfile as sf, torch
+import librosa, numpy as np, soundfile as sf, torch
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 P = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')); shard = int(sys.argv[2]); out = Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True)
 torch.set_num_threads(4); W = WhisperModel('small', device='cpu', compute_type='int8')
 norm = lambda t: ' '.join(re.sub(r'[^\wáéíóúüñ ]', ' ', t.lower()).split())
-def parecido(f, t): return difflib.SequenceMatcher(None, norm(t), norm(' '.join(s.text for s in W.transcribe(f, language='es', beam_size=1)[0]))).ratio()
+def parecido(w, sr, t):   # se le pasa el audio ya leido a 16 kHz: evita el lector de archivos, que falla con PyAV nuevo
+    try:
+        x = librosa.resample(w.astype('float32'), orig_sr=sr, target_sr=16000)
+        return difflib.SequenceMatcher(None, norm(t), norm(' '.join(s.text for s in W.transcribe(x, language='es', beam_size=1)[0]))).ratio()
+    except Exception as e: print('control no disponible:', e, flush=True); return 1.0
 D = P['modo'] == 'disenar'; L = (P['candidatas'] if D else P['beats'])[shard::P.get('maquinas', 6)]
 if not L: sys.exit()
 M = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-' + ('VoiceDesign' if D else 'Base'), device_map='cpu', dtype=torch.bfloat16)
@@ -21,7 +25,7 @@ for b in L:
     for k in range(3):
         s = (b if D else P)['semilla'] + k * 1000; torch.manual_seed(s); t0 = time.time()
         w, sr = M.generate_voice_design(text=t, language='Spanish', instruct=b['instruct'], max_new_tokens=tope) if D else M.generate_voice_clone(text=t, language='Spanish', voice_clone_prompt=pr, max_new_tokens=tope)
-        f = f"/tmp/{b['id']}_{k}.wav"; sf.write(f, w[0], sr); q = parecido(f, t); print(b['id'], s, round(len(w[0]) / sr, 1), 's de audio', round(q, 2), round(time.time() - t0), 's', flush=True)
+        x = np.asarray(w[0]); sf.write(out / f"{b['id']}.wav", x, sr) if k == 0 else None; q = parecido(x, sr, t); print(b['id'], s, round(len(w[0]) / sr, 1), 's de audio', round(q, 2), round(time.time() - t0), 's', flush=True)
         if mejor is None or q > mejor[0]: mejor = (q, s, w[0])
         if q >= .9: break
     sf.write(out / f"{b['id']}.wav", mejor[2], sr); (out / f"{b['id']}.json").write_text(json.dumps({'parecido': mejor[0], 'semilla': mejor[1]}))

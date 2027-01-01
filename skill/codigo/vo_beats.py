@@ -1,14 +1,15 @@
 # Genera un WAV por "beat" (frase corta) y un timeline con el frame de inicio de cada beat.
 import json, sys, os, numpy as np, soundfile as sf
-FPS, GAP, LEAD = 30, 1, 4               # GAP = pausa entre frases (0,4 s); un beat puede pedir mas con "pausa": frames
+FPS, GAP, LEAD = 30, 1, 4               # GAP = pausa entre frases (corte directo); un beat puede pedir mas con "pausa": frames
 VEL = 1.04                                 # velocidad de la voz
 beats = json.load(open(sys.argv[1]))          # [{"id": "b1", "text": "..."}]
-TEMPO = 1.07                                # la voz del canal se acelera un poco, sin cambiar el tono
+TEMPO = 1.0                                 # velocidad de la voz del canal sin cambiar el tono; con los recortes no hace falta acelerarla
 def acelerar(s, sr):
+    if TEMPO == 1: return s
     import subprocess; sf.write('/tmp/_a.wav', s, sr); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/_a.wav', '-af', f'rubberband=tempo={TEMPO}', '/tmp/_b.wav'], check=True); return sf.read('/tmp/_b.wav')[0]
 def recortar(s, sr, borde=(.03, .06), interno=.16, queda=.09):
     """Recorte de edicion: saca el aire de las puntas y acorta las pausas de adentro (coma, respiracion) a `queda` segundos. Los margenes protegen consonantes suaves."""
-    h = sr // 100; n = len(s) // h; e = 20 * np.log10(np.sqrt((s[:n * h].reshape(-1, h) ** 2).mean(1)) + 1e-7); hab = e > e.max() - 38; i = np.flatnonzero(hab)
+    h = sr // 100; n = len(s) // h; e = 20 * np.log10(np.sqrt((s[:n * h].reshape(-1, h) ** 2).mean(1)) + 1e-7); hab = e > e.max() - 36; i = np.flatnonzero(hab)
     a, b = max(0, int(i[0] * h - borde[0] * sr)), min(len(s), int((i[-1] + 1) * h + borde[1] * sr)); tro, ini, k = [], a, i[0]
     for p, q in zip(i, i[1:]):
         if (q - p) * .01 > interno: tro.append(s[ini:int((p + 1) * h + queda / 2 * sr)]); ini = int(q * h - queda / 2 * sr)

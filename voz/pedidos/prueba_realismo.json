@@ -1,0 +1,54 @@
+{
+ "modo": "narrar",
+ "voz": "maestra_b",
+ "semilla": 22,
+ "maquinas": 6,
+ "tomas": 4,
+ "beats": [
+  {
+   "id": "b1",
+   "text": "¿Cómo se salvó Jerusalén del ejército más temido del mundo?"
+  },
+  {
+   "id": "b2",
+   "text": "El rey de Asiria ya había arrasado cuarenta y seis ciudades,"
+  },
+  {
+   "id": "b3",
+   "text": "y ahora venía por la última."
+  },
+  {
+   "id": "b4",
+   "text": "Su mensajero gritó frente a la muralla: ¡nadie los va a salvar!"
+  },
+  {
+   "id": "b5",
+   "text": "Pero el rey Ezequías no contestó: se puso a orar."
+  },
+  {
+   "id": "b6",
+   "text": "Esa noche, el campamento enemigo quedó en silencio..."
+  },
+  {
+   "id": "b7",
+   "text": "¡Y a la mañana, los asirios se habían ido!"
+  }
+ ],
+ "bloques": [
+  [
+   "b1"
+  ],
+  [
+   "b2",
+   "b3"
+  ],
+  [
+   "b4",
+   "b5"
+  ],
+  [
+   "b6",
+   "b7"
+  ]
+ ]
+}

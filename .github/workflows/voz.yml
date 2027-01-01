@@ -41,4 +41,4 @@ jobs:
         with: {path: /tmp/v, merge-multiple: true}
       - run: |
           git config user.name voz; git config user.email voz@users.noreply.github.com
-          git checkout -q --orphan voz-salida; git rm -rqf . ; cp -r /tmp/v/. . ; git add -A; git commit -qm "voz ${{ github.sha }}"; git push -qf origin voz-salida
+          git fetch -q origin voz-salida && mkdir /tmp/ant && git archive FETCH_HEAD | tar -x -C /tmp/ant || true; git checkout -q --orphan voz-salida; git rm -rqf . ; cp -r /tmp/ant/. . 2>/dev/null || true; rm -f log-*.txt; cp -r /tmp/v/. . ; git add -A; git commit -qm "voz ${{ github.sha }}"; git push -qf origin voz-salida

@@ -42,6 +42,9 @@ if P.get('tomas') and not P.get('bloques'):   # modo ensayo: guarda todas las to
 def expresion(x, sr):   # cuanto sube y baja la voz (semitonos) + contraste de fuerza (dB)
     y = librosa.resample(np.asarray(x, dtype='float32'), orig_sr=sr, target_sr=16000); f = librosa.pyin(y, fmin=60, fmax=300, sr=16000)[0]; f = f[~np.isnan(f)]; st = 12 * np.log2(f / np.median(f)); r = librosa.feature.rms(y=y)[0]; r = 20 * np.log10(r[r > r.max() * .03])
     return float(np.median(f)), float(np.percentile(st, 95) - np.percentile(st, 5)), float(r.std())
+def sube(x, sr):   # pregunta: semitonos que sube la voz en el ultimo cuarto de segundo hablado respecto de lo anterior (negativo = baja, suena a afirmacion)
+    y = librosa.resample(np.asarray(x, dtype='float32'), orig_sr=sr, target_sr=16000); f = librosa.pyin(y, fmin=60, fmax=400, sr=16000)[0]; f = f[~np.isnan(f)]
+    return float(12 * np.log2(np.median(f[-6:]) / np.median(f[-45:-10]))) if len(f) > 50 else 0.0
 def partir(x, sr, bs):   # corta un bloque dicho de corrido en sus frases, en el punto mas callado entre la ultima palabra de una y la primera de la otra
     y = librosa.resample(x.astype('float32'), orig_sr=sr, target_sr=16000); pal = [(w, p.start, p.end) for s in W.transcribe(y, language='es', beam_size=3, word_timestamps=True)[0] for p in s.words for w in norm(p.word).split()]
     dicho = [(w, i) for i, b in enumerate(bs) for w in norm(b['text']).split()]; A = [0] * len(dicho)
@@ -61,7 +64,7 @@ if P.get('bloques') and not D:   # MODO NORMAL: varias frases de corrido, para q
         for k in range(P.get('tomas', 4)):
             s = P['semilla'] + k * 1000; torch.manual_seed(s); t0 = time.time()
             w, sr = M.generate_voice_clone(text=t, language='Spanish', voice_clone_prompt=pr, max_new_tokens=int(max(1.5, len(t) / 13) * 12 * 2) + 24, **P.get('ajustes', {})); x = np.asarray(w[0]); q = parecido(x, sr, t); h, ra, en = expresion(x, sr); _, seg = medir(x, sr); ve = len(t) / max(seg, .1); pz = partir(x, sr, bs)
-            pun = ra + en - 40 * max(0, .97 - q) - 4 * max(0, abs(12 * np.log2(h / TONO)) - 2.5) - 100 * (pz is None); op.append((pun, k, pz)); sf.write(out / f"bloque{n}_{k}.wav", x, sr)
+            pun = ra + en - 40 * max(0, .97 - q) - 4 * max(0, abs(12 * np.log2(h / TONO)) - 2.5) - 100 * (pz is None); pr_ = [sube(s_, sr) for b, s_ in zip(bs, pz or []) if b['text'].rstrip().endswith('?')]; pun += sum(1.2 * max(-6, min(6, v)) for v in pr_); op.append((pun, k, pz)); sf.write(out / f"bloque{n}_{k}.wav", x, sr); print('   preguntas, sube:', [round(v, 1) for v in pr_], flush=True)
             print(f'bloque{n}', k, 'texto', round(q, 2), 'tono', round(h), 'rango', round(ra, 1), 'fuerza', round(en, 1), 'letras/s', round(ve, 1), 'corte', pz is not None, 'puntaje', round(pun, 1), round(time.time() - t0), 's', flush=True)
         pun, k, pz = max(op, key=lambda o: o[0]); print(f'bloque{n} elegida', k, flush=True)
         if pz:

@@ -1,0 +1,83 @@
+{
+ "modo": "narrar",
+ "voz": "maestra_b",
+ "semilla": 22,
+ "maquinas": 6,
+ "tomas": 7,
+ "beats": [
+  {
+   "id": "b1",
+   "text": "¿Sabías que el evangelio aparece en el tercer capítulo de la Biblia?"
+  },
+  {
+   "id": "b2",
+   "text": "Está en Génesis tres, ¡el mismo capítulo en que entra el pecado!"
+  },
+  {
+   "id": "b1x",
+   "text": "¿Sabías que el evangelio aparece en el tercer capítulo de la Biblia?"
+  },
+  {
+   "id": "b2x",
+   "text": "Aparece en Génesis tres, ¡el mismo capítulo en que entra el pecado!"
+  },
+  {
+   "id": "b140",
+   "text": "O sea que la promesa del Salvador llega antes de que Adán y Eva salgan del Edén."
+  },
+  {
+   "id": "b150",
+   "text": "Y antes de que salgan, Dios los viste con pieles. Pero, ¿por qué con pieles, si ya se habían tapado con hojas?"
+  },
+  {
+   "id": "b141",
+   "text": "O sea que la promesa del Salvador llega antes de que Adán y Eva salgan del Edén."
+  },
+  {
+   "id": "b151",
+   "text": "Y antes de que salgan, Dios los viste con pieles. Ya se habían tapado con hojas... ¿entonces por qué las pieles?"
+  },
+  {
+   "id": "b142",
+   "text": "O sea que la promesa del Salvador llega antes de que Adán y Eva salgan del Edén."
+  },
+  {
+   "id": "b152",
+   "text": "Y antes de que salgan, Dios los viste con pieles. ¿Sabés por qué, si ya se habían tapado con hojas?"
+  },
+  {
+   "id": "b143",
+   "text": "O sea que la promesa del Salvador llega antes de que Adán y Eva salgan del Edén."
+  },
+  {
+   "id": "b153",
+   "text": "Y antes de que salgan, Dios los viste con pieles. Si ya se habían tapado con hojas, ¿por qué hacía falta?"
+  }
+ ],
+ "bloques": [
+  [
+   "b1",
+   "b2"
+  ],
+  [
+   "b1x",
+   "b2x"
+  ],
+  [
+   "b140",
+   "b150"
+  ],
+  [
+   "b141",
+   "b151"
+  ],
+  [
+   "b142",
+   "b152"
+  ],
+  [
+   "b143",
+   "b153"
+  ]
+ ]
+}

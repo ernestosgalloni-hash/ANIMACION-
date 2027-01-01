@@ -20,12 +20,20 @@ D = P['modo'] == 'disenar'; L = (P['candidatas'] if D else P['beats'])[shard::P.
 if not L: sys.exit()
 M = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-' + ('VoiceDesign' if D else 'Base'), device_map='cpu', dtype=torch.bfloat16)
 if not D: pr = M.create_voice_clone_prompt(ref_audio=f"voz/{P['voz']}.wav", ref_text=Path(f"voz/{P['voz']}.txt").read_text(encoding='utf-8').strip())
+def medir(x, sr):   # tono tipico (Hz) y segundos hablados
+    y = librosa.resample(np.asarray(x, dtype='float32'), orig_sr=sr, target_sr=16000); f = librosa.pyin(y, fmin=60, fmax=300, sr=16000)[0]; f = f[~np.isnan(f)]
+    return float(np.median(f)) if len(f) else 0.0, sum(b - a for a, b in librosa.effects.split(y, top_db=35)) / 16000
+if not D:
+    mx, msr = sf.read(f"voz/{P['voz']}.wav"); TONO, seg = medir(mx, msr); VEL = len(Path(f"voz/{P['voz']}.txt").read_text(encoding='utf-8').strip()) / seg; print('maestra', round(TONO), 'Hz', round(VEL, 1), 'letras/s', flush=True)
 for b in L:
     t = P['texto'] if D else b['text']; tope = int(max(1.5, len(t) / 13) * 12 * 2.2) + 24; mejor = None
-    for k in range(3):
+    for k in range(3 if D else 5):
         s = (b if D else P)['semilla'] + k * 1000; torch.manual_seed(s); t0 = time.time()
         w, sr = M.generate_voice_design(text=t, language='Spanish', instruct=b['instruct'], max_new_tokens=tope) if D else M.generate_voice_clone(text=t, language='Spanish', voice_clone_prompt=pr, max_new_tokens=tope)
-        x = np.asarray(w[0]); sf.write(out / f"{b['id']}.wav", x, sr) if k == 0 else None; q = parecido(x, sr, t); print(b['id'], s, round(len(w[0]) / sr, 1), 's de audio', round(q, 2), round(time.time() - t0), 's', flush=True)
+        x = np.asarray(w[0]); sf.write(out / f"{b['id']}.wav", x, sr) if k == 0 else None; q = parecido(x, sr, t)
+        if not D:   # igual a la maestra: hasta 2 semitonos y 25 % de velocidad; lo que se aparta baja el puntaje y se rehace
+            h, g = medir(x, sr); dt = abs(12 * np.log2(max(h, 1) / TONO)); dv = abs(len(t) / max(g, .1) / VEL - 1); q -= .15 * (dt > 2) + .15 * (dv > .25); print('   ', round(h), 'Hz', round(len(t) / max(g, .1), 1), 'letras/s', flush=True)
+        print(b['id'], s, round(len(w[0]) / sr, 1), 's de audio', round(q, 2), round(time.time() - t0), 's', flush=True)
         if mejor is None or q > mejor[0]: mejor = (q, s, w[0])
         if q >= .9: break
     sf.write(out / f"{b['id']}.wav", mejor[2], sr); (out / f"{b['id']}.json").write_text(json.dumps({'parecido': mejor[0], 'semilla': mejor[1]}))

@@ -31,7 +31,7 @@ const PISTA = (getInputProps() || {}).pista;
 export const Voz = ({tl}) => PISTA && PISTA !== 'voz' ? null : <>{Object.entries(tl).filter(([k]) => k !== '_total').map(([k, v]) => <Sequence key={k} from={v.start} layout="none"><Audio src={staticFile(v.file)} /></Sequence>)}</>;
 const curva = (de, a, vol, sube, ent, sal) => (f) => (vol + (sube - vol) * Math.min(1, f / Math.max(1, a - de))) * Math.min(1, ent ? f / ent : 1, sal ? Math.max(0, (a - de - f) / sal) : 1);
 /** Musica por tramos: `de`/`a` = frames donde suena; va de `vol` a `sube` (crece la tension); ent/sal = fundidos. Cortarla en seco (sal=3) antes del momento clave llama mas la atencion que cualquier efecto. */
-export const Musica = ({name = 'default', vol = 0.13, sube = vol, de = 0, a = 1200, ent = 10, sal = 20}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`music/${name}.wav`)} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
+export const Musica = ({name = 'default', vol = 0.13, sube = vol, de = 0, a = 1200, ent = 10, sal = 20, desde = 0}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`music/${name}.wav`)} startFrom={desde || undefined} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
 /** Ambiente del lugar (lluvia, gente, pajaros): uno por escena, siempre de fondo. Cambiarlo en cada corte renueva la atencion sin sumar golpes. */
 export const Ambiente = ({name, de, a, vol = 0.45, sube = vol, ent = 8, sal = 12, desde = 0}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={desde || undefined} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
 // `at` = frame en que se VE el golpe. El archivo arranca antes lo que tarda en sonar (sfx_meta.json, lo genera nivelar.py).
@@ -920,6 +920,16 @@ export const Camera = ({zoom = [1, 1.08], shakes = [], dur, children}) => {
 /** Transición whip-pan: la escena entra con barrido + blur en los primeros frames y sale igual */
 // Cambio de escena por defecto: la escena nueva aparece encima de la anterior. La anterior tiene que durar `n` frames mas.
 export const Fade = ({n = 12, children}) => { const f = useCurrentFrame(); return <AbsoluteFill style={{opacity: interpolate(f, [0, n], [0, 1], {...cl, easing: Easing.inOut(Easing.quad)})}}>{children}</AbsoluteFill>; };
+/** EMPUJE: transicion por defecto. La escena que sale y la que entra viajan pegadas (n cuadros) con desenfoque en el sentido del movimiento.
+ *  dur = cuadros hasta que empieza la salida; la Sequence tiene que durar dur + n. entra/sale: 'arriba' | 'izq' | 'der' | null (corte seco). */
+export const Empuje = ({dur, n = 13, entra = 'arriba', sale = 'arriba', children}) => {
+  const f = useCurrentFrame(); const id = useId().replace(/:/g, ''); const E = Easing.bezier(0.7, 0, 0.2, 1);
+  const a = entra ? 1 - interpolate(f, [0, n], [0, 1], {...cl, easing: E}) : 0, b = sale ? interpolate(f, [dur, dur + n], [0, 1], {...cl, easing: E}) : 0;
+  const V = {arriba: [0, 1], izq: [1, 0], der: [-1, 0]}; const [x, y] = a > 0 ? V[entra] : sale ? V[sale] : [0, 0]; const k = a > 0 ? a : -b;
+  const u = a > 0 ? f / n : b > 0 ? (f - dur) / n : 0; const bl = (a > 0 || b > 0) ? Math.pow(Math.sin(Math.PI * Math.min(1, u)), 2) * 42 : 0;
+  return <AbsoluteFill style={{transform: `translate(${x * k * W}px, ${y * k * H}px)`, filter: bl > 1 ? `url(#mb${id})` : 'none'}}>
+    <svg width="0" height="0" style={{position: 'absolute'}}><filter id={`mb${id}`} x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={`${Math.abs(x) * bl} ${Math.abs(y) * bl}`} edgeMode="duplicate" /></filter></svg>{children}</AbsoluteFill>;
+};
 export const Whip = ({dur, dir = 'up', inF = 8, outF = 8, children}) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [0, inF], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});

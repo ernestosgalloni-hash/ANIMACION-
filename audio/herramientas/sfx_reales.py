@@ -7,7 +7,8 @@ pedir.update(ALIAS); pedir.update({x: x for x in extra})
 falta = sorted({E[i]['pack'] for i in pedir.values()} - {p for p in {e['pack'] for e in E.values()} if os.path.exists(f'{D}/{p}')})
 if falta: print('Bajar primero:', falta)
 # versiones suaves: transiciones (t_) e iconos (i_), sin agudos y con entrada gradual
-SUAVES = {'t_suave1': ('05_whoosh_largo', 'lowpass=f=1500,lowpass=f=2500,afade=t=in:d=0.25:curve=qsin,afade=t=out:st=0.45:d=0.5'),
+SUAVES = {'t_barrido1': ('04_whoosh_corto', 'lowpass=f=7000'), 't_barrido2': ('04_whoosh_corto', 'asetrate=40320,aresample=48000,lowpass=f=7000'), 't_barrido3': ('04_whoosh_corto', 'asetrate=54720,aresample=48000,lowpass=f=7000'),
+          't_suave1': ('05_whoosh_largo', 'lowpass=f=1500,lowpass=f=2500,afade=t=in:d=0.25:curve=qsin,afade=t=out:st=0.45:d=0.5'),
           't_suave2': ('05_whoosh_largo', 'asetrate=40800,aresample=48000,lowpass=f=1300,lowpass=f=2200,afade=t=in:d=0.3:curve=qsin,afade=t=out:st=0.5:d=0.6'),
           'i_bien': ('346_calimba_que_sube', 'lowpass=f=3500,afade=t=in:d=0.01'),
           'i_mal': ('40_rechazo', 'lowpass=f=1600,afade=t=in:d=0.015'),

@@ -1,7 +1,7 @@
 # Genera un WAV por "beat" (frase corta) y un timeline con el frame de inicio de cada beat.
 import json, sys, os, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
-FPS, GAP, LEAD = 30, 11, 8               # GAP = pausa entre frases (0,4 s); un beat puede pedir mas con "pausa": frames
+FPS, GAP, LEAD = 30, 4, 4               # GAP = pausa entre frases (0,4 s); un beat puede pedir mas con "pausa": frames
 VEL = 1.04                                 # velocidad de la voz
 beats = json.load(open(sys.argv[1]))          # [{"id": "b1", "text": "..."}]
 out = sys.argv[2]                             # p.ej. src/qf/demo_tl.json

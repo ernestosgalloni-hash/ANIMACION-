@@ -14,7 +14,7 @@ norm = lambda t: ' '.join(re.sub(r'[^\wáéíóúüñ ]', ' ', t.lower()).split(
 def parecido(w, sr, t):   # se le pasa el audio ya leido a 16 kHz: evita el lector de archivos, que falla con PyAV nuevo
     try:
         x = librosa.resample(w.astype('float32'), orig_sr=sr, target_sr=16000)
-        return difflib.SequenceMatcher(None, norm(t), norm(' '.join(s.text for s in W.transcribe(x, language='es', beam_size=1)[0]))).ratio()
+        return difflib.SequenceMatcher(None, autojunk=False, a=norm(t), b=norm(' '.join(s.text for s in W.transcribe(x, language='es', beam_size=1)[0]))).ratio()
     except Exception as e: print('control no disponible:', e, flush=True); return 1.0
 D = P['modo'] == 'disenar'; L = (P['candidatas'] if D else P.get('bloques', []) * len(P.get('variantes', [1])) or P['beats'])[shard::P.get('maquinas', 6)]
 if not L: sys.exit()

@@ -1,0 +1,51 @@
+{
+ "modo": "narrar",
+ "voz": "maestra",
+ "semilla": 22,
+ "maquinas": 6,
+ "tomas": 5,
+ "beats": [
+  {
+   "id": "m0",
+   "text": "Hace casi dos mil años, un grupo de personas comunes... ¡cambió la historia para siempre! No tenían ejércitos, ni dinero, ni poder. ¿Y cómo lo lograron? ¡Vamos a verlo, paso a paso!",
+   "ajustes": {}
+  },
+  {
+   "id": "m1",
+   "text": "¿Sabés qué es lo más increíble? ¡Que nadie lo esperaba! Todos miraban para otro lado. Y justo ahí, en el peor momento... ¡todo cambió!",
+   "ajustes": {}
+  },
+  {
+   "id": "m2",
+   "text": "Hace casi dos mil años, un grupo de personas comunes... ¡cambió la historia para siempre! No tenían ejércitos, ni dinero, ni poder. ¿Y cómo lo lograron? ¡Vamos a verlo, paso a paso!",
+   "ajustes": {
+    "temperature": 1.1,
+    "top_p": 1.0
+   }
+  },
+  {
+   "id": "m3",
+   "text": "¿Sabés qué es lo más increíble? ¡Que nadie lo esperaba! Todos miraban para otro lado. Y justo ahí, en el peor momento... ¡todo cambió!",
+   "ajustes": {
+    "temperature": 1.1,
+    "top_p": 1.0
+   }
+  },
+  {
+   "id": "m4",
+   "text": "Hace casi dos mil años, un grupo de personas comunes... ¡cambió la historia para siempre! No tenían ejércitos, ni dinero, ni poder. ¿Y cómo lo lograron? ¡Vamos a verlo, paso a paso!",
+   "ajustes": {
+    "temperature": 1.25,
+    "top_p": 1.0
+   }
+  },
+  {
+   "id": "m5",
+   "text": "¿Sabés qué es lo más increíble? ¡Que nadie lo esperaba! Todos miraban para otro lado. Y justo ahí, en el peor momento... ¡todo cambió!",
+   "ajustes": {
+    "temperature": 1.25,
+    "top_p": 1.0
+   }
+  }
+ ]
+}

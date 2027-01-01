@@ -910,6 +910,8 @@ export const Camera = ({zoom = [1, 1.08], shakes = [], dur, children}) => {
   return <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px) scale(${z})`}}>{children}</AbsoluteFill>;
 };
 /** Transición whip-pan: la escena entra con barrido + blur en los primeros frames y sale igual */
+// Cambio de escena por defecto: la escena nueva aparece encima de la anterior. La anterior tiene que durar `n` frames mas.
+export const Fade = ({n = 16, children}) => { const f = useCurrentFrame(); return <AbsoluteFill style={{opacity: interpolate(f, [0, n], [0, 1], {...cl, easing: Easing.inOut(Easing.quad)})}}>{children}</AbsoluteFill>; };
 export const Whip = ({dur, dir = 'up', inF = 8, outF = 8, children}) => {
   const f = useCurrentFrame();
   const a = interpolate(f, [0, inF], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});
@@ -1031,7 +1033,9 @@ export const Seal = ({at, x, y, r = 170, color = '#E0362C', children, size = 54,
 // ---------- componentes estandarizados (de los 100 shorts de referencia) ----------
 // Cada uno trae su SFX por defecto (prop snd; snd={null} lo silencia).
 export const PAPER = 'fondos/genericos/pergamino.jpg';  // textura de papel (bajar del kit)
-const SndAt = ({at, snd, vol = 0.5}) => snd ? <Sfx at={at} name={snd} vol={vol} /> : null;
+// Sonido automatico de los componentes: solo suenan los hechos (truenos, golpes, agua...). Pops, clics y barridos quedan
+// callados para no saturar; si uno hace falta de verdad, ponerlo a mano con <Sfx>.
+const SndAt = ({at, snd, vol = 0.5}) => snd && !['interfaz', 'barrido', 'subida'].includes((SFX_META[snd] || {}).t) ? <Sfx at={at} name={snd} vol={vol} /> : null;
 /** Tinte del cuerpo animado: usar como prop de Figure -> tint={tintAt(f, at, '#E0362C', dur)} */
 export const tintAt = (f, at, color, dur = 10, o = 0.6, hold = 999) => {
   const t = ramp(f, at, at + dur) * (1 - ramp(f, at + dur + hold, at + 2 * dur + hold));

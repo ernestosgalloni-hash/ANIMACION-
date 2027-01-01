@@ -1,0 +1,39 @@
+name: musica
+on:
+  push:
+    branches: [main]
+    paths: ['musica/pedidos/*.json']
+permissions:
+  contents: write
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch==2.16.0 torchaudio==2.11.1 diffusers==0.44.0 transformers==4.57.3 accelerate soundfile sentencepiece
+      - run: |
+          P=$(git diff --name-only --no-renames --diff-filter=AM HEAD^ HEAD -- musica/pedidos | head -1); D=/tmp/out/$(basename "$P" .json); mkdir -p $D
+          python musica/generar.py "$P" ${{ matrix.shard }} 10 "$D" 2>&1 | tee /tmp/log.txt; tail -60 /tmp/log.txt > /tmp/out/log-${{ matrix.shard }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'm-${{ matrix.shard }}', path: /tmp/out, retention-days: 3}
+  juntar:
+    needs: generar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/m, merge-multiple: true}
+      - run: |
+          git config user.name musica; git config user.email musica@users.noreply.github.com
+          git checkout -q --orphan musica-salida; git rm -rqf . ; cp -r /tmp/m/. . ; git add -A; git commit -qm "musica ${{ github.sha }}"; git push -qf origin musica-salida

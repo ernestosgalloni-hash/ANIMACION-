@@ -1,0 +1,67 @@
+{
+ "modo": "disenar",
+ "maquinas": 6,
+ "texto": "¿Sabías que hubo un grupo de personas comunes que cambió la historia para siempre? No tenían ejércitos. No tenían dinero. ¡Y no tenían poder! Entonces... ¿cómo lo lograron? Mirá esto, porque es increíble.",
+ "candidatas": [
+  {
+   "id": "i00",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Delivery of a popular YouTube Shorts explainer: hooks the viewer from the first word, fast pace, very expressive intonation with big pitch rises and falls, punchy stress on key words, excited and conversational, almost no pauses.",
+   "semilla": 22
+  },
+  {
+   "id": "i01",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Delivery of a popular YouTube Shorts explainer: hooks the viewer from the first word, fast pace, very expressive intonation with big pitch rises and falls, punchy stress on key words, excited and conversational, almost no pauses.",
+   "semilla": 101
+  },
+  {
+   "id": "i02",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Delivery of a popular YouTube Shorts explainer: hooks the viewer from the first word, fast pace, very expressive intonation with big pitch rises and falls, punchy stress on key words, excited and conversational, almost no pauses.",
+   "semilla": 202
+  },
+  {
+   "id": "i03",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Delivery of a popular YouTube Shorts explainer: hooks the viewer from the first word, fast pace, very expressive intonation with big pitch rises and falls, punchy stress on key words, excited and conversational, almost no pauses.",
+   "semilla": 303
+  },
+  {
+   "id": "i10",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Energetic social media science communicator talking straight to the camera: curious, playful, dynamic intonation, questions rise sharply, key words hit hard, quick rhythm.",
+   "semilla": 22
+  },
+  {
+   "id": "i11",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Energetic social media science communicator talking straight to the camera: curious, playful, dynamic intonation, questions rise sharply, key words hit hard, quick rhythm.",
+   "semilla": 101
+  },
+  {
+   "id": "i12",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Energetic social media science communicator talking straight to the camera: curious, playful, dynamic intonation, questions rise sharply, key words hit hard, quick rhythm.",
+   "semilla": 202
+  },
+  {
+   "id": "i13",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Energetic social media science communicator talking straight to the camera: curious, playful, dynamic intonation, questions rise sharply, key words hit hard, quick rhythm.",
+   "semilla": 303
+  },
+  {
+   "id": "i20",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Charismatic storyteller influencer: suspenseful, enthusiastic, strong emphasis, lively melodic intonation, fast but clear, smiling tone.",
+   "semilla": 22
+  },
+  {
+   "id": "i21",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Charismatic storyteller influencer: suspenseful, enthusiastic, strong emphasis, lively melodic intonation, fast but clear, smiling tone.",
+   "semilla": 101
+  },
+  {
+   "id": "i22",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Charismatic storyteller influencer: suspenseful, enthusiastic, strong emphasis, lively melodic intonation, fast but clear, smiling tone.",
+   "semilla": 202
+  },
+  {
+   "id": "i23",
+   "instruct": "Native Argentine Spanish speaker from Buenos Aires, Rioplatense accent. Male, 35 years old, deep resonant voice, same warm low baritone timbre. Charismatic storyteller influencer: suspenseful, enthusiastic, strong emphasis, lively melodic intonation, fast but clear, smiling tone.",
+   "semilla": 303
+  }
+ ]
+}

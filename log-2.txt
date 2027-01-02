@@ -1,0 +1,22 @@
+diffusers==0.44.0
+torch==2.16.0+cpu
+torchaudio==2.11.1+cpu
+transformers==5.27.1
+cpu Model name:                              Intel(R) Xeon(R) 6975P-C avx512_bf16 amx_bf16 Mem:              15           1          10           0           4          13
+
+modelo ACE-Step/acestep-v15-xl-turbo-diffusers
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Fetching 19 files:  11%|█         | 2/19 [00:00<00:01, 11.78it/s]Fetching 19 files:  42%|████▏     | 8/19 [00:00<00:00, 26.25it/s]Fetching 19 files:  63%|██████▎   | 12/19 [00:00<00:00, 23.92it/s]Fetching 19 files:  79%|███████▉  | 15/19 [00:05<00:02,  1.87it/s]Fetching 19 files:  84%|████████▍ | 16/19 [00:19<00:01,  1.87it/s]Fetching 19 files:  89%|████████▉ | 17/19 [00:21<00:04,  2.30s/it]Fetching 19 files:  95%|█████████▍| 18/19 [00:42<00:04,  4.97s/it]Fetching 19 files: 100%|██████████| 19/19 [00:52<00:00,  5.84s/it]Fetching 19 files: 100%|██████████| 19/19 [00:52<00:00,  2.77s/it]
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.20it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00,  4.63it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 310/310 [00:00<00:00, 11163.68it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  7.51it/s]/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00,  9.18it/s]
+cargado 54
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:05<00:40,  5.83s/it] 25%|██▌       | 2/8 [00:11<00:35,  5.88s/it] 38%|███▊      | 3/8 [00:17<00:29,  5.90s/it] 50%|█████     | 4/8 [00:23<00:23,  5.86s/it] 62%|██████▎   | 5/8 [00:29<00:17,  5.87s/it] 75%|███████▌  | 6/8 [00:35<00:11,  5.91s/it] 88%|████████▊ | 7/8 [00:41<00:05,  5.92s/it]100%|██████████| 8/8 [00:47<00:00,  5.86s/it]100%|██████████| 8/8 [00:47<00:00,  5.88s/it]
+batalla 3 (3072000, 2) 143 s

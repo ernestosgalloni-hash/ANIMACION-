@@ -1,0 +1,4 @@
+diffusers==0.44.0
+torch==2.16.0+cpu
+torchaudio==2.11.1+cpu
+transformers==5.27.1

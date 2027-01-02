@@ -1,0 +1,23 @@
+diffusers==0.44.0
+torch==2.16.0+cpu
+torchaudio==2.11.1+cpu
+transformers==5.27.1
+cpu Model name:                              AMD EPYC 7763 64-Core Processor Mem:              15           1          10           0           4          14
+
+modelo ACE-Step/acestep-v15-xl-turbo-diffusers
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Fetching 19 files:  37%|███▋      | 7/19 [00:00<00:00, 68.44it/s]Fetching 19 files:  74%|███████▎  | 14/19 [00:01<00:00, 11.44it/s]Fetching 19 files:  89%|████████▉ | 17/19 [00:19<00:00, 11.44it/s]Fetching 19 files:  95%|█████████▍| 18/19 [00:25<00:01,  2.00s/it]Fetching 19 files: 100%|██████████| 19/19 [00:29<00:00,  2.29s/it]Fetching 19 files: 100%|██████████| 19/19 [00:29<00:00,  1.57s/it]
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 15.97it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 45.87it/s]
+
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 310/310 [00:00<00:00, 4221.69it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00,  8.18it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  4.71it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  5.83it/s]
+cargado 31
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+cuentas en float32
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:45<05:21, 45.91s/it] 25%|██▌       | 2/8 [01:31<04:35, 45.94s/it] 38%|███▊      | 3/8 [02:18<03:50, 46.09s/it] 50%|█████     | 4/8 [03:04<03:04, 46.17s/it] 62%|██████▎   | 5/8 [03:50<02:18, 46.04s/it] 75%|███████▌  | 6/8 [04:36<01:31, 45.97s/it] 88%|████████▊ | 7/8 [05:21<00:45, 45.89s/it]100%|██████████| 8/8 [06:07<00:00, 45.82s/it]100%|██████████| 8/8 [06:07<00:00, 45.93s/it]
+persecucion 3 (3072000, 2) 527 s

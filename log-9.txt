@@ -1,0 +1,22 @@
+diffusers==0.44.0
+torch==2.16.0+cpu
+torchaudio==2.11.1+cpu
+transformers==5.27.1
+cpu Model name:                              INTEL(R) XEON(R) PLATINUM 8573C avx512_bf16 amx_bf16 Mem:              15           1          10           0           4          14
+
+modelo ACE-Step/acestep-v15-xl-turbo-diffusers
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.
+  deprecate("torch_dtype", "1.0.0", _TORCH_DTYPE_DEPRECATION_MESSAGE)
+Fetching 19 files:   0%|          | 0/19 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 19 files:  11%|█         | 2/19 [00:00<00:01, 16.71it/s]Fetching 19 files:  42%|████▏     | 8/19 [00:00<00:00, 38.50it/s]Fetching 19 files:  63%|██████▎   | 12/19 [00:00<00:00, 37.17it/s]Fetching 19 files:  79%|███████▉  | 15/19 [00:19<00:00, 37.17it/s]Fetching 19 files:  84%|████████▍ | 16/19 [00:23<00:06,  2.20s/it]Fetching 19 files:  89%|████████▉ | 17/19 [00:24<00:04,  2.14s/it]Fetching 19 files:  89%|████████▉ | 17/19 [00:39<00:04,  2.14s/it]Fetching 19 files:  95%|█████████▍| 18/19 [00:50<00:05,  5.55s/it]Fetching 19 files: 100%|██████████| 19/19 [01:02<00:00,  6.69s/it]Fetching 19 files: 100%|██████████| 19/19 [01:02<00:00,  3.28s/it]
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:01,  3.56it/s]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s][ALoading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 66.00it/s]
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  6.35it/s]
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 310/310 [00:00<00:00, 4044.70it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00,  5.38it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00,  6.24it/s]
+cargado 64
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:08<00:56,  8.02s/it] 25%|██▌       | 2/8 [00:15<00:46,  7.82s/it] 38%|███▊      | 3/8 [00:23<00:39,  7.93s/it] 50%|█████     | 4/8 [00:31<00:31,  7.80s/it] 62%|██████▎   | 5/8 [00:39<00:23,  7.92s/it] 75%|███████▌  | 6/8 [00:47<00:15,  7.80s/it] 88%|████████▊ | 7/8 [00:54<00:07,  7.83s/it]100%|██████████| 8/8 [01:02<00:00,  7.73s/it]100%|██████████| 8/8 [01:02<00:00,  7.81s/it]
+alegria 4 (3072000, 2) 175 s

@@ -1,0 +1,11 @@
+import React from 'react';import {registerRoot, Composition} from 'remotion';import {Miniatura} from './miniatura';import FIT from './fit_mini.json';
+const hat = (id) => ({id, dir: 'tocmini', ...FIT[id]});
+const T = {
+ roma: {fondo: 'fondos/incendio_roma_neron.jpg', serie: 'historia', luz: 'interior', lineas: ['¿QUIÉN QUEMÓ', '*ROMA?'], personaje: {pose: 'shrug', photoHat: hat('diadema_imperial_romana'), acc: {hair: 'curly', hairC: '#5A3A22', beard: 'chin', beardC: '#5A3A22'}, dress: {type: 'toga', c1: '#6B1F5E', c2: '#E2B33C'}}},
+ asiria: {fondo: 'fondos/sitiada.jpg', serie: 'at', luz: 'noche', lineas: ['185.000', '*EN UNA NOCHE'], personaje: {pose: 'handsHead', photoHat: hat('casco_asirio_conico'), acc: {beard: 'assyrian', beardC: '#3A302A'}, dress: {type: 'robe', c1: '#B0283A', c2: '#3A2A22', belt: 'sash'}}, emote: 'sweat'},
+ tesis: {fondo: 'fondos/trento_concilio.jpg', serie: 'historia', luz: 'interior', lineas: ['¿CLAVÓ LAS', '*95 TESIS?'], personaje: {pose: 'fist', photoHat: hat('gorro_lutero'), acc: {hair: 'short', hairC: '#3B2A1C'}, dress: {type: 'gown', c1: '#34343E'}, item: {src: 'objetos/rollo_abierto.png', w: 92, dy: -26}}},
+ core: {fondo: 'fondos/tierra_abre_core.jpg', serie: 'at', luz: 'atardecer', lineas: ['SE LOS TRAGÓ', '*LA TIERRA'], foco: '50% 50%', zoomF: 1.3, fondoY: 230, personaje: {pose: 'handsHead', photoHat: hat('panuelo_bordado_flecos'), acc: {beard: 'long', beardC: '#5A4030'}, dress: {type: 'tunic', c1: '#2F5E9E', c2: '#E8DCC0', belt: 'rope'}}, giro: 5},
+ gigantes: {fondo: 'fondos/valle.jpg', serie: 'at', luz: 'atardecer', lineas: ['GOLIAT NO ERA', '*EL ÚNICO'], personaje: {pose: 'fist', photoHat: hat('casco_filisteo_penacho'), acc: {beard: 'full', beardC: '#5A3A26'}, dress: {type: 'armor', c1: '#8C5A2B', c2: '#5A2A1C'}}, cabeza: -5, giro: 3},
+ legion: {fondo: 'fondos/gadara_tumbas_cerdos.jpg', serie: 'nt', luz: 'noche', lineas: ['SE LLAMABA', '*LEGIÓN'], personaje: {pose: 'cower', acc: {hair: 'wild', hairC: '#4A342A', beard: 'full', beardC: '#4A342A'}, dress: {type: 'tunic', c1: '#8B7355'}, photoAcc: []}, cabeza: 12},
+};
+registerRoot(() => <>{['A', 'B'].flatMap((e) => Object.entries(T).map(([k, p]) => <Composition key={e + k} id={`${e}-${k}`} component={Miniatura} defaultProps={{...p, estilo: e}} durationInFrames={60} fps={30} width={1080} height={1920} />))}</>);

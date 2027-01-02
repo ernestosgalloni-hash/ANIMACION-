@@ -1,0 +1,78 @@
+{
+ "t1": {
+  "start": 4,
+  "dur": 133,
+  "file": "vo/t1.wav"
+ },
+ "t2": {
+  "start": 138,
+  "dur": 76,
+  "file": "vo/t2.wav"
+ },
+ "t3": {
+  "start": 215,
+  "dur": 147,
+  "file": "vo/t3.wav"
+ },
+ "t4": {
+  "start": 363,
+  "dur": 102,
+  "file": "vo/t4.wav"
+ },
+ "t5": {
+  "start": 466,
+  "dur": 126,
+  "file": "vo/t5.wav"
+ },
+ "t6": {
+  "start": 593,
+  "dur": 96,
+  "file": "vo/t6.wav"
+ },
+ "t7": {
+  "start": 690,
+  "dur": 171,
+  "file": "vo/t7.wav"
+ },
+ "t8": {
+  "start": 862,
+  "dur": 171,
+  "file": "vo/t8.wav"
+ },
+ "t9": {
+  "start": 1034,
+  "dur": 147,
+  "file": "vo/t9.wav"
+ },
+ "t10": {
+  "start": 1182,
+  "dur": 172,
+  "file": "vo/t10.wav"
+ },
+ "t11": {
+  "start": 1355,
+  "dur": 137,
+  "file": "vo/t11.wav"
+ },
+ "t12": {
+  "start": 1493,
+  "dur": 185,
+  "file": "vo/t12.wav"
+ },
+ "t13": {
+  "start": 1679,
+  "dur": 209,
+  "file": "vo/t13.wav"
+ },
+ "t14": {
+  "start": 1889,
+  "dur": 122,
+  "file": "vo/t14.wav"
+ },
+ "t15": {
+  "start": 2012,
+  "dur": 98,
+  "file": "vo/t15.wav"
+ },
+ "_total": 2135
+}

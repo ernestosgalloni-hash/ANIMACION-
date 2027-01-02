@@ -1,0 +1,21 @@
+--- skill/codigo/lib.jsx	2027-01-02 00:06:56.478804439 -0300
++++ /home/claude/video/src/qf/lib.jsx	2027-01-02 00:21:48.582558983 -0300
+@@ -106,7 +106,7 @@
+ const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+   const f = (v) => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)));
+   return `rgb(${f(r)},${f(g)},${f(b)})`; };
+-const SLEEVES = (d) => ({pharaoh: null, skins: null, shendyt: null, armor: d.c2 || '#B3262E', toga: d.c1 || '#F4F1EA', suit: d.c1, labcoat: '#F4F6F8',
++const SLEEVES = (d) => ({leaves: null, pharaoh: null, skins: null, shendyt: null, armor: d.c2 || '#B3262E', toga: d.c1 || '#F4F1EA', suit: d.c1, labcoat: '#F4F6F8',
+   armorIs: d.c1 || '#B9A580', highpriest: d.c1 || '#2C4A8C', priest: d.c1 || '#F4F1EA', legion: d.c1 || '#A3262E', emperor: d.c2 || '#5B1A5E', bishop: '#F4F1EA',
+   chasuble: '#F4F1EA', cope: '#F4F1EA', egyptDress: null, slave: null, armorFil: d.c1 || '#C9B48A', armorScale: d.c1 || '#7A3E2A', hermit: d.c1 || '#9A8566', knight: '#8E949C', anglican: '#F7F7F2', salvation: d.c1 || '#1E2A4A', hippie: d.c1 || '#E9A23A', shroud: '#F1ECE0', prisoner: '#D8D6CE', sakkos: d.c1 || '#C9A54A', greek: d.c1, philosopher: d.c1, cassock: d.c1 || '#1E1E24', victorian: d.c1, rags: d.c1 || '#A89470', prophet: d.c2 || '#6E5236', royal: d.c2 || '#6B1F5E', kingMed: d.c2 || '#8B1E2E'});
+ export const sleeveColor = (d) => !d ? null : (SLEEVES(d)[d.type] !== undefined ? SLEEVES(d)[d.type] : d.c1);
+@@ -154,6 +154,9 @@
+       {d.cape && d.capeLong && <path d="M-6 -30 L-10 150 L10 150 L6 -30 Z" fill={d.scapular || c1} />}
+       <path d="M-30 -30 C-30 -60 30 -60 30 -30 C20 -40 -20 -40 -30 -30 Z" fill={d.cape || dk} />
+       {d.belt === 'leather' ? <rect x={-47} y={56} width={94} height={9} fill="#2A1C10" /> : d.belt !== false && <Rope c="#D8C79A" />}</g>);
++    case 'leaves': { const L = []; [[62, 6], [82, 7], [104, 6]].forEach(([yy, n], r) => { for (let i = 0; i < n; i++) { const xx = -44 + (88 * (i + .5)) / n + (r % 2 ? 3 : 0); L.push(<path key={r + '-' + i} d={`M${xx} ${yy - 10} C${xx - 15} ${yy + 2} ${xx - 11} ${yy + 24} ${xx} ${yy + 34} C${xx + 11} ${yy + 24} ${xx + 15} ${yy + 2} ${xx} ${yy - 10} Z`} fill={['#5E7F3A', '#4B6A2E', '#73924A'][(i + r) % 3]} stroke="#35491F" strokeWidth="1.6" />); } });
++      if (d.top) [-22, 22].forEach((xx, i) => L.push(<path key={'t' + i} d={`M${xx} -18 C${xx - 22} -4 ${xx - 16} 22 ${xx} 32 C${xx + 16} 22 ${xx + 22} -4 ${xx} -18 Z`} fill={i ? '#5E7F3A' : '#73924A'} stroke="#35491F" strokeWidth="1.6" />));
++      return <g filter={tex}><rect x={-47} y={50} width={94} height={8} fill="#6B4E2A" />{L}{d.top && <rect x={-47} y={-10} width={94} height={5} fill="#6B4E2A" />}</g>; }
+     case 'skins': return (<g>
+       <path d="M-46 150 L-46 18 L-30 4 L-38 -10 C-20 -24 10 -30 30 -36 L40 -20 L46 0 L46 150 Z" fill={c1 || '#8B5E3C'} filter={tex} />
+       <path d="M-46 112 L-36 124 L-26 110 L-16 126 L-6 112 L4 128 L14 112 L24 126 L34 110 L46 122 L46 150 L-46 150 Z" fill="#FFFFFF00" />

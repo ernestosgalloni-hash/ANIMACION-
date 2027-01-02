@@ -1,0 +1,38 @@
+{
+ "i1": {
+  "start": 4,
+  "dur": 135,
+  "file": "vo/i1.wav"
+ },
+ "i2": {
+  "start": 140,
+  "dur": 192,
+  "file": "vo/i2.wav"
+ },
+ "i3": {
+  "start": 333,
+  "dur": 105,
+  "file": "vo/i3.wav"
+ },
+ "i4": {
+  "start": 439,
+  "dur": 133,
+  "file": "vo/i4.wav"
+ },
+ "i5": {
+  "start": 573,
+  "dur": 190,
+  "file": "vo/i5.wav"
+ },
+ "i6": {
+  "start": 764,
+  "dur": 111,
+  "file": "vo/i6.wav"
+ },
+ "i7": {
+  "start": 876,
+  "dur": 156,
+  "file": "vo/i7.wav"
+ },
+ "_total": 1057
+}

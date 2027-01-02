@@ -208,3 +208,11 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - **Vista previa antes de renderizar:** `previa.py` hace un video con la voz real y una imagen fija por frase, mas una lamina numerada. Ernesto corrige sobre eso.
 - **Subtitulos siempre:** `subtitulos.py` + `Subtitulos` (letra Anton y recuadro del color de la serie, como las miniaturas). Campo `sub` en los beats, palabra clave entre asteriscos.
 - **Subtitulos discretos (1/1/2027, 23:55):** Ernesto pidio que fueran menos invasivos. Un solo renglon, 56 px, al pie (y 1530), sin recuadro ni rebote; la clave solo cambia de color.
+
+## Video Protoevangelio (Génesis 3:15) - EN VISTA PREVIA (2/1/2027)
+- Guion aprobado por Ernesto. Es protestante: el video es objetivo, pero nunca desde una perspectiva católica. Interpretaciones de Lutero, Calvino e Ireneo; María aparece solo como dato del cuadro y de la pregunta final.
+- Final elegido: la letra que cambió "él" por "ella" (video siguiente, cargado como propuesto). Video suelto, no serie, salvo que él diga otra cosa.
+- Voz en la rama `voz-salida`, carpeta `protoevangelio1`. Código en `videos/protoevangelio/` (`proto.jsx` tiene las tres composiciones; `lib_cambios.patch` suma la ropa `leaves`).
+- FALTA: su OK a la vista previa; separar `proto.jsx` en un archivo por plataforma (variedad.py controla por archivo); instalar efectos y música, mezclar, miniatura, render y textos.
+- Piezas nuevas, guardar en el kit solo cuando apruebe el final: Serpiente, Pie, Cuadro, Grieta, Fruto, Hilo, Hoja, Tallado, Haz, ropa `leaves`.
+- Fondos con defecto: `golgota_tres_cruces` tenía huellas de neumático (corregido solo en este video); `cueva_estudio_jeronimo` son dos imágenes pegadas.

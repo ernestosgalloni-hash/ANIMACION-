@@ -1,0 +1,73 @@
+{
+ "y1": {
+  "start": 4,
+  "dur": 159,
+  "file": "vo/y1.wav"
+ },
+ "y2": {
+  "start": 164,
+  "dur": 49,
+  "file": "vo/y2.wav"
+ },
+ "y3": {
+  "start": 214,
+  "dur": 110,
+  "file": "vo/y3.wav"
+ },
+ "y4": {
+  "start": 325,
+  "dur": 90,
+  "file": "vo/y4.wav"
+ },
+ "y5": {
+  "start": 416,
+  "dur": 174,
+  "file": "vo/y5.wav"
+ },
+ "y6": {
+  "start": 591,
+  "dur": 125,
+  "file": "vo/y6.wav"
+ },
+ "y7": {
+  "start": 717,
+  "dur": 124,
+  "file": "vo/y7.wav"
+ },
+ "y8": {
+  "start": 842,
+  "dur": 87,
+  "file": "vo/y8.wav"
+ },
+ "y9": {
+  "start": 930,
+  "dur": 168,
+  "file": "vo/y9.wav"
+ },
+ "y10": {
+  "start": 1099,
+  "dur": 166,
+  "file": "vo/y10.wav"
+ },
+ "y11": {
+  "start": 1266,
+  "dur": 277,
+  "file": "vo/y11.wav"
+ },
+ "y12": {
+  "start": 1544,
+  "dur": 118,
+  "file": "vo/y12.wav"
+ },
+ "y13": {
+  "start": 1663,
+  "dur": 142,
+  "file": "vo/y13.wav"
+ },
+ "y14": {
+  "start": 1806,
+  "dur": 94,
+  "file": "vo/y14.wav"
+ },
+ "_total": 1925
+}

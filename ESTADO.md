@@ -181,4 +181,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - El lienzo del fondo va DENTRO de `Cine` (si no, las luces no lo tocan). Renderizar con `--concurrency=1`: es mas rapido que 2 (1,3 s por cuadro).
 - **Pedidos suyos:** jerarquia voz > efectos > musica (lo hace `nivelar.py`: la musica se agacha cuando suena un efecto; referencia: voz -19, efectos -26, musica -38 dB); musica que cambia con la escena (`Banda`); sonido propio por emocion (`SND_EMO`); NO forzar expresiones: `calma`, `habla`, `escucha`, `mira` son lo normal.
 - Musica: 50 temas propios (25 climas x 2) hechos con ACE-Step 1.5 (MIT) por `.github/workflows/musica.yml`; estan en la rama `musica-salida` (catalogo1, 2 y 3) y la ficha en `musica/musica.json`. Los epicos y alegres de catalogo1/2 sonaban pop: se usan los de catalogo3.
-- **Falta su visto bueno del video de prueba** (`prueba_realismo.jsx`) para pasar todo al kit y a la skill.
+- Ya esta en el kit y propuesto en la skill. Musica en artifact aparte: "Kit de shorts — música" (`71e3ee77-148c-4e9b-a4c4-b7cdfa0591d5`).
+
+## REGLA DE CONTENIDO (Ernesto, 1/1/2027) - manda sobre todo lo demas del guion
+- **La IA nunca escribe una enseñanza, sermon, reflexion ni aplicacion de la Palabra de Dios.** Le parece mal pedirselo a una IA.
+- Un guion hecho por la IA es SOLO sobre (a) hechos biblicos (o de la historia de la iglesia), o (b) interpretaciones que ya existen: de la iglesia, una denominacion, un teologo o un comentarista, con su fuente.
+- Ejemplo suyo de lo que esta bien: el protoevangelio, porque es una interpretacion cristiana del texto que ya existia y no la invento la IA.
+- Si el guion lo escribe el, puede enseñar lo que quiera: la IA no le agrega doctrina.

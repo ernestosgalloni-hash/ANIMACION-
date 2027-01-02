@@ -3,7 +3,8 @@ D, O = sys.argv[1], sys.argv[2]; extra = sys.argv[3:]
 ALIAS = {'19_pagina': '228_pagina_de_enciclopedia', '42_bip': '173_pitido_de_termometro', '50_clink': '277_golpecito_de_metal'}
 E = {e['id']: e for e in json.load(open(f'{D}/efectos.json'))}
 pedir = {e['id']: e['id'] for e in E.values() if e['num'] < 100}
-pedir.update(ALIAS); pedir.update({x: x for x in extra})
+EMOCION = ['133_arrastre_pesado', '196_transicion_grave_de_dibujito', '205_caida_grave_de_golpe', '209_golpe_siniestro_uno', '212_sombra_de_criatura', '214_poder_positivo', '232_punetazo', '236_palmada_en_la_ropa', '253_entrada_feliz', '255_inhalacion_chillona', '256_suspiro_de_sorpresa', '264_aceptar_cristalino', '323_caja_musical_uno', '346_calimba_que_sube', '365_llanto_suave_de_mujer', '373_risa_de_hombre']   # los que usa Actor en cada emocion
+pedir.update({x: x for x in EMOCION}); pedir.update(ALIAS); pedir.update({x: x for x in extra})
 falta = sorted({E[i]['pack'] for i in pedir.values()} - {p for p in {e['pack'] for e in E.values()} if os.path.exists(f'{D}/{p}')})
 if falta: print('Bajar primero:', falta)
 # versiones suaves: transiciones (t_) e iconos (i_), sin agudos y con entrada gradual

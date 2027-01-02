@@ -60,6 +60,8 @@ def efectos():
         g = 10 ** ((NIVEL[t] + 7.96 - maxi(x.mean(1))) / 20); g = min(g, .9 / (np.abs(x).max() + 1e-9))
         sf.write(f, est(x * g), SR); open(m, 'w').close(); M[n] = {'t': t, 'pega': round(pega, 2), 'pico': round(pico, 2), 'dur': round(len(x) / SR, 2)}
     json.dump(M, open('src/qf/sfx_meta.json', 'w'), indent=0); print('efectos', len(M))
+    l = open('src/qf/lib.jsx').read(); q = re.findall(r"\['(\w+)', \.", l[l.index('const SND_EMO'):l.index('/** ACTOR: usar')]); f = [x for x in q if x not in M]
+    if f: print('FALTAN sonidos de emociones (correr sfx_reales.py):', f)
 def parejo(pat, obj):
     fs = sorted(glob.glob(pat))
     if not fs: return

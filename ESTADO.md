@@ -200,3 +200,5 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Registro: artifact "Kit de shorts — registro". Es la lista de temas hechos y propuestos, preguntas abiertas y series. Leerlo ANTES de proponer un tema y actualizarlo al entregar.
 - La pregunta final es muy importante: tiene que abrir un tema interesante por si mismo; en una serie, el siguiente de la serie. Ninguna queda sin tema asignado.
 - Enlaces pregunta -> respuesta: YouTube "Video relacionado"; Instagram "Vincular un reel"; TikTok respuesta en video al comentario fijado + playlist.
+- Titulo y hook (1/1/2027): NO salen del registro ni de plantillas del kit. En cada tema se investiga que funciona y se eligen pensando en clic y retencion. Los titulos del registro son nombres de trabajo.
+- Series: se pueden proponer enteras. La miniatura lleva nombre de la serie + numero a secas (`saga={['Nombre', 3]}`), nunca el total, porque Ernesto puede querer ampliarla. El numero de un video entregado no cambia.

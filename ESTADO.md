@@ -13,7 +13,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Temas doctrinales: presentar las posturas con justicia.
 - Efectos de sonido: los sintetizados no le gustaron; reemplazar por grabaciones reales (Biblioteca de audio de YouTube y CC0). Música: Biblioteca de audio de YouTube; él baja los temas.
 - Guardar recursos nuevos en el kit solo cuando un video queda aprobado como final.
-- Red de videos: ahora vive en el artifact "Kit de shorts — registro" (`62ec4a44-ef9a-42be-92cb-aa6fc6051c27`, coleccion `temas`); la hoja "Red de videos" quedo vieja. Cada video responde una duda y abre otra.
+- Red de videos (19 temas encadenados): Ernesto la saco del registro el 1/1/2027; no proponerla como plan vigente. El registro es el artifact "Kit de shorts — registro" (`62ec4a44-ef9a-42be-92cb-aa6fc6051c27`, coleccion `temas`); la hoja "Red de videos" quedo vieja. Cada video responde una duda y abre otra.
 
 ## [CERRADO, era solo una prueba] Video 01 – Zacarías (¿Dios tiene un plan para salvar a los judíos?)
 - v2 entregado (`zacarias_plan_israel_v2.mp4`), pero el guion se reescribió. Falta: aprobación del guion v3 (10 beats, gancho A; citas Zac 12:3 y 12:8, 14:4, 12:10, Is 53:5, Zac 13:1, Rom 11:26), voz nueva, escenas y tarjetas de versículo para los beats nuevos, render y loudnorm.
@@ -198,7 +198,9 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Por cada tema, TRES videos distintos: YouTube (45-75 s, completo), TikTok (61-75 s, arranca por el dato fuerte), Instagram (30-45 s, una sola idea). Ernesto no quiere el mismo video repetido en las tres. Misma miniatura base en las tres.
 - Cada uno con titulo, descripcion, hashtags y comentario para fijar propios.
 - Registro: artifact "Kit de shorts — registro". Es la lista de temas hechos y propuestos, preguntas abiertas y series. Leerlo ANTES de proponer un tema y actualizarlo al entregar.
-- La pregunta final es muy importante: tiene que abrir un tema interesante por si mismo; en una serie, el siguiente de la serie. Ninguna queda sin tema asignado.
+- La pregunta final es muy importante: tiene que abrir un tema interesante por si mismo; en una serie, el siguiente de la serie.
 - Enlaces pregunta -> respuesta: YouTube "Video relacionado"; Instagram "Vincular un reel"; TikTok respuesta en video al comentario fijado + playlist.
 - Titulo y hook (1/1/2027): NO salen del registro ni de plantillas del kit. En cada tema se investiga que funciona y se eligen pensando en clic y retencion. Los titulos del registro son nombres de trabajo.
 - Series: se pueden proponer enteras. La miniatura lleva nombre de la serie + numero a secas (`saga={['Nombre', 3]}`), nunca el total, porque Ernesto puede querer ampliarla. El numero de un video entregado no cambia.
+- **Ernesto decide los temas (1/1/2027).** El registro quedo solo con el protoevangelio (en produccion). Nada entra al registro sin su OK. Mas adelante se piensan juntos propuestas de videos o series.
+- **Conexion final ANTES de hacer el video:** Claude siempre propone con que conectar el cierre y Ernesto elige una opcion o da la suya. Sin esa eleccion no hay guion, voz ni render. Orden: videos ya subidos, videos de una serie que ya responden esa pregunta, propuestas del registro; solo si no hay nada que encaje, un tema nuevo.

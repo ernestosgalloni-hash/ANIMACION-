@@ -1,5 +1,5 @@
-"""Controla que un video no sea quieto ni repetitivo.  python3 variedad.py src/qf/<tema>.jsx   (nivelar.py mezclar lo corre solo)
-Falla si: los personajes no actuan, se usa poco el catalogo, o se repiten transiciones y sonidos."""
+"""Controla que un video no sea quieto, repetitivo ni recargado. No exige cantidades minimas: un minimo obliga a rellenar.  python3 variedad.py src/qf/<tema>.jsx   (nivelar.py mezclar lo corre solo)
+Falla si: los personajes no actuan, sobran emociones, hay efectos puestos a mano, la musica cambia de mas o se repiten transiciones."""
 import re, sys
 from collections import Counter
 from pathlib import Path
@@ -21,10 +21,11 @@ def revisar(jsx):
     if rp: mal.append('se repite la misma emocion: ' + ', '.join(rp))
     mus = re.findall(r"\[[^\[\],]+,\s*'(\w+)'", ' '.join(re.findall(r'<Banda[^>]*?tramos=\{(\[\[.*?\]\])', t, flags=re.S)))
     print('musica, en orden:', mus or 'sin <Banda>')
-    if len(set(mus)) < 2: mal.append('la musica no acompana las escenas: usar <Banda tramos={[[0, "misterio"], [b("b4"), "tension"], ...]}> con 2 a 5 temas de musica.json')
-    cat = sorted(c for c in usos if c not in BASE | TRANS); esc = max(4, len(set(re.findall(r'<(?:Esc|Empuje|Whip)\b[^>]*', t)))); n = max(6, esc)
-    print(f'catalogo: {len(cat)} componentes distintos (minimo {n}):', ', '.join(cat))
-    if len(cat) < n: mal.append(f'usa {len(cat)} componentes del catalogo, minimo {n}: mirar catalogo_anim.json y elegir los que expliquen mejor cada frase')
+    if not mus: mal.append('falta la musica: <Banda tramos=...>')
+    if len(mus) > 2: mal.append(f'{len(mus)} temas de musica: uno, o dos con un solo cambio en el giro de la historia')
+    if len(d) and sum(d.values()) > max(2, esc_ := len(set(re.findall(r'<Esc\b[^>]*', t))) // 2): mal.append(f'{sum(d.values())} emociones: dejar solo las que dice el guion; el resto mira, escucha o habla')
+    if re.search(r'<Sfx\b', t): mal.append('hay <Sfx> puestos a mano: van en <tema>_acciones.json, atados a la imagen y a la palabra')
+    print('catalogo:', ', '.join(sorted(c for c in usos if c not in BASE | TRANS)))
     ts = re.findall(r"""['"](t_\w+)['"]""", t) + []; c = Counter(ts); seg = [a for a, b in zip(ts, ts[1:]) if a == b]
     print('sonidos de transicion, en orden:', ts)
     if re.search(r'`t_', t): mal.append('los sonidos de transicion se arman con una plantilla: escribir el nombre completo de cada uno')

@@ -1,0 +1,111 @@
+{
+ "mordida": {
+  "cuando": "i1:talón>",
+  "efecto": "398_golpe_humedo_en_madera",
+  "fuente": "la serpiente clava los dientes en el talón",
+  "vol": 0.5,
+  "f": 49
+ },
+ "sombra": {
+  "cuando": "i1:muerte",
+  "f": 146
+ },
+ "habla": {
+  "cuando": "i2:Dios",
+  "f": 253
+ },
+ "serpiente": {
+  "cuando": "i2:serpiente",
+  "f": 278
+ },
+ "descendiente": {
+  "cuando": "i3:descendiente",
+  "f": 346
+ },
+ "enfrenta": {
+  "cuando": "i3:enfrentar",
+  "f": 391
+ },
+ "pisada": {
+  "cuando": "i4:cabeza>",
+  "efecto": "232_punetazo",
+  "fuente": "el pie cae sobre la cabeza de la serpiente",
+  "vol": 0.5,
+  "f": 453
+ },
+ "ytu": {
+  "cuando": "i4:y",
+  "f": 464
+ },
+ "mordida2": {
+  "cuando": "i4>",
+  "efecto": "398_golpe_humedo_en_madera",
+  "fuente": "la serpiente clava los dientes en el talón",
+  "vol": 0.5,
+  "f": 507
+ },
+ "cristo": {
+  "cuando": "i5:Cristo",
+  "f": 585
+ },
+ "cruz": {
+  "cuando": "i6:cruz",
+  "f": 671
+ },
+ "muere": {
+  "cuando": "i6:muere",
+  "f": 698
+ },
+ "pero": {
+  "cuando": "i6:pero",
+  "f": 719
+ },
+ "losa": {
+  "cuando": "i6>+1",
+  "efecto": "291_apoyar_una_caja_en_cemento",
+  "fuente": "la piedra de la tumba termina de rodar y golpea contra la roca",
+  "vol": 0.55,
+  "f": 750
+ },
+ "derrota": {
+  "cuando": "i7:diablo>+2",
+  "efecto": "252_aplastamiento",
+  "fuente": "el pie aplasta la cabeza de la serpiente",
+  "vol": 0.55,
+  "f": 847
+ },
+ "hebreos": {
+  "cuando": "i7:Hebreos",
+  "f": 853
+ },
+ "muerte": {
+  "cuando": "i7:vence",
+  "f": 931
+ },
+ "tela": {
+  "cuando": "i8:cuadros>",
+  "efecto": "119_tela_ropa",
+  "fuente": "la tela que tapa el cuadro cae al piso",
+  "vol": 0.5,
+  "desde": 0.3,
+  "f": 1020
+ },
+ "el": {
+  "cuando": "i9:él",
+  "f": 1127
+ },
+ "parche": {
+  "cuando": "i9>+2",
+  "efecto": "137_hoja_de_papel",
+  "fuente": "el papel con la palabra Ella cae sobre el pergamino",
+  "vol": 0.5,
+  "f": 1175
+ },
+ "corte1": {
+  "cuando": "i2<-2",
+  "efecto": "t_viento",
+  "vol": 0.35,
+  "desde": 0.2,
+  "f": 183
+ }
+}

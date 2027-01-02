@@ -217,6 +217,14 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - **Banner de YouTube** (2560x1440): simbolo a la izquierda y nombre a la derecha, todo dentro del centro seguro de 1546x423. La bajada "Historia de la Biblia y de la iglesia" la propuso Claude; falta el OK de Ernesto.
 - **Logos en el kit (2/1/2027, pedido de Ernesto):** pestaña Canal, archivos `canal/logo_perfil.png` (YouTube y TikTok), `canal/logo_instagram.png` (con aro) y `canal/logo_simbolo.png` (sin nombre, para videos y miniaturas); figuran en `catalogo.json`. El banner no esta en el kit. Kit con 475 archivos de 512. `kit/index.html` se edito a mano despues de `armar.py`: partir de la pagina viva, no regenerarla.
 
+## CRITERIO DE SONIDO, EMOCIONES Y ACCIONES (Ernesto, 2/1/2027) - reemplaza reglas anteriores
+- Ernesto rechazo los tres videos de Protoevangelio: efectos y musica sin criterio, desfasados, emociones sin motivo, hilo malo en Instagram, acciones a medias (tela que no cae, serpiente aplastada sin pie).
+- Causas encontradas: se alineaba el comienzo del audio y no su punto fuerte; acciones puestas "por la mitad de la frase"; cada emocion y cada componente sonaba solo; el control exigia cantidades minimas (un efecto cada 6 s, 2 a 5 musicas).
+- Ahora: `skill/codigo/acciones.py` ata cada accion a una palabra y la imagen usa el mismo frame que el sonido. Cada efecto dice que objeto lo produce (`fuente`), si no, silencio. 5 a 8 efectos. Una musica, o dos con un solo cambio en el giro. Emociones y componentes mudos. `voz/generar.py` mide los tiempos por palabra (`<id>_pal.json`). `nivelar.py revisar` mide el desfase real (tope 70 ms).
+- Herramientas ya en el kit; cambio de la skill propuesto (falta que lo guarde).
+- Instagram rehecho en `videos/protoevangelio/instagram2/` (voz `protoevangelio_ig2`), enviado: FALTA SU OK. Recien con ese OK se rehacen YouTube y TikTok con el mismo metodo. Errores a corregir ahi: pie colgado 7 s y pantalla vacia (YouTube), cruces cuando dice "resucita" y sombra de serpiente sin cabeza (TikTok), subtitulos ilegibles sobre pergamino.
+- Los videos viejos de YouTube y TikTok no se publican.
+
 ## Video Protoevangelio (Génesis 3:15) - ENTREGADO, FALTA EL OK FINAL DE ERNESTO (2/1/2027)
 - Es protestante: el video es objetivo, pero nunca desde una perspectiva católica. Interpretaciones de Lutero, Calvino e Ireneo; María aparece solo como dato del cuadro y de la pregunta final.
 - Final elegido: la letra que cambió "él" por "ella" (video siguiente, propuesto en el registro). Video suelto, no serie.

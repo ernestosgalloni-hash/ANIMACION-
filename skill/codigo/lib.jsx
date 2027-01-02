@@ -40,14 +40,17 @@ export const Banda = ({tramos, hasta, vol = 0.36}) => <>{tramos.map(([de, n, o =
   return <Musica key={i} name={n} de={ini} a={fin} vol={v} sube={o.sube ? v * o.sube : v} desde={Math.round((o.entra ?? k) * 30)} ent={i && !o.corte ? 6 : 1} sal={sig ? 9 : 24} />; })}</>;
 /** Ambiente del lugar (lluvia, gente, pajaros): uno por escena, siempre de fondo. Cambiarlo en cada corte renueva la atencion sin sumar golpes. */
 export const Ambiente = ({name, de, a, vol = 0.45, sube = vol, ent = 8, sal = 12, desde = 0}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={desde || undefined} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
-// `at` = frame en que se VE el golpe. El archivo arranca antes lo que tarda en sonar (sfx_meta.json, lo genera nivelar.py).
+// `at` = frame en que se VE el golpe: ahi cae el punto fuerte del sonido, no su comienzo (pega, en sfx_meta.json, lo mide nivelar.py). `desde` = segundos que se saltean del archivo.
 // `hit` = para subidas de tension: el frame en que tiene que llegar arriba.
-export const Sfx = ({at, name, vol = 0.4, len, hit}) => {
+export const Sfx = ({at, name, vol = 0.4, len, hit, desde = 0}) => {
   const {fps} = useVideoConfig(); if (PISTA && PISTA !== 'fx' && PISTA !== 'prot') return null; if (PISTA === 'prot' && /^(t_|04_|05_)/.test(name)) return null; const m = SFX_META[name] || {pega: 0, pico: 0};
-  const ini = hit != null ? Math.round(hit - m.pico * fps) : Math.round(at + 1 - m.pega * fps);
-  const v = Math.min(vol, 0.6); const falta = Math.max(0, -ini);
+  const ini = hit != null ? Math.round(hit - m.pico * fps) : Math.round(at - Math.max(0, m.pega - desde) * fps);
+  const v = Math.min(vol, 0.6); const falta = Math.max(0, -ini) + Math.round(desde * fps);
   return <Sequence from={Math.max(0, ini)} durationInFrames={len ? Math.max(1, Math.round(len)) : undefined} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={falta || undefined} volume={len ? (f) => v * Math.min(1, (len - f) / 3) : v} /></Sequence>;
 };
+
+/** ACCIONES: los sonidos del video. datos = <tema>_ac.json, que arma acciones.py. La imagen usa los mismos frames (AC.pisada.f), asi que no se pueden desfasar. Es el unico lugar donde se ponen efectos. */
+export const Acciones = ({datos}) => <>{Object.entries(datos).filter(([, a]) => a.efecto).map(([k, a]) => <Sfx key={k} at={a.f} name={a.efecto} vol={a.vol ?? 0.5} len={a.len} desde={a.desde || 0} />)}</>;
 
 // ---------- fondos ----------
 const grainId = 'grain';
@@ -1073,7 +1076,8 @@ export const PAPER = 'fondos/genericos/pergamino.jpg';  // textura de papel (baj
 // callados para no saturar; si uno hace falta de verdad, ponerlo a mano con <Sfx>.
 // Solo callan los sonidos de texto y de paso (pop, clic, barrido): son los que saturaban. Todo lo que es un objeto o una accion suena solo.
 const MUDOS = ['01_pop_texto', '02_pop_suave', '03_click', '04_whoosh_corto', '05_whoosh_largo', '18_zoom'];
-const SndAt = ({at, snd, vol = 0.5}) => snd && SFX_META[snd] && !MUDOS.includes(snd) ? <Sfx at={at} name={snd} vol={vol} /> : null;
+/** Los componentes ya no traen sonido propio (`snd` no hace nada): todo efecto va en acciones.json, con la accion que lo produce. Asi no se encima ni se desfasa. */
+export const SndAt = () => null;
 /** Tinte del cuerpo animado: usar como prop de Figure -> tint={tintAt(f, at, '#E0362C', dur)} */
 export const tintAt = (f, at, color, dur = 10, o = 0.6, hold = 999) => {
   const t = ramp(f, at, at + dur) * (1 - ramp(f, at + dur + hold, at + 2 * dur + hold));
@@ -2416,7 +2420,7 @@ const SND_EMO = {curiosidad: [['346_calimba_que_sube', .52, 36]], duda: [['p_dud
   esfuerzo: [['65_esfuerzo', .60, 45], ['133_arrastre_pesado', .55, 45]], dolor: [['232_punetazo', .60], ['205_caida_grave_de_golpe', .52, 40]], suplica: [['84_arpa_glissando', .52, 55]], burla: [['373_risa_de_hombre', .52, 45]], engano: [['67_susurro', .60, 50], ['212_sombra_de_criatura', .47, 45]]};
 /** ACTOR: usar en lugar de Figure para TODO personaje. emo = [[frame, 'miedo'], [frame, 'habla'...]] en orden (ver EMO). Sin emo ya esta vivo: respira, mira y cambia el peso.
  *  NO forzar: si el guion no tiene una emocion ahi, usar 'calma', 'habla', 'escucha' o 'mira' (neutras, sin icono ni sonido).
- *  Cada emocion trae su sonido. Tercer valor = variante; para cambiar el sonido: [f, 'miedo', null, 'archivo'] y para callarlo: [f, 'miedo', null, false].
+ *  Las emociones son MUDAS. Tercer valor = variante. Si el personaje hace un ruido de verdad (llora, rie, grita), va en acciones.json como cualquier otro.
  *  va = [[frame, x, y?, s?], ...]: camina de un punto a otro. sobrio = solo postura, sin iconos ni sonido (Jesus, la cruz, escenas solemnes). alto = px que sube el icono si lleva tocado alto.
  *  capa = color de una capa por detras. viento = cuanto ondea la tela (1 normal, 4 tormenta). v = variante fija. El resto de las props son las de Figure. */
 export const Actor = ({x = W / 2, y, s = 2, emo = [[0, 'calma']], va = null, sobrio = false, alto = 0, v = null, seed = 1, flip = false, icoVol = 0.4, item = null, viento = 1, mudo = false, ...p}) => {
@@ -2436,9 +2440,9 @@ export const Actor = ({x = W / 2, y, s = 2, emo = [[0, 'calma']], va = null, sob
   const pt = k < 0 ? 0 : e.suave ? e.suave * (1 - Math.exp(-k / 8)) * (.55 + .25 * S(k / 11) + .12 * S(k / 4.7)) : 1 - Math.exp(-k / 3) * Math.cos(k / 2.4); const vivo = e.pose === 'idle' || e.suave ? 0 : .035 * S(k / 5.5) * Math.min(1, k / 10);
   const tin = e.tinte && !sobrio ? {color: e.tinte, o: .42 * Math.min(1, Math.max(0, k) / 10)} : p.tint; const hy = py - 92 * ps - (['blush', 'tear', 'shock'].includes(e.ico) ? 0 : alto);
   const tapa = e.ico === 'blush' && (p.photoHat || (p.acc || {}).hat);   // con casco o gorro calado el rubor quedaria pintado arriba
-  return <>{!sobrio && !mudo && emo.map(([a, n, , otro], j) => { const o = SND_EMO[n]; if (!o || otro === false) return null; const [nom, vol, len] = otro ? [otro, .45] : o[(seed + j) % o.length]; return SFX_META[nom] ? <Sfx key={j} at={a + 3} name={nom} vol={vol} len={len} /> : null; })}
+  return <>{!sobrio && !mudo && emo.map(([a, n, , otro], j) => { if (!otro) return null; const [nom, vol, len] = [otro, .45]; return SFX_META[nom] ? <Sfx key={j} at={a + 3} name={nom} vol={vol} len={len} /> : null; })}
   {!PISTA && <div style={{position: 'absolute', inset: 0, transformOrigin: `${px}px ${py + 150 * ps}px`, transform: `translate(${g.x * d}px, ${g.y - Math.abs(S(f / 3.6)) * 9 * ps * paso}px) rotate(${(g.r + S(f / 3.6) * 4 * paso) * d + peso}deg) scale(${g.a - resp}, ${g.b + resp})`}}>
     <Figure {...p} x={px} y={py} s={ps} seed={seed} flip={flip} bob={false} item={item} tela={tela} fromPose={e.suave ? 'idle' : pre.pose} pose={e.pose} poseT={e.suave ? pt : pre.pose === e.pose ? 1 : pt + vivo} look={look} headRot={rot} headDy={dy} tint={tin} />
-    {e.ico && !tapa && !sobrio && k >= 4 && k < 75 && <Emote key={i} at={at + 4} x={px} y={hy} s={ps / 2 * (e.ico === 'shock' ? 1.6 : 1)} type={e.ico} snd={SND_EMO[emo[i][1]] ? null : undefined} vol={icoVol} />}</div>}</>; };
+    {e.ico && !tapa && !sobrio && k >= 4 && k < 75 && <Emote key={i} at={at + 4} x={px} y={hy} s={ps / 2 * (e.ico === 'shock' ? 1.6 : 1)} type={e.ico} snd={null} vol={icoVol} />}</div>}</>; };
 /** Las emociones que hay, por si hace falta listarlas. */
 export const EMOCIONES = Object.keys(EMO);

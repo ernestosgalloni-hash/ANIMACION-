@@ -1,0 +1,22 @@
+{
+ "velo_blanco": {
+  "w": 259,
+  "h": 305,
+  "cx": 127.0,
+  "band": 138.0,
+  "bw": 100.0,
+  "ratio": 1.0,
+  "depth": 1.0,
+  "back": true
+ },
+ "gorro_lutero": {
+  "w": 1449,
+  "h": 787,
+  "cx": 720.0,
+  "band": 695.0,
+  "bw": 1110.0,
+  "ratio": 1.1,
+  "depth": 0.42,
+  "back": false
+ }
+}

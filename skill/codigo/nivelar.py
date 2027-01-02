@@ -3,7 +3,7 @@
 #   public/sfx/*.wav   -> nivel segun su tipo, cola recortada; escribe src/qf/sfx_meta.json con el instante del golpe
 #   public/vo/*.wav    -> mismo ajuste para toda la voz (-18 LUFS)
 #   public/music/*.wav -> -18 LUFS
-# Mezcla final:  python3 nivelar.py mezclar <carpeta del bundle> <Id> <video renderizado.mp4> <salida.mp4>
+# Mezcla final:  python3 nivelar.py mezclar <carpeta del bundle> <Id> <video renderizado.mp4> <salida.mp4> src/qf/<tema>.jsx src/qf/<tema>_ac.json
 #   JERARQUIA: voz > efectos > musica. Renderiza las tres por separado; la voz baja a los efectos, y la voz Y los efectos bajan a la musica.
 #   Despues mide cada efecto contra la musica: si alguno no le saca MARGEN dB, baja la musica en ese tramo hasta que se lo saque. Todo queda en -14 LUFS.
 import sys, os, re, glob, json, subprocess, shutil, numpy as np, soundfile as sf
@@ -50,18 +50,15 @@ def efectos():
         n = os.path.basename(f)[:-4]; o, m = orig(f); x = leer(o); t = tipo(n, len(x) / SR); mono = x.mean(1)
         e = np.convolve(energia(mono), np.ones(3) / 3, 'same'); ini = int(np.argmax(e > e.max() * 1e-3))
         x = x[max(0, ini - 1) * SR // 100:]; e = e[max(0, ini - 1):]
-        pega = 0 if t in ('ambiente',) else int(np.argmax(e > e.max() * .2)) / 100
+        pega = 0 if t in ('ambiente',) else int(np.argmax(e > e.max() * .6)) / 100      # el punto FUERTE, no el comienzo
         pico = int(e.argmax()) / 100
-        if t == 'subida': pega = 0
-        pega = min(pega, .6)
+        crece = pega > .35          # tarda en llegar a lo fuerte: no sirve para un golpe (acciones.py lo rechaza, salvo con `desde`)
         L = int((UNO_SOLO.get(n) or COLA[t] + pega) * SR)
         if len(x) > L:
             fo = int(min(.5, L / SR * .4) * SR); x = x[:L].copy(); x[-fo:] *= (np.linspace(1, 0, fo) ** 1.5)[:, None]
         g = 10 ** ((NIVEL[t] + 7.96 - maxi(x.mean(1))) / 20); g = min(g, .9 / (np.abs(x).max() + 1e-9))
-        sf.write(f, est(x * g), SR); open(m, 'w').close(); M[n] = {'t': t, 'pega': round(pega, 2), 'pico': round(pico, 2), 'dur': round(len(x) / SR, 2)}
+        sf.write(f, est(x * g), SR); open(m, 'w').close(); M[n] = {'t': t, 'pega': round(pega, 2), 'pico': round(pico, 2), 'crece': crece, 'dur': round(len(x) / SR, 2)}
     json.dump(M, open('src/qf/sfx_meta.json', 'w'), indent=0); print('efectos', len(M))
-    l = open('src/qf/lib.jsx').read(); q = re.findall(r"\['(\w+)', \.", l[l.index('const SND_EMO'):l.index('/** ACTOR: usar')]); f = [x for x in q if x not in M]
-    if f: print('FALTAN sonidos de emociones (correr sfx_reales.py):', f)
 def parejo(pat, obj):
     fs = sorted(glob.glob(pat))
     if not fs: return
@@ -77,17 +74,19 @@ def parejo(pat, obj):
     print(pat, len(fs), 'ganancia', round(20 * np.log10(G[0]), 1), 'dB; maximo', round(max(maxi((x * g).mean(1)) for x, g in zip(X, G)), 1))
 def pista(bundle, ident, p):
     f = f'/tmp/pista_{p}.wav'
-    subprocess.run(['npx', 'remotion', 'render', bundle, ident, f, '--codec=wav', f'--props={{"pista":"{p}"}}', '--browser-executable=/usr/bin/google-chrome', '--concurrency=2', '--log=error'], check=True)
+    subprocess.run(['npx', 'remotion', 'render', bundle, ident, f, '--codec=wav', f'--props={{"pista":"{p}"}}', '--browser-executable=/usr/bin/google-chrome', '--concurrency=1', '--timeout=180000', '--log=error'], check=True)
     return f
-def revisar(bundle, ident, hueco=6.0):
-    """Escucha SOLO los efectos, sin los barridos de transicion. Si pasan mas de `hueco` segundos sin ninguno, lo dice y corta."""
-    d = -.69 + 10 * np.log10(np.convolve(energia(leer(pista(bundle, ident, 'prot')).mean(1)), np.ones(20) / 20, 'same') + 1e-12)
-    on = np.flatnonzero(np.diff(np.r_[0, (d > -36).astype(int)]) == 1) / 100; T = len(d) / 100
-    ev = [x for i, x in enumerate(on) if i == 0 or x - on[i - 1] > .15]; b = [0.0] + ev + [T]
-    malos = [(round(x, 1), round(y, 1)) for x, y in zip(b, b[1:]) if y - x > hueco]
-    print(f'efectos sin contar transiciones: {len(ev)} en {T:.0f} s ->', [round(float(x), 1) for x in ev])
-    if malos: print('FALTAN EFECTOS. Tramos vacios (s):', malos, '\nAgregar en cada uno el sonido de lo que se ve y volver a correr.')
-    return not malos
+def revisar(bundle, ident, ac):
+    """Mide en el audio renderizado cuando cae cada efecto y lo compara con el frame de la imagen (ac = <tema>_ac.json). No pide cantidad: un tramo sin efectos esta bien."""
+    x = leer(pista(bundle, ident, 'prot')).mean(1); e = np.convolve(energia(x), np.ones(3) / 3, 'same'); mal = []
+    for k, a in json.load(open(ac)).items():
+        if not a.get('efecto') or a['efecto'].startswith('t_'): continue
+        c = a['f'] / 30; i, j = int(max(0, c - .5) * 100), int((c + .5) * 100); v = e[i:j]
+        if not len(v) or v.max() < 1e-7: mal.append(f'{k}: no suena'); continue
+        d = (i + int(np.argmax(v > v.max() * .6))) / 100 - c; print(f'  {k:14s} {a["efecto"]:34s} imagen {c:5.2f} s, sonido {d * 1000:+4.0f} ms')
+        if abs(d) > .07: mal.append(f'{k}: desfasado {d * 1000:+.0f} ms')
+    for m in mal: print('  MAL:', m)
+    return not mal
 SUBE_FX = 4.5      # dB de mas para los efectos en la mezcla
 MARGEN = 7.0       # dB que todo efecto le tiene que sacar a la musica mientras suena
 def nivel(x, ms=200):
@@ -108,9 +107,9 @@ def jerarquia(V, E, M):
     h = v > -40; print(f'jerarquia: voz {np.median(v[h]) if h.any() else 0:.0f} dB > efectos {np.median([e[a0:b0].max() for a0, b0 in ev]) if ev else 0:.0f} > musica {np.median(m2[m2 > -60]) if (m2 > -60).any() else 0:.0f} | {len(ev)} efectos')
     if mal: print('  OJO, efectos que la musica casi tapa (segundo, dB de ventaja):', mal, '-> subirles vol')
     return M2, mal
-def mezclar(bundle, ident, video, salida, jsx):   # jsx = el archivo del video: se controla que no sea quieto ni repetitivo
+def mezclar(bundle, ident, video, salida, jsx, ac):   # jsx = el archivo del video: se controla que no sea quieto ni repetitivo
     import variedad
-    a, b = variedad.revisar(jsx), revisar(bundle, ident)
+    a, b = variedad.revisar(jsx), revisar(bundle, ident, ac)
     if not (a and b): sys.exit(1)
     P = {}
     for p in ('voz', 'fx', 'musica'):
@@ -126,6 +125,6 @@ def mezclar(bundle, ident, video, salida, jsx):   # jsx = el archivo del video: 
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', m, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={-14 - i:.2f}dB,alimiter=limit=0.84:attack=2:release=80:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', salida], check=True)
     print('mezcla: de', round(i, 1), 'a -14 LUFS')
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['revisar']: sys.exit(0 if revisar(*sys.argv[2:4]) else 1)
-    if sys.argv[1:2] == ['mezclar']: mezclar(*sys.argv[2:7])
+    if sys.argv[1:2] == ['revisar']: sys.exit(0 if revisar(*sys.argv[2:5]) else 1)
+    if sys.argv[1:2] == ['mezclar']: mezclar(*sys.argv[2:8])
     else: efectos(); parejo('public/vo/*.wav', -18); parejo('public/music/*.wav', -18)

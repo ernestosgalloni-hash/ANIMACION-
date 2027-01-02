@@ -29,14 +29,14 @@ def page(K):
     sec = lambda t, figs: f'<section><h2>{t} <small>{len(figs)}</small></h2><div class="grid">{"".join(figs)}</div></section>'
     out = []
     for g, t in GR:
-        figs = [f'<figure class="vd" data-n="{html.escape((a["id"] + " " + a["label"]).lower())}"><video class="seg" data-a="{a["a"]}" data-b="{a["b"]}" src="grupos/anim_{g}.mp4#t={round(a["a"] + min(1.0, (a["b"] - a["a"]) * 0.8), 2)}" preload="metadata" playsinline controls></video><figcaption>{html.escape(a["label"])}</figcaption></figure>' for a in cat['animaciones'] if a['grupo'] == g]
+        figs = [f'<figure class="vd" data-n="{html.escape((a["id"] + " " + a["label"]).lower())}"><video class="seg" data-a="{a["a"]}" data-b="{a["b"]}" src="grupos/anim_{g}.mp4#t={round(a["a"] + min(1.0, (a["b"] - a["a"]) * 0.8), 2)}" preload="none" playsinline controls></video><figcaption>{html.escape(a["label"])}</figcaption></figure>' for a in cat['animaciones'] if a['grupo'] == g]
         out.append(sec('Animaciones · ' + t, figs))
     sf = lambda s, lab: f'<figure class="au" data-n="{html.escape((s["id"] + " " + lab).lower())}"><figcaption>{html.escape(s["id"])}<span class="d">{html.escape(lab)}</span></figcaption><audio class="seg" data-a="{s["a"]}" data-b="{s["b"]}" src="grupos/sonidos.mp3#t={s["a"]},{s["b"]}" preload="none" controls></audio></figure>'
     out.append(sec('Sonidos · Efectos nuevos', [sf(s, s['desc']) for s in cat['sonidos'] if s['tipo'] == 'nuevo']))
     out.append(sec('Sonidos · Efectos base', [sf(s, s['desc']) for s in cat['sonidos'] if s['tipo'] == 'base']))
     out.append(sec('Sonidos · Música de fondo', [sf(m, 'música de fondo') for m in cat['musica']]))
     h = h.replace('<main>', '<main>' + ''.join(out), 1)
-    fz = [f'<figure class="vd" data-n="{html.escape((a["id"] + " " + a["label"]).lower())}"><video class="seg" data-a="{a["a"]}" data-b="{a["b"]}" src="grupos/anim_fondos.mp4#t={round(a["a"] + min(1.0, (a["b"] - a["a"]) * 0.8), 2)}" preload="metadata" playsinline controls></video><figcaption>{html.escape(a["label"])}</figcaption></figure>' for a in cat['animaciones'] if a['grupo'] == 'fondos']
+    fz = [f'<figure class="vd" data-n="{html.escape((a["id"] + " " + a["label"]).lower())}"><video class="seg" data-a="{a["a"]}" data-b="{a["b"]}" src="grupos/anim_fondos.mp4#t={round(a["a"] + min(1.0, (a["b"] - a["a"]) * 0.8), 2)}" preload="none" playsinline controls></video><figcaption>{html.escape(a["label"])}</figcaption></figure>' for a in cat['animaciones'] if a['grupo'] == 'fondos']
     if fz: h = h.replace('<section><h2>Fondos · ', sec('Fondos · Animados', fz) + '<section><h2>Fondos · ', 1)
     h = re.sub(r'\d+ animaciones · \d+ efectos de sonido', f'{len(cat["animaciones"])} animaciones · {len(cat["sonidos"])} efectos de sonido', h)
     open(f'{K}/index.html', 'w').write(h)

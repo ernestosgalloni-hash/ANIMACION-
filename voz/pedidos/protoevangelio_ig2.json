@@ -1,0 +1,68 @@
+{
+ "modo": "narrar",
+ "voz": "maestra_b",
+ "semilla": 22,
+ "maquinas": 6,
+ "tomas": 5,
+ "beats": [
+  {
+   "id": "i1",
+   "text": "Una mordida en el talón: así, dicen los cristianos, anuncia Génesis la muerte de Jesús."
+  },
+  {
+   "id": "i2",
+   "text": "Adán y Eva acaban de desobedecer, y Dios le habla a la serpiente que los engañó."
+  },
+  {
+   "id": "i3",
+   "text": "Le anuncia que un descendiente de la mujer la va a enfrentar:"
+  },
+  {
+   "id": "i4",
+   "text": "él te herirá en la cabeza, y tú lo herirás en el talón."
+  },
+  {
+   "id": "i5",
+   "text": "Para Lutero, ese descendiente es Cristo."
+  },
+  {
+   "id": "i6",
+   "text": "Entonces, la herida del talón es la cruz: Jesús muere, ¡pero resucita!"
+  },
+  {
+   "id": "i7",
+   "text": "Y la de la cabeza es la derrota del diablo: Hebreos dos, catorce dice que Jesús lo vence con su propia muerte."
+  },
+  {
+   "id": "i8",
+   "text": "Pero en muchos cuadros, la que pisa a la serpiente es María."
+  },
+  {
+   "id": "i9",
+   "text": "¿Sabés cómo pasó ese \"él\" a ser \"ella\"?"
+  }
+ ],
+ "bloques": [
+  [
+   "i1"
+  ],
+  [
+   "i2"
+  ],
+  [
+   "i3",
+   "i4"
+  ],
+  [
+   "i5",
+   "i6"
+  ],
+  [
+   "i7"
+  ],
+  [
+   "i8",
+   "i9"
+  ]
+ ]
+}

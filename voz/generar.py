@@ -45,6 +45,9 @@ def expresion(x, sr):   # cuanto sube y baja la voz (semitonos) + contraste de f
 def sube(x, sr):   # pregunta: semitonos que sube la voz en el ultimo cuarto de segundo hablado respecto de lo anterior (negativo = baja, suena a afirmacion)
     y = librosa.resample(np.asarray(x, dtype='float32'), orig_sr=sr, target_sr=16000); f = librosa.pyin(y, fmin=60, fmax=400, sr=16000)[0]; f = f[~np.isnan(f)]
     return float(12 * np.log2(np.median(f[-6:]) / np.median(f[-45:-10]))) if len(f) > 50 else 0.0
+def palabras(x, sr, t):   # segundo exacto en que empieza y termina cada palabra: de aca salen los subtitulos y el momento de cada accion y efecto
+    try: return [{'w': p.word.strip(), 'de': round(p.start, 3), 'a': round(p.end, 3)} for s in W.transcribe(librosa.resample(np.asarray(x, dtype='float32'), orig_sr=sr, target_sr=16000), language='es', beam_size=5, word_timestamps=True, initial_prompt=t)[0] for p in s.words]
+    except Exception as e: print('sin tiempos por palabra:', e, flush=True); return []
 def partir(x, sr, bs):   # corta un bloque dicho de corrido en sus frases, en el punto mas callado entre la ultima palabra de una y la primera de la otra
     y = librosa.resample(x.astype('float32'), orig_sr=sr, target_sr=16000); pal = [(w, p.start, p.end) for s in W.transcribe(y, language='es', beam_size=3, word_timestamps=True)[0] for p in s.words for w in norm(p.word).split()]
     dicho = [(w, i) for i, b in enumerate(bs) for w in norm(b['text']).split()]; A = [0] * len(dicho)
@@ -68,7 +71,7 @@ if P.get('bloques') and not D:   # MODO NORMAL: varias frases de corrido, para q
             print(f'bloque{n}', k, 'texto', round(q, 2), 'tono', round(h), 'rango', round(ra, 1), 'fuerza', round(en, 1), 'letras/s', round(ve, 1), 'corte', pz is not None, 'puntaje', round(pun, 1), round(time.time() - t0), 's', flush=True)
         pun, k, pz = max(op, key=lambda o: o[0]); print(f'bloque{n} elegida', k, flush=True)
         if pz:
-            for b, x in zip(bs, pz): sf.write(out / f"{b['id']}.wav", x, sr)
+            for b, x in zip(bs, pz): sf.write(out / f"{b['id']}.wav", x, sr); (out / f"{b['id']}_pal.json").write_text(json.dumps(palabras(x, sr, b['text']), ensure_ascii=False), encoding='utf-8')
     sys.exit()
 for b in L:
     t = P['texto'] if D else b['text']; tope = int(max(1.5, len(t) / 13) * 12 * 2.2) + 24; mejor = None

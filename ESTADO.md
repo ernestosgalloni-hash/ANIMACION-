@@ -213,6 +213,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - **Nombre: "Siervo Sin Nombre"** (idea de Ernesto). Falta que revise si el usuario esta libre en YouTube, TikTok e Instagram.
 - **Logo elegido:** cruz con un amanecer sobre el mar adentro, paloma blanca de luz en el cruce y hombre arrodillado al pie, fondo azul oscuro. Representa la gracia de Dios sobre un pecador. Hecho en Gemini, trazos simples.
 - **Nombre en el logo:** curvo al pie, adentro del circulo, letra Josefin Sans 600 en blanco, mayusculas espaciadas. Descartadas: Montserrat crema, Cinzel, Quicksand, Oswald, Marcellus, Poppins.
+- **Version para Instagram (elegida por Ernesto):** el mismo logo con un aro tipo historia, degrade dorado #FFDD8C - naranja #FF9C55 - coral #E9574F, separado por una linea azul oscura #0B1B36. Descartada la de linea blanca.
 - **Banner de YouTube** (2560x1440): simbolo a la izquierda y nombre a la derecha, todo dentro del centro seguro de 1546x423. La bajada "Historia de la Biblia y de la iglesia" la propuso Claude; falta el OK de Ernesto.
 - Los archivos finales se los mando Claude en el chat del kit; todavia no estan en el kit (falta su OK).
 

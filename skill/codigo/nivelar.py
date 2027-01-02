@@ -4,7 +4,8 @@
 #   public/vo/*.wav    -> mismo ajuste para toda la voz (-18 LUFS)
 #   public/music/*.wav -> -18 LUFS
 # Mezcla final:  python3 nivelar.py mezclar <carpeta del bundle> <Id> <video renderizado.mp4> <salida.mp4>
-#   renderiza voz, efectos y musica por separado, baja los efectos y la musica mientras hay voz y deja todo en -14 LUFS
+#   JERARQUIA: voz > efectos > musica. Renderiza las tres por separado; la voz baja a los efectos, y la voz Y los efectos bajan a la musica.
+#   Despues mide cada efecto contra la musica: si alguno no le saca MARGEN dB, baja la musica en ese tramo hasta que se lo saque. Todo queda en -14 LUFS.
 import sys, os, re, glob, json, subprocess, shutil, numpy as np, soundfile as sf
 from scipy.signal import lfilter, resample_poly
 from math import gcd
@@ -15,10 +16,10 @@ COLA = {'transicion': 1.3, 'icono': 0.8, 'trueno': 4, 'golpe': 1.6, 'interfaz': 
 TIPOS = [('barrido', r'^t_(?!suave)'), ('transicion', r'^t_'), ('icono', r'^i_'),
   ('trueno', r'trueno|^32_|^86_'),
   ('subida', r'^(08|09|16|18|36)_'),
-  ('ambiente', r'^(35|37|39|56|59|60|62|67|68|87|103|110|113|115|124|125|127|130|131|144)_|ambiente|lluvia|viento|multitud|noche|fogata|tormenta|olas|selva|gente|ciudad|bucle|fondo'),
+  ('ambiente', r'^(35|37|39|56|59|60|62|68|87|103|110|113|115|124|125|127|130|131|144)_|ambiente|lluvia|viento|multitud|noche|fogata|tormenta|olas|selva|gente|ciudad|bucle|fondo'),
   ('barrido', r'^(04|05)_|barrido|p_pagina|^19_'),
-  ('golpe', r'^(06|07|32|33|52|61|70|73|79|80|81|86)_|golpe|impacto|explosion|trueno|p_barrera|escudo|choque'),
-  ('largo', r'^(11|13|17|21|26|31|46|54|65|66|72|77|8[2-58])_|p_luz|p_presentacion|p_pasos|p_lapiz|cuerno|campana|llanto|bestia|monstruo|magi|luz_'),
+  ('golpe', r'^(06|07|205|209|232|32|33|52|61|70|73|79|80|81|86)_|golpe|impacto|explosion|trueno|p_barrera|escudo|choque'),
+  ('largo', r'^(67|117|133|212|214|253|323|346|365|373|376|84|11|13|17|21|26|31|46|54|65|66|72|77|8[2-58])_|p_luz|p_presentacion|p_pasos|p_lapiz|cuerno|campana|llanto|bestia|monstruo|magi|luz_'),
   ('interfaz', r'.')]
 UNO_SOLO = {'02_pop_suave': 0.12}      # la grabacion trae varios pops: queda el primero
 def tipo(n, dur):
@@ -66,7 +67,10 @@ def parejo(pat, obj):
     if 'music' in pat: G = [10 ** ((obj - lufs(x)) / 20) for x in X]
     else: G = [10 ** ((obj - lufs(np.concatenate([x[:, :1] for x in X]))) / 20)] * len(X)
     for f, (_, m), x, g in zip(fs, O, X, G):
-        y = x * g; p = np.abs(y).max(); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .25 * np.tanh((np.abs(y) - .7) / .25)), y) if p > .95 else y
+        y = x * g
+        if 'music' in pat:                       # volumen parejo: levanta los pasajes flojos para que no desaparezca debajo de la voz
+            l = nivel(y, 3000); d = np.convolve(np.clip(np.percentile(l, 80) - 1 - l, -3, 9), np.ones(100) / 100, 'same'); y = y * 10 ** (np.interp(np.arange(len(y)) / (SR // 100), np.arange(len(d)), d) / 20)[:, None]; y = y * 10 ** ((obj - lufs(y)) / 20)
+        p = np.abs(y).max(); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .25 * np.tanh((np.abs(y) - .7) / .25)), y) if p > .95 else y
         sf.write(f, est(y), SR); open(m, 'w').close()
     print(pat, len(fs), 'ganancia', round(20 * np.log10(G[0]), 1), 'dB; maximo', round(max(maxi((x * g).mean(1)) for x, g in zip(X, G)), 1))
 def pista(bundle, ident, p):
@@ -82,6 +86,26 @@ def revisar(bundle, ident, hueco=6.0):
     print(f'efectos sin contar transiciones: {len(ev)} en {T:.0f} s ->', [round(float(x), 1) for x in ev])
     if malos: print('FALTAN EFECTOS. Tramos vacios (s):', malos, '\nAgregar en cada uno el sonido de lo que se ve y volver a correr.')
     return not malos
+SUBE_FX = 4.5      # dB de mas para los efectos en la mezcla
+MARGEN = 7.0       # dB que todo efecto le tiene que sacar a la musica mientras suena
+def nivel(x, ms=200):
+    w = ms // 10; return -.69 + 10 * np.log10(np.convolve(energia(x.mean(1)), np.ones(w) / w, 'same') + 1e-12)
+def jerarquia(V, E, M):
+    """Baja la musica justo donde suena la voz (-3 dB) y donde suena un efecto (lo que haga falta para quedar MARGEN dB por debajo)."""
+    v, e, m = nivel(V), nivel(E), nivel(M); g = np.where(v > -40, -3.0, 0.0)
+    son = e > -38          # las colas de los efectos no cuentan: si no, la musica sube y baja todo el tiempo
+    g = np.where(son, np.minimum(g, np.clip(e - MARGEN - m, -11, 0)), g)
+    w = 12; g = np.array([g[max(0, i - 6):i + w].min() for i in range(len(g))])                 # se corre apenas antes del golpe y sostiene
+    s = np.empty_like(g); c = 0.0                                                                # baja rapido, vuelve despacio
+    for i, x in enumerate(g): c += (x - c) * (.45 if x < c else .05); s[i] = c
+    a = 10 ** (np.interp(np.arange(len(M)) / (SR // 100), np.arange(len(s)) + .5, s) / 20); M2 = M * a[:, None]; m2 = nivel(M2)
+    on = np.flatnonzero(np.diff(np.r_[0, son.astype(int), 0])); mal = []; ev = list(zip(on[::2], on[1::2]))
+    for a0, b0 in ev:
+        q = a0 + int(np.argmax(e[a0:b0])); d = e[q] - m2[q]
+        if d < MARGEN - 3: mal.append((float(round(q / 100, 1)), round(float(d), 1)))
+    h = v > -40; print(f'jerarquia: voz {np.median(v[h]) if h.any() else 0:.0f} dB > efectos {np.median([e[a0:b0].max() for a0, b0 in ev]) if ev else 0:.0f} > musica {np.median(m2[m2 > -60]) if (m2 > -60).any() else 0:.0f} | {len(ev)} efectos')
+    if mal: print('  OJO, efectos que la musica casi tapa (segundo, dB de ventaja):', mal, '-> subirles vol')
+    return M2, mal
 def mezclar(bundle, ident, video, salida, jsx):   # jsx = el archivo del video: se controla que no sea quieto ni repetitivo
     import variedad
     a, b = variedad.revisar(jsx), revisar(bundle, ident)
@@ -89,10 +113,13 @@ def mezclar(bundle, ident, video, salida, jsx):   # jsx = el archivo del video: 
     P = {}
     for p in ('voz', 'fx', 'musica'):
         P[p] = pista(bundle, ident, p)
-    f = ("[0]aformat=channel_layouts=stereo,asplit=3[v][k1][k2];[1]equalizer=f=2200:t=q:w=0.7:g=-4[e];"      # deja libre la zona de las palabras
-         "[e][k1]sidechaincompress=threshold=0.03:ratio=2.2:attack=10:release=160:knee=6[fx];"
-         "[2][k2]sidechaincompress=threshold=0.03:ratio=1.25:attack=30:release=350[mu];[v][fx][mu]amix=inputs=3:normalize=0")
-    m = '/tmp/mezcla.wav'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', P['voz'], '-i', P['fx'], '-i', P['musica'], '-filter_complex', f, '-ar', '48000', m], check=True)
+    V, E, M = (leer(P[p]) for p in ('voz', 'fx', 'musica')); n = max(map(len, (V, E, M))); V, E, M = (np.pad(est(x), ((0, n - len(x)), (0, 0))) for x in (V, E, M))
+    for k, x in zip('vem', (V, E, M)): sf.write(f'/tmp/_{k}.wav', x, SR, subtype='FLOAT')
+    f = (f"[1]equalizer=f=2200:t=q:w=0.7:g=-4,volume={SUBE_FX}dB[e];"      # deja libre la zona de las palabras
+         "[e][0]sidechaincompress=threshold=0.03:ratio=2.2:attack=10:release=160:knee=6[fx]")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/_v.wav', '-i', '/tmp/_e.wav', '-filter_complex', f, '-map', '[fx]', '-c:a', 'pcm_f32le', '/tmp/_fx.wav'], check=True)
+    E = leer('/tmp/_fx.wav'); E = np.pad(E, ((0, max(0, n - len(E))), (0, 0)))[:n]
+    M, _ = jerarquia(V, E, M); m = '/tmp/mezcla.wav'; sf.write(m, V + E + M, SR, subtype='FLOAT')
     i = lufs(leer(m))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', m, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'volume={-14 - i:.2f}dB,alimiter=limit=0.84:attack=2:release=80:level=false', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', salida], check=True)
     print('mezcla: de', round(i, 1), 'a -14 LUFS')

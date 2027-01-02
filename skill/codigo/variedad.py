@@ -3,17 +3,25 @@ Falla si: los personajes no actuan, se usa poco el catalogo, o se repiten transi
 import re, sys
 from collections import Counter
 from pathlib import Path
-BASE = set('Bg Figure Actor Camera Empuje Whip Fade Title Pop Sfx SndAt Voz Musica Ambiente Plano Corte Sombra Grid LowerThird InkText TypeText WordPop LetterPop Captions'.split())
+BASE = set('Banda Bg Figure Actor Camera Empuje Whip Fade Title Pop Sfx SndAt Voz Musica Ambiente Plano Corte Sombra Grid LowerThird InkText TypeText WordPop LetterPop Captions'.split())
 TRANS = set('Empuje Whip Iris CardSlide Blinds DiagonalWipe ShapeReveal SpinIn LightLeak ColorBars SliceIn PanUp PaperTear Morph TileReveal InkSpread PageFlip ZoomFrom GlitchCut Shatter DoorsOpen SmokePuff Drip RippleReveal FocusIn PhotoDrop'.split())
+NEUTRAS = ('calma', 'habla', 'escucha', 'mira')
 def revisar(jsx):
     t = Path(jsx).read_text(encoding='utf-8'); t = re.sub(r'/\*.*?\*/', '', t, flags=re.S); t = re.sub(r'(?m)//.*$', '', t); mal = []
     lib = set(re.findall(r'(?m)^export const ([A-Z]\w+)', (Path(jsx).parent / 'lib.jsx').read_text(encoding='utf-8')))
-    usos = Counter(c for c in re.findall(r'<([A-Z]\w+)', t) if c in lib); act, fig = usos['Actor'], usos['Figure']
-    emo = re.findall(r"\[\s*[^\[\],]+,\s*'(\w+)'", ' '.join(re.findall(r'emo=\{(\[\[.*?\]\])\}', t, flags=re.S))); d = Counter(e for e in emo if e != 'calma')
+    usos = Counter(c for c in re.findall(r'<([A-Z]\w+)', t) if c in lib); act, fig = usos['Actor'] + len(re.findall(r'\bemo:', t)), usos['Figure']
+    emo = re.findall(r"\[\s*[^\[\],]+,\s*'(\w+)'", ' '.join(re.findall(r'emo(?:=\{|:\s*)(\[\[.*?\]\])', t, flags=re.S))); d = Counter(e for e in emo if e not in NEUTRAS)
     print(f'personajes: {act} Actor, {fig} Figure sueltas | emociones: {dict(d)}')
-    if fig > act / 3 and fig > 1: mal.append(f'{fig} personajes son Figure quietas: pasarlos a <Actor emo=...> (Figure solo para multitudes de fondo)')
-    if act and len(d) < min(5, act + 1): mal.append(f'solo {len(d)} emociones distintas: que los personajes cambien de estado dentro de la escena')
-    if act and len(emo) < act * 1.4: mal.append('casi todos los Actor tienen una sola emocion: darles un cambio (antes -> despues de lo que pasa)')
+    if fig > act / 3 and fig > 1: mal.append(f'{fig} personajes son Figure quietas: pasarlos a <Actor emo=...> (Figure solo para multitudes de fondo; Actor sin emo ya esta vivo)')
+    nt = [e for e in emo if e in NEUTRAS]
+    if len(d) > 2 and not nt: mal.append('nadie descansa: todos los estados son emociones. Donde el guion no tiene una emocion, usar calma, habla, escucha o mira')
+    seguidas = [l for l in re.findall(r'emo=?:?\s*\{?(\[\[.*?\]\])', t, flags=re.S) if len([e for e in re.findall(r"'(\w+)'", l) if e not in NEUTRAS]) > 3]
+    if seguidas: mal.append(f'{len(seguidas)} personajes encadenan mas de 3 emociones en una escena: dejar solo las que cuentan algo')
+    rp = [f'{k} x{v}' for k, v in d.items() if v > 3]
+    if rp: mal.append('se repite la misma emocion: ' + ', '.join(rp))
+    mus = re.findall(r"\[[^\[\],]+,\s*'(\w+)'", ' '.join(re.findall(r'<Banda[^>]*?tramos=\{(\[\[.*?\]\])', t, flags=re.S)))
+    print('musica, en orden:', mus or 'sin <Banda>')
+    if len(set(mus)) < 2: mal.append('la musica no acompana las escenas: usar <Banda tramos={[[0, "misterio"], [b("b4"), "tension"], ...]}> con 2 a 5 temas de musica.json')
     cat = sorted(c for c in usos if c not in BASE | TRANS); esc = max(4, len(set(re.findall(r'<(?:Esc|Empuje|Whip)\b[^>]*', t)))); n = max(6, esc)
     print(f'catalogo: {len(cat)} componentes distintos (minimo {n}):', ', '.join(cat))
     if len(cat) < n: mal.append(f'usa {len(cat)} componentes del catalogo, minimo {n}: mirar catalogo_anim.json y elegir los que expliquen mejor cada frase')

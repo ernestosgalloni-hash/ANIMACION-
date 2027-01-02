@@ -14,6 +14,7 @@ import '@fontsource/permanent-marker/400.css';
 import '@fontsource/playfair-display/700.css';
 import '@fontsource/cinzel/700.css';
 import SFX_META from './sfx_meta.json';
+import MUSICA from './musica.json';
 
 export const W = 1080, H = 1920, FPS = 30;
 export const C = {white: '#FFFFFF', shade: '#C9D2DE', red: '#FF2B2B', green: '#2ECC71', yellow: '#FFD23F',
@@ -27,11 +28,16 @@ export const usePop = (at, soft = false) => {
 };
 export const ramp = (f, a, b, ease = Easing.out(Easing.cubic)) => interpolate(f, [a, b], [0, 1], {...cl, easing: ease});
 // Pistas separadas: nivelar.py renderiza voz, efectos y musica por su lado y baja los efectos mientras se habla.
-const PISTA = (getInputProps() || {}).pista;
+export const PISTA = (getInputProps() || {}).pista;
 export const Voz = ({tl}) => PISTA && PISTA !== 'voz' ? null : <>{Object.entries(tl).filter(([k]) => k !== '_total').map(([k, v]) => <Sequence key={k} from={v.start} layout="none"><Audio src={staticFile(v.file)} /></Sequence>)}</>;
 const curva = (de, a, vol, sube, ent, sal) => (f) => (vol + (sube - vol) * Math.min(1, f / Math.max(1, a - de))) * Math.min(1, ent ? f / ent : 1, sal ? Math.max(0, (a - de - f) / sal) : 1);
 /** Musica por tramos: `de`/`a` = frames donde suena; va de `vol` a `sube` (crece la tension); ent/sal = fundidos. Cortarla en seco (sal=3) antes del momento clave llama mas la atencion que cualquier efecto. */
 export const Musica = ({name = 'default', vol = 0.13, sube = vol, de = 0, a = 1200, ent = 10, sal = 20, desde = 0}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`music/${name}.wav`)} startFrom={desde || undefined} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
+/** MUSICA POR ESCENA. tramos = [[frame, 'tema', {vol, corte, sube}?], ...] con temas de music/ (ver musica.json); hasta = ultimo frame.
+ *  Cambia en el corte, junto con la transicion: el que entra arranca en su mejor punto (entra, en musica.json) y el que sale se apaga en 9 frames.
+ *  corte: n = silencio de n frames antes de que entre (8 a 20): es lo que mas golpe da antes de una revelacion. null como tema = silencio. */
+export const Banda = ({tramos, hasta, vol = 0.36}) => <>{tramos.map(([de, n, o = {}], i) => { if (!n) return null; const sig = tramos[i + 1], ini = de + (o.corte || 0), fin = (sig ? sig[0] : hasta) + (sig && !(sig[2] || {}).corte ? 9 : 2), v = (o.vol ?? 1) * vol; const k = (MUSICA[n] || {}).entra || 0;
+  return <Musica key={i} name={n} de={ini} a={fin} vol={v} sube={o.sube ? v * o.sube : v} desde={Math.round((o.entra ?? k) * 30)} ent={i && !o.corte ? 6 : 1} sal={sig ? 9 : 24} />; })}</>;
 /** Ambiente del lugar (lluvia, gente, pajaros): uno por escena, siempre de fondo. Cambiarlo en cada corte renueva la atencion sin sumar golpes. */
 export const Ambiente = ({name, de, a, vol = 0.45, sube = vol, ent = 8, sal = 12, desde = 0}) => PISTA && PISTA !== 'musica' ? null : <Sequence from={de} durationInFrames={a - de} layout="none"><Audio src={staticFile(`sfx/${name}.wav`)} startFrom={desde || undefined} volume={curva(de, a, vol, sube, ent, sal)} /></Sequence>;
 // `at` = frame en que se VE el golpe. El archivo arranca antes lo que tarda en sonar (sfx_meta.json, lo genera nivelar.py).
@@ -383,6 +389,17 @@ const FrontPiece = ({src, at = 'chest', w = 0.6, dy = 0, aspect = 1}) => {
   const bw = 92 * w; const y0 = {neck: -46, chest: -20, waist: 58}[at] + dy;
   return <image href={staticFile(src)} x={-bw / 2} y={y0} width={bw} height={bw * aspect} preserveAspectRatio="xMidYMin meet" />;
 };
+/** TELA con inercia: de la cintura para abajo la prenda se corre con retraso (`vaiven`, en unidades de la figura) y ondea. Lo calcula Actor solo. */
+const TELAS = {tunic: 1, robe: 1, toga: 1, gown: 1, habit: 1, royal: 1, dress: 1, pharaoh: .7, armor: .6};
+const Tela = ({vaiven, tipo, id, children}) => { const f = useCurrentFrame(); const z = TELAS[tipo], y0 = tipo === 'armor' ? 92 : 62, N = 22, h = (150 - y0) / N, S = Math.sin;
+  const u = (y) => Math.max(0, (y - y0) / (150 - y0)), dx = (y) => vaiven * z * u(y) ** 1.6 + 1.7 * z * u(y) * S(y / 15 - f / 6.5), an = (y) => 1 + (.15 * z + Math.min(.08, Math.abs(vaiven) * .005)) * u(y) ** 1.5;
+  const base = (x) => 150 + 2.6 * z * S(x / 9 + f / 10) - Math.abs(x + dx(150)) * .03; const X = Array.from({length: 17}, (_, i) => -80 + i * 10);
+  return <g filter={`url(#${TEX})`}><defs><clipPath id={`tb${id}`}><path d={`M-120 -60 L120 -60 L120 150 ${X.slice().reverse().map((x) => `L${x} ${base(x).toFixed(1)}`).join(' ')} L-120 150 Z`} /></clipPath>
+      {Array.from({length: N + 1}, (_, i) => <clipPath key={i} id={`t${id}${i}`}>{i ? <rect x={-130} y={y0 + (i - 1) * h - .5} width={260} height={h + .9} /> : <rect x={-130} y={-70} width={260} height={y0 + 70} />}</clipPath>)}</defs>
+    <g clipPath={`url(#tb${id})`}>{Array.from({length: N + 1}, (_, i) => { const a = y0 + (i - 1) * h, b = a + h, m = i ? (dx(b) - dx(a)) / h : 0, w = i ? an((a + b) / 2) : 1;
+      return <g key={i} transform={`matrix(${w} 0 ${m} 1 ${i ? dx(a) - m * a : 0} 0)`}><g clipPath={`url(#t${id}${i})`}>{children}{i > 0 && [-36, -19, -3, 15, 32].map((x, j) => { const d = `M${x * .8} ${y0 - 4} C${x + 3} ${y0 + 30} ${x - 3} ${y0 + 55} ${x * 1.05} 152`; return <g key={x} fill="none"><path d={d} stroke="#000" strokeOpacity={.13 + .05 * S(f / 12 + j)} strokeWidth={6} /><path d={d} transform="translate(5 0)" stroke="#fff" strokeOpacity=".09" strokeWidth={4} /></g>; })}</g></g>; })}</g></g>; };
+/** Capa por detras del cuerpo: `capa="#7A1F2B"` en Actor. */
+const Capa = ({c, vaiven}) => { const f = useCurrentFrame(), w = vaiven * 1.5, o = (k) => 3 * Math.sin(f / 8 + k); return <g filter={`url(#${TEX})`}><path d={`M-40 -20 C-56 30 ${-58 + w * .4 + o(0)} 90 ${-66 + w + o(1)} 146 C${-30 + w} ${152 + o(2)} ${30 + w} ${140 + o(3)} ${64 + w + o(4)} 147 C${56 + w * .4 + o(5)} 90 56 30 40 -20 Z`} fill={c} /><path d={`M-44 0 C-54 50 ${-52 + w * .5} 100 ${-55 + w + o(1)} 146 M44 0 C54 50 ${52 + w * .5} 100 ${54 + w + o(4)} 146`} stroke="#000" strokeOpacity=".28" strokeWidth="5" fill="none" /></g>; };
 /** Accesorio fotográfico preparado con fit_assets.py. ph = {id, ...FIT[id]}. Regla: sus bordes tapan el contorno de la cabeza. */
 const photoBox = (ph) => {
   const R = 44, top = -136; const yy = ph.depth * 2 - 1; const cf = ph.depth >= 0.99 ? 1 : Math.sqrt(Math.max(1 - yy * yy, 0));
@@ -394,9 +411,9 @@ const photoBox = (ph) => {
 // layer 'body' va sobre la ropa y DETRÁS de la cabeza; 'face' delante de la cabeza; 'ring' rodea la cabeza (atrás + adelante).
 const accBox = (a) => ({x: a.x - a.cx * a.k, y: a.y - a.cy * a.k, width: a.w * a.k, height: a.h * a.k});
 const accSrc = (a, part) => staticFile(`${a.dir || 'acc_lib'}/${a.id}${part ? '_' + part : ''}.png`);
-export const Figure = ({x, y, s = 1, pose = 'idle', acc = {}, flip = false, at = null, bob = true, look = 0, seed = 1, poseT = 1, fromPose = 'idle', photoHat = null, photoAcc = [], fabric = null, hair = null, fronts = [], fabricScale = 140, dress = null, tint = null, item = null, headDy = 0, headRot = 0, armsBack = false, greet = null, kid = false, wide = 1, spots = false, hunch = false, hairy = false}) => {
+export const Figure = ({x, y, s = 1, pose = 'idle', acc = {}, flip = false, at = null, bob = true, look = 0, seed = 1, poseT = 1, fromPose = 'idle', photoHat = null, photoAcc = [], fabric = null, hair = null, fronts = [], fabricScale = 140, dress = null, tint = null, item = null, headDy = 0, headRot = 0, armsBack = false, greet = null, kid = false, wide = 1, spots = false, hunch = false, hairy = false, tela = null, capa = null}) => {
   if (kid) s = s * 0.74;   // niño: figura más chica con cabeza proporcionalmente más grande
-  const uid = useId().replace(/:/g, '');
+  const uid = useId().replace(/:/g, ''); const conTela = tela != null && dress && TELAS[dress.type] && !fabric;
   if (dress && photoAcc.some((a) => a.hidesCollar)) dress = {...dress, collar: false};   // el collar en foto reemplaza al pintado
   if (dress && photoAcc.some((a) => a.replaces === 'collar')) dress = {...dress, collar: false};   // no pintar dos veces el collar
   const f = useCurrentFrame();
@@ -438,11 +455,12 @@ export const Figure = ({x, y, s = 1, pose = 'idle', acc = {}, flip = false, at =
       {photoAcc.filter((a) => a.layer === 'back').map((a) => <image key={a.id} href={accSrc(a)} {...accBox(a)} />)}
       {/* cuerpo tipo peón/cápsula */}
       {acc.hair === 'long' && <path d="M-42 -88 C-50 -40 -46 -10 -36 4 L36 4 C46 -10 50 -40 42 -88 Z" fill={hc} filter={`url(#${TEX})`} />}
-      <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={fabric ? `url(#fab${uid})` : (out || 'url(#body)')} filter={out && !fabric ? `url(#${TEX})` : undefined} />
-      {dress && <Outfit d={dress} tex={`url(#${TEX})`} />}
-      {(fabric || dress) && <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={`url(#shd${uid})`} />}
+      {capa && <Capa c={capa} vaiven={tela || 0} />}
+      <path d={conTela ? 'M-46 70 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 70 Z' : 'M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z'} fill={fabric ? `url(#fab${uid})` : (out || 'url(#body)')} filter={out && !fabric ? `url(#${TEX})` : undefined} />
+      {conTela ? <Tela vaiven={tela} tipo={dress.type} id={uid}><Outfit d={dress} /><path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={`url(#shd${uid})`} />{tint && <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={tint.color} opacity={tint.o ?? 0.6} />}</Tela> : dress && <Outfit d={dress} tex={`url(#${TEX})`} />}
+      {(fabric || dress) && !conTela && <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={`url(#shd${uid})`} />}
       {fronts.filter((p) => p.at !== 'neck').map((p, i) => <FrontPiece key={i} {...p} />)}
-      {tint && <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={tint.color} opacity={tint.o ?? 0.6} />}
+      {tint && !conTela && <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 Z" fill={tint.color} opacity={tint.o ?? 0.6} />}
       {acc.coat === 'lab' && <path d="M-46 150 L-46 0 C-46 -26 -28 -38 0 -38 C28 -38 46 -26 46 0 L46 150 L10 150 L0 -30 L-10 150 Z" fill="#F4F6F8" />}
       {acc.collar === 'bands' && <><rect x={-12} y={-36} width={10} height={34} fill="#fff" /><rect x={2} y={-36} width={10} height={34} fill="#fff" /></>}
       {acc.collar === 'tie' && <path d="M0 -36 L-7 -28 L0 30 L7 -28 Z" fill="#B3262E" />}
@@ -2350,7 +2368,11 @@ export const WalledCityScape = ({sky = ['#F08A5D', '#5B2A57'], color = '#2A1A2E'
 // ---------- ACTOR: figura con vida propia ----------
 /* Cada emocion tiene variantes (pose, gesto del cuerpo, cabeza, icono) para que dos personajes, o el mismo dos veces, no reaccionen igual. cuerpo = [movimiento, fuerza] */
 const EMO = {
-  calma: [{pose: 'idle'}, {pose: 'self', cab: 'asiente'}],
+  // neutras: esta vivo, sin expresar nada en particular. Son lo normal; una emocion va solo cuando el guion la tiene.
+  calma: [{pose: 'idle'}],
+  habla: [{pose: 'open', suave: 1}, {pose: 'hold', suave: 1}, {pose: 'shrug', suave: .6}],
+  escucha: [{pose: 'idle', cab: 'asiente'}, {pose: 'idle', cab: 'ladea'}, {pose: 'hips', cab: 'asiente'}],
+  mira: [{pose: 'idle', cab: 'busca'}, {pose: 'idle', cab: 'sube'}],
   curiosidad: [{pose: 'think', cab: 'ladea', cuerpo: ['asoma', 1]}, {pose: 'pointUp', cab: 'busca', ico: '?'}, {pose: 'hips', cab: 'ladea', cuerpo: ['asoma', 1.3]}],
   duda: [{pose: 'think', cab: 'ladea', ico: '?'}, {pose: 'shrug', cab: 'niega', cuerpo: ['encoge', 1]}, {pose: 'hips', cab: 'busca', ico: 'dots'}],
   sorpresa: [{pose: 'handsHead', cuerpo: ['salta', 1], ico: '!'}, {pose: 'open', cuerpo: ['retrocede', 1], cab: 'doble', ico: 'shock'}, {pose: 'up', cuerpo: ['salta', 1.4], ico: '?!'}],
@@ -2387,22 +2409,36 @@ const gesto = (c, k, s) => { let x = 0, y = 0, r = 0, a = 1, b = 1; if (!c || k 
   if (n === 'golpeado') { const w = Math.exp(-k / 9); x = -62 * z * t; r = -15 * z * w - 5 * t; a += .1 * w; b -= .12 * w; }
   if (n === 'rie') { y = -Math.abs(S(q / 2.6)) * 11 * z; r = -6 * T + S(q / 2.6) * 2; }
   return {x: x * s / 2, y: y * s / 2, r, a, b}; };
-/** ACTOR: usar en lugar de Figure para TODO personaje. emo = [[frame, 'miedo'], [frame, 'alivio'...]] en orden (ver EMO).
+// Sonido de cada emocion [archivo, volumen, largo en frames]: suena con el gesto, una vez. Dos opciones por emocion para no repetir.
+const SND_EMO = {curiosidad: [['346_calimba_que_sube', .52, 36]], duda: [['p_duda', .59], ['29_burbuja', .55]], sorpresa: [['256_suspiro_de_sorpresa', .60], ['76_sorpresa', .59]], idea: [['11_brillo', .59, 45], ['264_aceptar_cristalino', .55]],
+  miedo: [['13_latido', .60, 60], ['255_inhalacion_chillona', .55, 30]], tristeza: [['75_suspiro', .60], ['365_llanto_suave_de_mujer', .47, 55]], enojo: [['06_golpe_grave', .60, 30], ['209_golpe_siniestro_uno', .55, 40]], alegria: [['253_entrada_feliz', .55, 45], ['30_tintineo', .59]],
+  orgullo: [['214_poder_positivo', .52, 45]], verguenza: [['196_transicion_grave_de_dibujito', .49, 36]], amor: [['323_caja_musical_uno', .52, 60], ['30_tintineo', .55]], decision: [['236_palmada_en_la_ropa', .60], ['52_madera', .55]],
+  esfuerzo: [['65_esfuerzo', .60, 45], ['133_arrastre_pesado', .55, 45]], dolor: [['232_punetazo', .60], ['205_caida_grave_de_golpe', .52, 40]], suplica: [['84_arpa_glissando', .52, 55]], burla: [['373_risa_de_hombre', .52, 45]], engano: [['67_susurro', .60, 50], ['212_sombra_de_criatura', .47, 45]]};
+/** ACTOR: usar en lugar de Figure para TODO personaje. emo = [[frame, 'miedo'], [frame, 'habla'...]] en orden (ver EMO). Sin emo ya esta vivo: respira, mira y cambia el peso.
+ *  NO forzar: si el guion no tiene una emocion ahi, usar 'calma', 'habla', 'escucha' o 'mira' (neutras, sin icono ni sonido).
+ *  Cada emocion trae su sonido. Tercer valor = variante; para cambiar el sonido: [f, 'miedo', null, 'archivo'] y para callarlo: [f, 'miedo', null, false].
  *  va = [[frame, x, y?, s?], ...]: camina de un punto a otro. sobrio = solo postura, sin iconos ni sonido (Jesus, la cruz, escenas solemnes). alto = px que sube el icono si lleva tocado alto.
- *  v = variante fija (0,1,2); si no, sale de seed. Respira, cambia el peso y gira la cabeza solo. El resto de las props son las de Figure. */
-export const Actor = ({x = W / 2, y, s = 2, emo = [[0, 'calma']], va = null, sobrio = false, alto = 0, v = null, seed = 1, flip = false, icoVol = 0.4, item = null, ...p}) => {
-  const f = useCurrentFrame(); const S = Math.sin; let i = 0; emo.forEach(([a], j) => { if (f >= a) i = j; });
+ *  capa = color de una capa por detras. viento = cuanto ondea la tela (1 normal, 4 tormenta). v = variante fija. El resto de las props son las de Figure. */
+export const Actor = ({x = W / 2, y, s = 2, emo = [[0, 'calma']], va = null, sobrio = false, alto = 0, v = null, seed = 1, flip = false, icoVol = 0.4, item = null, viento = 1, mudo = false, ...p}) => {
+  const f = useCurrentFrame(); const S = Math.sin, d = flip ? -1 : 1;
   const ver = (j) => { const E = EMO[emo[j][1]]; if (!E) throw new Error(`Actor: no existe la emocion "${emo[j][1]}". Hay: ${Object.keys(EMO).join(', ')}`); return E[(emo[j][2] ?? v ?? seed + j) % E.length]; };
-  const e = ver(i), pre = i ? ver(i - 1) : {pose: 'idle'}, at = emo[i][0], k = f - at; let px = x, py = y, ps = s, paso = 0;
-  if (va) { let n = 0; va.forEach(([a], j) => { if (f >= a) n = j; }); const A = va[n], B = va[n + 1] || A; const u = B === A ? 1 : Easing.inOut(Easing.quad)(Math.min(1, Math.max(0, (f - A[0]) / (B[0] - A[0])))); const m = (q, d) => (A[q] ?? d) + ((B[q] ?? A[q] ?? d) - (A[q] ?? d)) * u; px = m(1, x); py = m(2, y); ps = m(3, s); paso = B !== A && f >= A[0] && (Math.abs(B[1] - A[1]) > 5 || Math.abs((B[2] ?? 0) - (A[2] ?? 0)) > 5) ? Math.min(1, (f - A[0]) / 4, (B[0] - f) / 4) : 0; }
-  const g = gesto(sobrio && ['salta', 'brinca', 'baila', 'pisa', 'rie', 'tiembla'].includes((e.cuerpo || [])[0]) ? null : e.cuerpo, k, ps), d = flip ? -1 : 1;
+  const cual = (fr) => { let i = 0; emo.forEach(([a], j) => { if (fr >= a) i = j; }); return i; };
+  const lugar = (fr) => { let px = x, py = y, ps = s, paso = 0; const i = cual(fr), e = ver(i);
+    if (va) { let n = 0; va.forEach(([a], j) => { if (fr >= a) n = j; }); const A = va[n], B = va[n + 1] || A; const u = B === A ? 1 : Easing.inOut(Easing.quad)(Math.min(1, Math.max(0, (fr - A[0]) / (B[0] - A[0])))); const m = (q, d) => (A[q] ?? d) + ((B[q] ?? A[q] ?? d) - (A[q] ?? d)) * u; px = m(1, x); py = m(2, y); ps = m(3, s); paso = B !== A && fr >= A[0] && (Math.abs(B[1] - A[1]) > 5 || Math.abs((B[2] ?? 0) - (A[2] ?? 0)) > 5) ? Math.min(1, (fr - A[0]) / 4, (B[0] - fr) / 4) : 0; }
+    const g = gesto(sobrio && ['salta', 'brinca', 'baila', 'pisa', 'rie', 'tiembla'].includes((e.cuerpo || [])[0]) ? null : e.cuerpo, fr - emo[i][0], ps); return {px, py, ps, paso, g, X: (px + g.x * d) / ps + g.r * d * 1.1}; };
+  const i = cual(f), e = ver(i), pre = i ? ver(i - 1) : {pose: 'idle'}, at = emo[i][0], k = f - at, {px, py, ps, paso, g} = lugar(f);
+  let tela = viento * (1.6 * S(f / 13 + seed) + 1.1 * S(f / 5.3 + seed * 2)) * (viento > 1 ? 1 : .8) + (viento > 1 ? viento * 2.2 : 0);   // inercia: respuesta amortiguada a lo que se movio en los ultimos frames
+  let ant = lugar(f).X; for (let j = 0; j < 20; j++) { const X = lugar(f - j - 1).X; tela -= (ant - X) * .95 * Math.exp(-j / 5.5) * Math.cos(j / 4); ant = X; }
+  tela = Math.max(-26, Math.min(26, tela)) * d;
   const resp = .012 * S((f + seed * 13) / 15), peso = 1.1 * S((f + seed * 29) / 41); const c = e.cab; const suave = Math.min(1, Math.max(0, k) / 7);
   let look = .8 * S((f + seed * 37) / 47), rot = 2 * S((f + seed * 7) / 53), dy = 0;
   if (c === 'ladea') rot += 13 * suave; if (c === 'asiente') dy += nodAt(f, at + 5, 2, 9); if (c === 'niega') look += headShakeAt(f, at + 4, 4, 3); if (c === 'doble') look += doubleTakeAt(f, at + 2, 1) * .8; if (c === 'busca') look += 3.2 * S(k / 9) * suave; if (c === 'baja') { dy += 11 * suave; rot += 7 * suave; } if (c === 'sube') { dy -= 5 * suave; rot -= 9 * suave; }
-  const pt = k < 0 ? 0 : 1 - Math.exp(-k / 3) * Math.cos(k / 2.4); const vivo = e.pose === 'idle' ? 0 : .035 * S(k / 5.5) * Math.min(1, k / 10);
-  const tin = e.tinte && !sobrio ? {color: e.tinte, o: .42 * Math.min(1, Math.max(0, k) / 10)} : p.tint; const hy = py - 92 * ps - alto;
-  return <div style={{position: 'absolute', inset: 0, transformOrigin: `${px}px ${py + 150 * ps}px`, transform: `translate(${g.x * d}px, ${g.y - Math.abs(S(f / 3.6)) * 9 * ps * paso}px) rotate(${(g.r + S(f / 3.6) * 4 * paso) * d + peso}deg) scale(${g.a - resp}, ${g.b + resp})`}}>
-    <Figure {...p} x={px} y={py} s={ps} seed={seed} flip={flip} bob={false} item={item} fromPose={pre.pose} pose={e.pose} poseT={pre.pose === e.pose ? 1 : pt + vivo} look={look} headRot={rot} headDy={dy} tint={tin} />
-    {e.ico && !sobrio && k >= 4 && k < 75 && <Emote key={i} at={at + 4} x={px} y={hy} s={ps / 2 * (e.ico === 'shock' ? 1.6 : 1)} type={e.ico} vol={icoVol} />}</div>; };
+  const pt = k < 0 ? 0 : e.suave ? e.suave * (1 - Math.exp(-k / 8)) * (.55 + .25 * S(k / 11) + .12 * S(k / 4.7)) : 1 - Math.exp(-k / 3) * Math.cos(k / 2.4); const vivo = e.pose === 'idle' || e.suave ? 0 : .035 * S(k / 5.5) * Math.min(1, k / 10);
+  const tin = e.tinte && !sobrio ? {color: e.tinte, o: .42 * Math.min(1, Math.max(0, k) / 10)} : p.tint; const hy = py - 92 * ps - (['blush', 'tear', 'shock'].includes(e.ico) ? 0 : alto);
+  const tapa = e.ico === 'blush' && (p.photoHat || (p.acc || {}).hat);   // con casco o gorro calado el rubor quedaria pintado arriba
+  return <>{!sobrio && !mudo && emo.map(([a, n, , otro], j) => { const o = SND_EMO[n]; if (!o || otro === false) return null; const [nom, vol, len] = otro ? [otro, .45] : o[(seed + j) % o.length]; return SFX_META[nom] ? <Sfx key={j} at={a + 3} name={nom} vol={vol} len={len} /> : null; })}
+  {!PISTA && <div style={{position: 'absolute', inset: 0, transformOrigin: `${px}px ${py + 150 * ps}px`, transform: `translate(${g.x * d}px, ${g.y - Math.abs(S(f / 3.6)) * 9 * ps * paso}px) rotate(${(g.r + S(f / 3.6) * 4 * paso) * d + peso}deg) scale(${g.a - resp}, ${g.b + resp})`}}>
+    <Figure {...p} x={px} y={py} s={ps} seed={seed} flip={flip} bob={false} item={item} tela={tela} fromPose={e.suave ? 'idle' : pre.pose} pose={e.pose} poseT={e.suave ? pt : pre.pose === e.pose ? 1 : pt + vivo} look={look} headRot={rot} headDy={dy} tint={tin} />
+    {e.ico && !tapa && !sobrio && k >= 4 && k < 75 && <Emote key={i} at={at + 4} x={px} y={hy} s={ps / 2 * (e.ico === 'shock' ? 1.6 : 1)} type={e.ico} snd={SND_EMO[emo[i][1]] ? null : undefined} vol={icoVol} />}</div>}</>; };
 /** Las emociones que hay, por si hace falta listarlas. */
 export const EMOCIONES = Object.keys(EMO);

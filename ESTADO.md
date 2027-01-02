@@ -175,9 +175,10 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - 01/01 16:05: Ernesto pidió sacar del repo el guion, los pedidos y los audios de ese video: eran solo pruebas. No retomarlo ni usarlo de ejemplo. Lo que queda son las reglas de voz y de escritura.
 - 01/01 17:00: CALIDAD (idea de Ernesto, por los juegos hechos con Claude: texturas, iluminación, realismo). Prueba de la misma escena en `pruebas/calidad/`: A = `luz.jsx` (filtros de luz, tela, sombra y revelado sobre las figuras actuales) y B = `tres.jsx` (personajes en 3D con three.js y @remotion/three: tela con pliegues, metal, escamas, sombra real, misma figura blanca sin cara). Render con `--gl=swangle`. Tiempos para 30 cuadros en esta máquina: hoy 9 s, A 42 s, B 117 s. Enviadas las imágenes; falta que elija. El kit y la skill NO se tocaron.
 
-## Calidad visual: se queda el 2D (1/1/2027)
-- **Ernesto descartó el 3D** ("me gustó más el 2D"). No volver a proponerlo; se sacó `tres.jsx`.
-- Camino elegido: luz y textura sobre las figuras 2D, `pruebas/calidad/luz.jsx` (`Iluminar` por personaje + `Cine` para la escena; el fondo va en la prop `fondo`). Escena de prueba de 5 s en `calidad.jsx` (composición `A`).
-- Tarda: 150 cuadros = 302 s contra 35 s sin luz (2 núcleos).
-- Detectado: el rubor de `verguenza` se dibuja encima del casco (falta corregir en `Actor`).
-- **Pendiente de su visto bueno.** Kit y skill sin tocar.
+## Realismo en 2D, musica por escena y emociones (1/1/2027)
+- **Ernesto descarto el 3D**; aprobo luz y textura en 2D ("me gusta asi"). `skill/codigo/luz.jsx`: `EscenaViva` junta todo (fondo en profundidad, luz del lugar, tela con inercia, sombras, polvo, lluvia).
+- Cada fondo necesita su mapa: `profundidad.py <fondos> public/profundidad` (modelo de GitHub, 1,3 s por fondo). Texturas en `skill/codigo/texturas` -> `public/texturas`.
+- El lienzo del fondo va DENTRO de `Cine` (si no, las luces no lo tocan). Renderizar con `--concurrency=1`: es mas rapido que 2 (1,3 s por cuadro).
+- **Pedidos suyos:** jerarquia voz > efectos > musica (lo hace `nivelar.py`: la musica se agacha cuando suena un efecto; referencia: voz -19, efectos -26, musica -38 dB); musica que cambia con la escena (`Banda`); sonido propio por emocion (`SND_EMO`); NO forzar expresiones: `calma`, `habla`, `escucha`, `mira` son lo normal.
+- Musica: 50 temas propios (25 climas x 2) hechos con ACE-Step 1.5 (MIT) por `.github/workflows/musica.yml`; estan en la rama `musica-salida` (catalogo1, 2 y 3) y la ficha en `musica/musica.json`. Los epicos y alegres de catalogo1/2 sonaban pop: se usan los de catalogo3.
+- **Falta su visto bueno del video de prueba** (`prueba_realismo.jsx`) para pasar todo al kit y a la skill.

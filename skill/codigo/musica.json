@@ -1,0 +1,402 @@
+{
+ "alegria": {
+  "clima": "alivio y felicidad suave",
+  "usar": "buenas noticias, reencuentros",
+  "entra": 2.25,
+  "bpm": 123,
+  "pulso": 0.63,
+  "dur": 64.0
+ },
+ "alegria2": {
+  "clima": "alivio y felicidad suave",
+  "usar": "buenas noticias, reencuentros",
+  "entra": 25.02,
+  "bpm": 123,
+  "pulso": 0.47,
+  "dur": 64.0
+ },
+ "batalla": {
+  "clima": "guerra",
+  "usar": "combates, asedios",
+  "entra": 0.04,
+  "bpm": 129,
+  "pulso": 0.85,
+  "dur": 64.0
+ },
+ "batalla2": {
+  "clima": "guerra",
+  "usar": "combates, asedios",
+  "entra": 0.46,
+  "bpm": 129,
+  "pulso": 1.41,
+  "dur": 64.0
+ },
+ "cuenta_regresiva": {
+  "clima": "cuenta atrás",
+  "usar": "antes de una revelación, plazos",
+  "entra": 11.56,
+  "bpm": 117,
+  "pulso": 1.31,
+  "dur": 64.0
+ },
+ "cuenta_regresiva2": {
+  "clima": "cuenta atrás",
+  "usar": "antes de una revelación, plazos",
+  "entra": 10.05,
+  "bpm": 117,
+  "pulso": 1.18,
+  "dur": 64.0
+ },
+ "egipto": {
+  "clima": "majestuosa, antigua",
+  "usar": "Egipto, Éxodo",
+  "entra": 0.71,
+  "bpm": 172,
+  "pulso": 1.38,
+  "dur": 64.0
+ },
+ "egipto2": {
+  "clima": "majestuosa, antigua",
+  "usar": "Egipto, Éxodo",
+  "entra": 6.33,
+  "bpm": 172,
+  "pulso": 1.05,
+  "dur": 64.0
+ },
+ "epica": {
+  "clima": "heroica, grande",
+  "usar": "hazañas, viajes, fundaciones",
+  "entra": 12.74,
+  "bpm": 96,
+  "pulso": 0.71,
+  "dur": 64.0
+ },
+ "epica2": {
+  "clima": "heroica, grande",
+  "usar": "hazañas, viajes, fundaciones",
+  "entra": 0.16,
+  "bpm": 129,
+  "pulso": 0.69,
+  "dur": 64.0
+ },
+ "esperanza": {
+  "clima": "emotiva, cálida",
+  "usar": "promesas, oración, cierre",
+  "entra": 0.04,
+  "bpm": 117,
+  "pulso": 0.85,
+  "dur": 64.0
+ },
+ "esperanza2": {
+  "clima": "emotiva, cálida",
+  "usar": "promesas, oración, cierre",
+  "entra": 7.03,
+  "bpm": 123,
+  "pulso": 0.68,
+  "dur": 64.0
+ },
+ "explicacion": {
+  "clima": "neutra, moderna, avanza",
+  "usar": "explicar conceptos, listas, mapas",
+  "entra": 4.8,
+  "bpm": 99,
+  "pulso": 1.45,
+  "dur": 64.0
+ },
+ "explicacion2": {
+  "clima": "neutra, moderna, avanza",
+  "usar": "explicar conceptos, listas, mapas",
+  "entra": 7.66,
+  "bpm": 99,
+  "pulso": 1.58,
+  "dur": 64.0
+ },
+ "explicacion_calida": {
+  "clima": "amable, cercana",
+  "usar": "explicar vida cotidiana, presentar a alguien",
+  "entra": 6.87,
+  "bpm": 96,
+  "pulso": 1.53,
+  "dur": 64.0
+ },
+ "explicacion_calida2": {
+  "clima": "amable, cercana",
+  "usar": "explicar vida cotidiana, presentar a alguien",
+  "entra": 15.16,
+  "bpm": 96,
+  "pulso": 1.72,
+  "dur": 64.0
+ },
+ "gregoriano": {
+  "clima": "monasterio",
+  "usar": "Edad Media, monjes, concilios",
+  "entra": 0.88,
+  "bpm": 144,
+  "pulso": 1.3,
+  "dur": 64.0
+ },
+ "gregoriano2": {
+  "clima": "monasterio",
+  "usar": "Edad Media, monjes, concilios",
+  "entra": 12.88,
+  "bpm": 136,
+  "pulso": 0.67,
+  "dur": 64.0
+ },
+ "intriga": {
+  "clima": "curiosidad con picardía",
+  "usar": "investigar, pistas, datos raros",
+  "entra": 0.04,
+  "bpm": 103,
+  "pulso": 1.64,
+  "dur": 64.0
+ },
+ "intriga2": {
+  "clima": "curiosidad con picardía",
+  "usar": "investigar, pistas, datos raros",
+  "entra": 4.43,
+  "bpm": 103,
+  "pulso": 1.38,
+  "dur": 64.0
+ },
+ "ironia": {
+  "clima": "cómica, pícara",
+  "usar": "mitos, errores, humor",
+  "entra": 11.28,
+  "bpm": 112,
+  "pulso": 1.91,
+  "dur": 64.0
+ },
+ "ironia2": {
+  "clima": "cómica, pícara",
+  "usar": "mitos, errores, humor",
+  "entra": 16.5,
+  "bpm": 112,
+  "pulso": 1.83,
+  "dur": 64.0
+ },
+ "medieval": {
+  "clima": "corte y castillo",
+  "usar": "Edad Media, Reforma temprana",
+  "entra": 2.18,
+  "bpm": 108,
+  "pulso": 1.17,
+  "dur": 64.0
+ },
+ "medieval2": {
+  "clima": "corte y castillo",
+  "usar": "Edad Media, Reforma temprana",
+  "entra": 0.5,
+  "bpm": 108,
+  "pulso": 1.33,
+  "dur": 64.0
+ },
+ "misterio": {
+  "clima": "enigma, pregunta inicial, algo no cierra",
+  "usar": "gancho, preguntas",
+  "entra": 10.7,
+  "bpm": 89,
+  "pulso": 0.8,
+  "dur": 64.0
+ },
+ "misterio2": {
+  "clima": "enigma, pregunta inicial, algo no cierra",
+  "usar": "gancho, preguntas",
+  "entra": 18.01,
+  "bpm": 117,
+  "pulso": 1.18,
+  "dur": 64.0
+ },
+ "oriente": {
+  "clima": "Cercano Oriente",
+  "usar": "Israel, patriarcas, desierto",
+  "entra": 0.11,
+  "bpm": 92,
+  "pulso": 1.41,
+  "dur": 64.0
+ },
+ "oriente2": {
+  "clima": "Cercano Oriente",
+  "usar": "Israel, patriarcas, desierto",
+  "entra": 12.28,
+  "bpm": 92,
+  "pulso": 1.68,
+  "dur": 64.0
+ },
+ "oscuro": {
+  "clima": "siniestra",
+  "usar": "maldad, ídolos, tinieblas",
+  "entra": 10.91,
+  "bpm": 123,
+  "pulso": 0.48,
+  "dur": 64.0
+ },
+ "oscuro2": {
+  "clima": "siniestra",
+  "usar": "maldad, ídolos, tinieblas",
+  "entra": 22.38,
+  "bpm": 123,
+  "pulso": 0.57,
+  "dur": 64.0
+ },
+ "peligro": {
+  "clima": "amenaza inminente, grande",
+  "usar": "ejércitos, juicio, catástrofe",
+  "entra": 5.06,
+  "bpm": 117,
+  "pulso": 0.94,
+  "dur": 64.0
+ },
+ "peligro2": {
+  "clima": "amenaza inminente, grande",
+  "usar": "ejércitos, juicio, catástrofe",
+  "entra": 7.59,
+  "bpm": 117,
+  "pulso": 1.01,
+  "dur": 64.0
+ },
+ "persecucion": {
+  "clima": "urgencia, carrera",
+  "usar": "huidas, persecución a cristianos",
+  "entra": 0.34,
+  "bpm": 136,
+  "pulso": 1.0,
+  "dur": 64.0
+ },
+ "persecucion2": {
+  "clima": "urgencia, carrera",
+  "usar": "huidas, persecución a cristianos",
+  "entra": 0.53,
+  "bpm": 136,
+  "pulso": 0.99,
+  "dur": 64.0
+ },
+ "revelacion": {
+  "clima": "asombro, luz",
+  "usar": "milagros, visiones, el giro del video",
+  "entra": 1.69,
+  "bpm": 129,
+  "pulso": 0.54,
+  "dur": 64.0
+ },
+ "revelacion2": {
+  "clima": "asombro, luz",
+  "usar": "milagros, visiones, el giro del video",
+  "entra": 15.02,
+  "bpm": 129,
+  "pulso": 0.48,
+  "dur": 64.0
+ },
+ "roma": {
+  "clima": "marcha imperial",
+  "usar": "Roma, emperadores, legiones",
+  "entra": 0.04,
+  "bpm": 108,
+  "pulso": 0.65,
+  "dur": 64.0
+ },
+ "roma2": {
+  "clima": "marcha imperial",
+  "usar": "Roma, emperadores, legiones",
+  "entra": 10.98,
+  "bpm": 108,
+  "pulso": 0.75,
+  "dur": 64.0
+ },
+ "solemne": {
+  "clima": "sagrada, lenta",
+  "usar": "la cruz, oración, citas bíblicas",
+  "entra": 0.09,
+  "bpm": 123,
+  "pulso": 0.51,
+  "dur": 64.0
+ },
+ "solemne2": {
+  "clima": "sagrada, lenta",
+  "usar": "la cruz, oración, citas bíblicas",
+  "entra": 2.8,
+  "bpm": 123,
+  "pulso": 0.5,
+  "dur": 64.0
+ },
+ "tension": {
+  "clima": "suspenso que crece",
+  "usar": "conflicto, amenaza, debate",
+  "entra": 16.48,
+  "bpm": 99,
+  "pulso": 1.07,
+  "dur": 64.0
+ },
+ "tension2": {
+  "clima": "suspenso que crece",
+  "usar": "conflicto, amenaza, debate",
+  "entra": 24.91,
+  "bpm": 136,
+  "pulso": 1.29,
+  "dur": 64.0
+ },
+ "ternura": {
+  "clima": "tierna",
+  "usar": "nacimientos, niños, perdón",
+  "entra": 0.3,
+  "bpm": 161,
+  "pulso": 1.18,
+  "dur": 64.0
+ },
+ "ternura2": {
+  "clima": "tierna",
+  "usar": "nacimientos, niños, perdón",
+  "entra": 3.1,
+  "bpm": 161,
+  "pulso": 0.72,
+  "dur": 64.0
+ },
+ "traicion": {
+  "clima": "fría, inquieta",
+  "usar": "Judas, engaños, intrigas",
+  "entra": 13.23,
+  "bpm": 152,
+  "pulso": 0.7,
+  "dur": 64.0
+ },
+ "traicion2": {
+  "clima": "fría, inquieta",
+  "usar": "Judas, engaños, intrigas",
+  "entra": 22.59,
+  "bpm": 152,
+  "pulso": 0.83,
+  "dur": 64.0
+ },
+ "tristeza": {
+  "clima": "lamento",
+  "usar": "muerte, exilio, pérdida",
+  "entra": 0.3,
+  "bpm": 129,
+  "pulso": 1.04,
+  "dur": 64.0
+ },
+ "tristeza2": {
+  "clima": "lamento",
+  "usar": "muerte, exilio, pérdida",
+  "entra": 10.4,
+  "bpm": 123,
+  "pulso": 1.11,
+  "dur": 64.0
+ },
+ "triunfo": {
+  "clima": "final noble, victoria",
+  "usar": "desenlace, resurrección, liberación",
+  "entra": 0.48,
+  "bpm": 123,
+  "pulso": 0.47,
+  "dur": 64.0
+ },
+ "triunfo2": {
+  "clima": "final noble, victoria",
+  "usar": "desenlace, resurrección, liberación",
+  "entra": 2.15,
+  "bpm": 129,
+  "pulso": 0.48,
+  "dur": 64.0
+ }
+}

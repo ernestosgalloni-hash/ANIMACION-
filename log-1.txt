@@ -1,0 +1,30 @@
+faster-whisper==1.2.1
+librosa==0.11.0
+qwen-tts==0.1.1
+torch==2.16.0+cpu
+torchaudio==2.11.1+cpu
+transformers==4.57.3
+[0;93m2027-01-02 07:29:11.093010496 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3328.15it/s]
+maestra 123 Hz 17.9 letras/s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque1 0 texto 1.0 tono 111 rango 11.2 fuerza 5.8 letras/s 17.5 corte True puntaje 17.0 30 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque1 1 texto 1.0 tono 120 rango 14.7 fuerza 5.5 letras/s 17.9 corte True puntaje 20.2 33 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque1 2 texto 1.0 tono 117 rango 14.9 fuerza 6.9 letras/s 18.8 corte True puntaje 21.8 29 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque1 3 texto 0.97 tono 114 rango 11.2 fuerza 6.4 letras/s 16.7 corte True puntaje 17.5 32 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque1 4 texto 1.0 tono 101 rango 11.6 fuerza 6.9 letras/s 17.4 corte True puntaje 15.3 29 s
+bloque1 elegida 2

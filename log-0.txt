@@ -1,0 +1,29 @@
+faster-whisper==1.2.1
+librosa==0.11.0
+qwen-tts==0.1.1
+torch==2.16.0+cpu
+torchaudio==2.11.1+cpu
+transformers==4.57.3
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 3637.73it/s]
+maestra 123 Hz 17.9 letras/s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque0 0 texto 1.0 tono 111 rango 12.8 fuerza 7.0 letras/s 15.7 corte True puntaje 19.8 30 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque0 1 texto 1.0 tono 122 rango 11.1 fuerza 7.7 letras/s 14.9 corte True puntaje 18.9 33 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque0 2 texto 1.0 tono 128 rango 14.0 fuerza 6.0 letras/s 17.7 corte True puntaje 20.0 30 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque0 3 texto 1.0 tono 113 rango 11.4 fuerza 6.0 letras/s 16.0 corte True puntaje 17.4 31 s
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+   preguntas, sube: []
+bloque0 4 texto 1.0 tono 129 rango 15.9 fuerza 6.7 letras/s 16.1 corte True puntaje 22.6 30 s
+bloque0 elegida 4

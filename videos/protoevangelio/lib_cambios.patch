@@ -1,5 +1,5 @@
 --- skill/codigo/lib.jsx	2027-01-02 00:06:56.478804439 -0300
-+++ /home/claude/video/src/qf/lib.jsx	2027-01-02 00:21:48.582558983 -0300
++++ /home/claude/video/src/qf/lib.jsx	2027-01-02 01:21:41.038505514 -0300
 @@ -106,7 +106,7 @@
  const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
    const f = (v) => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)));
@@ -19,3 +19,12 @@
      case 'skins': return (<g>
        <path d="M-46 150 L-46 18 L-30 4 L-38 -10 C-20 -24 10 -30 30 -36 L40 -20 L46 0 L46 150 Z" fill={c1 || '#8B5E3C'} filter={tex} />
        <path d="M-46 112 L-36 124 L-26 110 L-16 126 L-6 112 L4 128 L14 112 L24 126 L34 110 L46 122 L46 150 L-46 150 Z" fill="#FFFFFF00" />
+@@ -2436,7 +2439,7 @@
+   const pt = k < 0 ? 0 : e.suave ? e.suave * (1 - Math.exp(-k / 8)) * (.55 + .25 * S(k / 11) + .12 * S(k / 4.7)) : 1 - Math.exp(-k / 3) * Math.cos(k / 2.4); const vivo = e.pose === 'idle' || e.suave ? 0 : .035 * S(k / 5.5) * Math.min(1, k / 10);
+   const tin = e.tinte && !sobrio ? {color: e.tinte, o: .42 * Math.min(1, Math.max(0, k) / 10)} : p.tint; const hy = py - 92 * ps - (['blush', 'tear', 'shock'].includes(e.ico) ? 0 : alto);
+   const tapa = e.ico === 'blush' && (p.photoHat || (p.acc || {}).hat);   // con casco o gorro calado el rubor quedaria pintado arriba
+-  return <>{!sobrio && !mudo && emo.map(([a, n, , otro], j) => { const o = SND_EMO[n]; if (!o || otro === false) return null; const [nom, vol, len] = otro ? [otro, .45] : o[(seed + j) % o.length]; return SFX_META[nom] ? <Sfx key={j} at={a + 3} name={nom} vol={vol} len={len} /> : null; })}
++  return <>{!sobrio && !mudo && emo.map(([a, n, , otro], j) => { const o = (SND_EMO[n] || []).filter((q) => SFX_META[q[0]]); if ((!o.length && !otro) || otro === false) return null; const [nom, vol, len] = otro ? [otro, .45] : o[(seed + j) % o.length]; return SFX_META[nom] ? <Sfx key={j} at={a + 3} name={nom} vol={vol} len={len} /> : null; })}
+   {!PISTA && <div style={{position: 'absolute', inset: 0, transformOrigin: `${px}px ${py + 150 * ps}px`, transform: `translate(${g.x * d}px, ${g.y - Math.abs(S(f / 3.6)) * 9 * ps * paso}px) rotate(${(g.r + S(f / 3.6) * 4 * paso) * d + peso}deg) scale(${g.a - resp}, ${g.b + resp})`}}>
+     <Figure {...p} x={px} y={py} s={ps} seed={seed} flip={flip} bob={false} item={item} tela={tela} fromPose={e.suave ? 'idle' : pre.pose} pose={e.pose} poseT={e.suave ? pt : pre.pose === e.pose ? 1 : pt + vivo} look={look} headRot={rot} headDy={dy} tint={tin} />
+     {e.ico && !tapa && !sobrio && k >= 4 && k < 75 && <Emote key={i} at={at + 4} x={px} y={hy} s={ps / 2 * (e.ico === 'shock' ? 1.6 : 1)} type={e.ico} snd={SND_EMO[emo[i][1]] ? null : undefined} vol={icoVol} />}</div>}</>; };

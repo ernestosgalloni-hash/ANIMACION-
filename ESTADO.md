@@ -217,10 +217,13 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - **Banner de YouTube** (2560x1440): simbolo a la izquierda y nombre a la derecha, todo dentro del centro seguro de 1546x423. La bajada "Historia de la Biblia y de la iglesia" la propuso Claude; falta el OK de Ernesto.
 - **Logos en el kit (2/1/2027, pedido de Ernesto):** pestaña Canal, archivos `canal/logo_perfil.png` (YouTube y TikTok), `canal/logo_instagram.png` (con aro) y `canal/logo_simbolo.png` (sin nombre, para videos y miniaturas); figuran en `catalogo.json`. El banner no esta en el kit. Kit con 475 archivos de 512. `kit/index.html` se edito a mano despues de `armar.py`: partir de la pagina viva, no regenerarla.
 
-## Video Protoevangelio (Génesis 3:15) - EN VISTA PREVIA (2/1/2027)
-- Guion aprobado por Ernesto. Es protestante: el video es objetivo, pero nunca desde una perspectiva católica. Interpretaciones de Lutero, Calvino e Ireneo; María aparece solo como dato del cuadro y de la pregunta final.
-- Final elegido: la letra que cambió "él" por "ella" (video siguiente, cargado como propuesto). Video suelto, no serie, salvo que él diga otra cosa.
-- Voz en la rama `voz-salida`, carpeta `protoevangelio1`. Código en `videos/protoevangelio/` (`proto.jsx` tiene las tres composiciones; `lib_cambios.patch` suma la ropa `leaves`).
-- FALTA: su OK a la vista previa; separar `proto.jsx` en un archivo por plataforma (variedad.py controla por archivo); instalar efectos y música, mezclar, miniatura, render y textos.
-- Piezas nuevas, guardar en el kit solo cuando apruebe el final: Serpiente, Pie, Cuadro, Grieta, Fruto, Hilo, Hoja, Tallado, Haz, ropa `leaves`.
-- Fondos con defecto: `golgota_tres_cruces` tenía huellas de neumático (corregido solo en este video); `cueva_estudio_jeronimo` son dos imágenes pegadas.
+## Video Protoevangelio (Génesis 3:15) - ENTREGADO, FALTA EL OK FINAL DE ERNESTO (2/1/2027)
+- Es protestante: el video es objetivo, pero nunca desde una perspectiva católica. Interpretaciones de Lutero, Calvino e Ireneo; María aparece solo como dato del cuadro y de la pregunta final.
+- Final elegido: la letra que cambió "él" por "ella" (video siguiente, propuesto en el registro). Video suelto, no serie.
+- Voz en la rama `voz-salida`, carpeta `protoevangelio1`. Código en `videos/protoevangelio/`: `proto_comun.jsx` (personajes, armado, miniatura) y un archivo por plataforma, porque `variedad.py` controla por archivo.
+- Registro en `listo` con textos y miniatura. Faltan los links, que los pega él.
+- CUANDO APRUEBE EL FINAL, guardar en el kit: Serpiente, Pie, Cuadro, Grieta, Fruto, Hilo, Hoja, Tallado, Haz, Temblor, ropa `leaves`.
+- Usado (no repetir en los próximos tres): pie que aplasta, grieta que separa, árbol genealógico que se apaga, hilo entre siglos, cadena que se rompe, tela que cae del cuadro, letra que se cae. Transiciones: Iris, PageFlip, ZoomFrom, InkSpread, LightLeak, Shatter, DiagonalWipe, PaperTear, DoorsOpen, CardSlide. Música: misterio, tension, explicacion, revelacion, intriga, intriga2, peligro, explicacion2, esperanza, misterio2, tension2, esperanza2, explicacion_calida. Miniatura: Eva con `handsHead`, fondo Edén.
+- Render real: 24 min Instagram, 34 YouTube, 49 TikTok. `nivelar.py`: con otro render en paralelo da timeout; se arregló con `--timeout=180000` y `--concurrency=1`.
+- Efectos: se sacaron todos los sintetizados. `Actor` ahora saltea los sonidos de emoción que no tienen grabación real.
+- Fondos con defecto en el kit: `golgota_tres_cruces` tiene huellas de neumático (corregido solo en este video); `cueva_estudio_jeronimo` son dos imágenes pegadas.

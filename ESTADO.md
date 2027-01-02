@@ -189,7 +189,7 @@ Este archivo es la memoria del proyecto: se actualiza cada vez que se decide alg
 - Ejemplo suyo de lo que esta bien: el protoevangelio, porque es una interpretacion cristiana del texto que ya existia y no la invento la IA.
 - Si el guion lo escribe el, puede enseñar lo que quiera: la IA no le agrega doctrina.
 
-## Miniaturas (1/1/2027, falta que Ernesto elija estilo)
+## Miniaturas (1/1/2027, Ernesto eligio el estilo A)
 - Pidio miniaturas muy llamativas y con regularidad para que le den estetica al canal. `skill/codigo/miniatura.jsx` (`Miniatura`) y ejemplos en `mini_demo.jsx`.
-- Fijo en todas: 1080x1920, marco y color por serie (`SERIES`), etiqueta de serie, titulo de 2 renglones en Anton con el segundo en un recuadro, un personaje grande, todo dentro del 4:5 central. Estilo A = fondo real del tema; B = color de la serie, disco y rayos.
+- Fijo en todas: 1080x1920, marco y color por serie (`SERIES`), etiqueta de serie, titulo de 2 renglones en Anton con el segundo en un recuadro, un personaje grande, todo dentro del 4:5 central. Fondo real del tema (el estilo B, de color plano con disco y rayos, quedo descartado). Interpretaciones enfrentadas: dos personajes del mismo tamaño (`rival`).
 - YouTube deja subir miniatura propia en Shorts solo a algunas cuentas (empezo por el Programa de Partners); si no, se elige un cuadro del video: meter la miniatura en los ultimos cuadros.
